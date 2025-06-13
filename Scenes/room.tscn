@@ -1,0 +1,75 @@
+[gd_scene load_steps=3 format=3 uid="uid://cacku3bom5n1g"]
+
+[ext_resource type="Script" uid="uid://e7igpybpflg5" path="res://Scripts/room.gd" id="1_mbine"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mbine"]
+bg_color = Color(0.6, 0.6, 0.6, 0.235294)
+
+[node name="Room" type="Node2D"]
+script = ExtResource("1_mbine")
+
+[node name="player_inroom" type="Panel" parent="."]
+offset_left = 581.0
+offset_top = 349.0
+offset_right = 1012.0
+offset_bottom = 880.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="player_inroom"]
+layout_mode = 0
+offset_right = 429.0
+offset_bottom = 526.0
+
+[node name="room_id" type="Label" parent="."]
+offset_left = 595.0
+offset_top = 129.0
+offset_right = 1007.0
+offset_bottom = 213.0
+theme_override_font_sizes/font_size = 40
+text = "room ID"
+
+[node name="my_id" type="Label" parent="."]
+offset_left = 591.0
+offset_top = 217.0
+offset_right = 1010.0
+offset_bottom = 275.0
+theme_override_font_sizes/font_size = 30
+text = "my ID"
+
+[node name="start_button" type="Button" parent="."]
+offset_left = 1078.0
+offset_top = 346.0
+offset_right = 1293.0
+offset_bottom = 412.0
+text = "start game"
+
+[node name="leave_room" type="Button" parent="."]
+offset_left = 1076.0
+offset_top = 811.0
+offset_right = 1284.0
+offset_bottom = 874.0
+text = "leave
+"
+
+[node name="send_chat" type="Button" parent="."]
+offset_left = 1396.0
+offset_top = 681.0
+offset_right = 1472.0
+offset_bottom = 730.0
+text = "send"
+
+[node name="chat_display" type="RichTextLabel" parent="."]
+offset_left = 1070.0
+offset_top = 481.0
+offset_right = 1474.0
+offset_bottom = 660.0
+theme_override_styles/normal = SubResource("StyleBoxFlat_mbine")
+
+[node name="chat_input" type="TextEdit" parent="."]
+offset_left = 1069.0
+offset_top = 681.0
+offset_right = 1382.0
+offset_bottom = 729.0
+
+[connection signal="pressed" from="start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="leave_room" to="." method="_on_leave_room_pressed"]
+[connection signal="pressed" from="send_chat" to="." method="_on_send_chat_pressed"]

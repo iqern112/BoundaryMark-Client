@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3 uid="uid://dmbm4q5u518ga"]
+
+[ext_resource type="Script" uid="uid://bolidia4g5wnh" path="res://Scripts/auth_page.gd" id="1_owus7"]
+
+[node name="auth_page" type="Node2D"]
+script = ExtResource("1_owus7")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 881.0
+offset_top = 203.0
+offset_right = 986.0
+offset_bottom = 260.0
+theme_override_font_sizes/font_size = 40
+text = "auth"
+
+[node name="sign_in_google" type="Button" parent="."]
+offset_left = 800.0
+offset_top = 449.0
+offset_right = 1051.0
+offset_bottom = 524.0
+text = "google sign in"
+
+[node name="StateLabel" type="Label" parent="."]
+offset_left = 796.0
+offset_top = 389.0
+offset_right = 939.0
+offset_bottom = 412.0
+text = "StateLabel"
+
+[node name="HTTPRequest" type="HTTPRequest" parent="."]
+
+[node name="anonymous" type="Button" parent="."]
+offset_left = 804.0
+offset_top = 551.0
+offset_right = 1052.0
+offset_bottom = 622.0
+text = "anonymous"
+
+[connection signal="pressed" from="sign_in_google" to="." method="_on_sign_in_google_pressed"]
+[connection signal="pressed" from="anonymous" to="." method="_on_anonymous_pressed"]

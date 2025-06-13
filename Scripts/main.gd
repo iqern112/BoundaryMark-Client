@@ -1,0 +1,41 @@
+#main
+extends Node
+
+var current_scene: Node = null
+var ws_manager: Node = preload("res://Scripts/websocket_manager.gd").new()
+
+func _ready():
+	add_child(ws_manager)
+	ws_manager.name = "ws_manager"
+	_load_scene("auth_page")
+
+func connect_to_websocket(id_token: String):
+	ws_manager.connect_to_websocket(id_token)
+
+func _load_scene(path_name: String, params: Dictionary = {}):
+	if current_scene:
+		current_scene.queue_free()
+		current_scene = null
+
+	var scene_path := ""
+	match path_name:
+		"auth_page":
+			scene_path = "res://Scenes/auth_page.tscn"
+		"lobby":
+			scene_path = "res://Scenes/lobby.tscn"
+		"room":
+			scene_path = "res://Scenes/room.tscn"
+		"game_room":
+			scene_path = "res://Scenes/game_room.tscn"
+		_:
+			push_error("Unknown scene name: %s" % path_name)
+			return
+
+	var new_scene = load(scene_path).instantiate()
+	new_scene.set_meta("params", params)
+	add_child(new_scene)
+	new_scene.name = path_name
+	current_scene = new_scene
+
+func _exit_tree():
+	ws_manager.disconnect_from_websocket()

@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://cm7hx0jbehigg"]
+
+[ext_resource type="Script" uid="uid://bdg1wvokojl1k" path="res://Scripts/main.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://dtb27h7bs645w" path="res://Scripts/ws_handle.gd" id="2_0xm2m"]
+
+[node name="main" type="Node2D"]
+script = ExtResource("1_ig7tw")
+
+[node name="ws_handle" type="PopupPanel" parent="."]
+position = Vector2i(700, 200)
+size = Vector2i(500, 500)
+script = ExtResource("2_0xm2m")
+
+[node name="Label" type="Label" parent="ws_handle"]
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 496.0
+offset_bottom = 496.0
+theme_override_font_sizes/font_size = 40
+text = "websocket handle"
+horizontal_alignment = 1
+vertical_alignment = 1
