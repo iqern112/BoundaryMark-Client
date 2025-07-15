@@ -1,7 +1,15 @@
-[gd_scene load_steps=3 format=3 uid="uid://cm7hx0jbehigg"]
+[gd_scene load_steps=9 format=3 uid="uid://cm7hx0jbehigg"]
 
 [ext_resource type="Script" uid="uid://bdg1wvokojl1k" path="res://Scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dtb27h7bs645w" path="res://Scripts/ws_handle.gd" id="2_0xm2m"]
+[ext_resource type="Texture2D" uid="uid://cylrsyy3nobuy" path="res://asset/14.png" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://du6iy26qbkofs" path="res://asset/setting_window.png" id="4_1bvp3"]
+[ext_resource type="Texture2D" uid="uid://xbqj2l2ifsvi" path="res://asset/16.png" id="4_272bh"]
+[ext_resource type="Texture2D" uid="uid://nro6kvmmcpk7" path="res://asset/15.png" id="5_5vw27"]
+[ext_resource type="FontFile" uid="uid://qpfpra1kiadn" path="res://fonts/Chonburi.ttf" id="7_272bh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.01, 0.01, 0.01, 0.552941)
 
 [node name="main" type="Node2D"]
 script = ExtResource("1_ig7tw")
@@ -11,7 +19,8 @@ position = Vector2i(700, 200)
 size = Vector2i(500, 500)
 script = ExtResource("2_0xm2m")
 
-[node name="Label" type="Label" parent="ws_handle"]
+[node name="status" type="Label" parent="ws_handle"]
+z_index = 600
 offset_left = 4.0
 offset_top = 4.0
 offset_right = 496.0
@@ -20,3 +29,61 @@ theme_override_font_sizes/font_size = 40
 text = "websocket handle"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="setting_buttom" type="TextureButton" parent="CanvasLayer"]
+z_index = 500
+offset_left = 1797.0
+offset_top = 16.0
+offset_right = 1897.0
+offset_bottom = 116.0
+texture_normal = ExtResource("3_7mycd")
+texture_pressed = ExtResource("4_272bh")
+texture_hover = ExtResource("5_5vw27")
+
+[node name="blur_backgound" type="Panel" parent="CanvasLayer"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_h2yge")
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer/blur_backgound"]
+layout_mode = 0
+offset_left = 614.0
+offset_top = 9.0
+offset_right = 1114.0
+offset_bottom = 709.0
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_1bvp3")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/blur_backgound/TextureRect"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -170.0
+offset_top = -221.0
+offset_right = 170.0
+offset_bottom = 256.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/blur_backgound/TextureRect/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("7_272bh")
+theme_override_font_sizes/font_size = 40
+text = "setting"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="CanvasLayer/blur_backgound/TextureRect/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "back"
+
+[node name="scene_holder" type="Node2D" parent="."]
+
+[connection signal="pressed" from="CanvasLayer/setting_buttom" to="." method="_on_setting_buttom_pressed"]
+[connection signal="pressed" from="CanvasLayer/blur_backgound/TextureRect/VBoxContainer/Button" to="." method="_on_button_pressed"]

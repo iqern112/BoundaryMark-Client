@@ -1,40 +1,274 @@
-[gd_scene load_steps=2 format=3 uid="uid://dmbm4q5u518ga"]
+[gd_scene load_steps=17 format=3 uid="uid://dmbm4q5u518ga"]
 
 [ext_resource type="Script" uid="uid://bolidia4g5wnh" path="res://Scripts/auth_page.gd" id="1_owus7"]
+[ext_resource type="Texture2D" uid="uid://dmocf4ju3tqa5" path="res://asset/backgound1.png" id="2_xugok"]
+[ext_resource type="FontFile" uid="uid://cc0dqrk878ijf" path="res://fonts/Mitr-Regular.ttf" id="3_jv1hq"]
+[ext_resource type="Texture2D" uid="uid://38nnmnlrwal6" path="res://asset/paper1.png" id="4_hvggc"]
+[ext_resource type="Texture2D" uid="uid://r07vi1pwl2b8" path="res://asset/box1-1.png" id="6_eq6ik"]
+[ext_resource type="Texture2D" uid="uid://0x0ckoaloe4b" path="res://asset/18.png" id="6_yllwf"]
+[ext_resource type="Texture2D" uid="uid://dh00rx64nnp6h" path="res://asset/19.png" id="7_ds5ck"]
+[ext_resource type="Texture2D" uid="uid://bngubkgq4yvc7" path="res://asset/21.png" id="8_5oww2"]
+[ext_resource type="Texture2D" uid="uid://dsm4kb1bnef44" path="res://asset/19-1.png" id="9_ado2b"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jv1hq"]
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_eq6ik"]
+bg_color = Color(0.462291, 0.462291, 0.462291, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yllwf"]
+bg_color = Color(0.862745, 0.862745, 0.862745, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+expand_margin_left = 5.0
+expand_margin_top = 5.0
+expand_margin_right = 5.0
+expand_margin_bottom = 5.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yllwf"]
+texture = ExtResource("7_ds5ck")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ds5ck"]
+texture = ExtResource("6_yllwf")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qmgkw"]
+texture = ExtResource("8_5oww2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5oww2"]
+texture = ExtResource("9_ado2b")
 
 [node name="auth_page" type="Node2D"]
 script = ExtResource("1_owus7")
 
-[node name="Label" type="Label" parent="."]
-offset_left = 881.0
-offset_top = 203.0
-offset_right = 986.0
-offset_bottom = 260.0
-theme_override_font_sizes/font_size = 40
-text = "auth"
-
-[node name="sign_in_google" type="Button" parent="."]
-offset_left = 800.0
-offset_top = 449.0
-offset_right = 1051.0
-offset_bottom = 524.0
-text = "google sign in"
-
-[node name="StateLabel" type="Label" parent="."]
-offset_left = 796.0
-offset_top = 389.0
-offset_right = 939.0
-offset_bottom = 412.0
-text = "StateLabel"
-
 [node name="HTTPRequest" type="HTTPRequest" parent="."]
 
-[node name="anonymous" type="Button" parent="."]
-offset_left = 804.0
-offset_top = 551.0
-offset_right = 1052.0
-offset_bottom = 622.0
-text = "anonymous"
+[node name="backgound" type="TextureRect" parent="."]
+offset_right = 1920.0
+offset_bottom = 1080.0
+texture = ExtResource("2_xugok")
 
-[connection signal="pressed" from="sign_in_google" to="." method="_on_sign_in_google_pressed"]
-[connection signal="pressed" from="anonymous" to="." method="_on_anonymous_pressed"]
+[node name="Boundary mark" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 328.0
+offset_top = 107.0
+offset_right = 1584.0
+offset_bottom = 296.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_jv1hq")
+theme_override_font_sizes/font_size = 120
+text = "BOUNDARY MARLK"
+horizontal_alignment = 1
+
+[node name="a game improve mathematical" type="Label" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 551.0
+offset_top = 269.0
+offset_right = 1383.0
+offset_bottom = 311.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_jv1hq")
+theme_override_font_sizes/font_size = 54
+text = "A GAME IMPROVE MATHEMATICAL"
+horizontal_alignment = 1
+
+[node name="login_backgound" type="TextureRect" parent="."]
+offset_left = 406.0
+offset_top = 338.0
+offset_right = 1206.0
+offset_bottom = 898.0
+texture = ExtResource("4_hvggc")
+expand_mode = 1
+
+[node name="email" type="Label" parent="login_backgound"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 173.0
+offset_right = 256.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "อีเมล"
+
+[node name="login" type="Label" parent="login_backgound"]
+layout_mode = 0
+offset_left = 281.0
+offset_top = 56.0
+offset_right = 534.0
+offset_bottom = 119.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_jv1hq")
+theme_override_font_sizes/font_size = 40
+text = "ลงชื่อเข้าใช้งาน"
+
+[node name="in_mail" type="LineEdit" parent="login_backgound"]
+layout_mode = 0
+offset_left = 334.0
+offset_top = 185.0
+offset_right = 640.0
+offset_bottom = 225.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.412153, 0.412152, 0.412152, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+placeholder_text = "กรอกอีเมล..."
+alignment = 1
+
+[node name="pass" type="Label" parent="login_backgound"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 271.0
+offset_right = 296.0
+offset_bottom = 327.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "รหัสผ่าน"
+
+[node name="in_pass" type="LineEdit" parent="login_backgound"]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 280.0
+offset_right = 641.0
+offset_bottom = 320.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.411765, 0.411765, 0.411765, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+placeholder_text = "กรอกรหัสผ่าน..."
+alignment = 1
+secret = true
+
+[node name="login_button" type="Button" parent="login_backgound"]
+layout_mode = 0
+offset_left = 215.0
+offset_top = 383.0
+offset_right = 323.0
+offset_bottom = 421.0
+theme_override_colors/font_disabled_color = Color(0.151276, 0.151276, 0.151276, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+text = "ล็อกอิน"
+
+[node name="register_buttom" type="Button" parent="login_backgound"]
+layout_mode = 0
+offset_left = 454.0
+offset_top = 383.0
+offset_right = 562.0
+offset_bottom = 421.0
+theme_override_colors/font_disabled_color = Color(0.151276, 0.151276, 0.151276, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+text = "สมัครบัญชี"
+
+[node name="box1" type="TextureRect" parent="."]
+offset_left = 1212.0
+offset_top = 316.0
+offset_right = 1512.0
+offset_bottom = 916.0
+texture = ExtResource("6_eq6ik")
+
+[node name="oruse" type="Label" parent="box1"]
+layout_mode = 0
+offset_left = 97.0
+offset_top = 69.0
+offset_right = 204.0
+offset_bottom = 132.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_jv1hq")
+theme_override_font_sizes/font_size = 40
+text = "หรือใช้"
+
+[node name="sign_in_google" type="Button" parent="box1"]
+offset_left = 101.0
+offset_top = 186.0
+offset_right = 201.0
+offset_bottom = 286.0
+theme_override_styles/hover = SubResource("StyleBoxTexture_yllwf")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ds5ck")
+theme_override_styles/normal = SubResource("StyleBoxTexture_ds5ck")
+text = "
+"
+
+[node name="anonymous" type="Button" parent="box1"]
+offset_left = 100.0
+offset_top = 333.0
+offset_right = 200.0
+offset_bottom = 433.0
+theme_override_styles/hover = SubResource("StyleBoxTexture_qmgkw")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5oww2")
+theme_override_styles/normal = SubResource("StyleBoxTexture_5oww2")
+
+[connection signal="pressed" from="box1/sign_in_google" to="." method="_on_sign_in_google_pressed"]
+[connection signal="pressed" from="box1/anonymous" to="." method="_on_anonymous_pressed"]

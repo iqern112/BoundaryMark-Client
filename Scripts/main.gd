@@ -5,6 +5,7 @@ var current_scene: Node = null
 var ws_manager: Node = preload("res://Scripts/websocket_manager.gd").new()
 
 func _ready():
+
 	add_child(ws_manager)
 	ws_manager.name = "ws_manager"
 	_load_scene("auth_page")
@@ -33,9 +34,17 @@ func _load_scene(path_name: String, params: Dictionary = {}):
 
 	var new_scene = load(scene_path).instantiate()
 	new_scene.set_meta("params", params)
-	add_child(new_scene)
+	$scene_holder.add_child(new_scene)
 	new_scene.name = path_name
 	current_scene = new_scene
 
 func _exit_tree():
 	ws_manager.disconnect_from_websocket()
+
+
+func _on_setting_buttom_pressed() -> void:
+	$CanvasLayer/blur_backgound.visible = true
+
+
+func _on_button_pressed() -> void:
+	$CanvasLayer/blur_backgound.visible = false

@@ -1,7 +1,7 @@
 # ws_handle.gd
 extends PopupPanel
 
-@onready var state_label: Label = $Label
+@onready var state_label: Label = $status
 
 func _ready():
 	await get_tree().process_frame

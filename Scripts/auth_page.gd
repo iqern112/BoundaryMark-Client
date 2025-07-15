@@ -3,7 +3,7 @@ extends Node2D
 
 @onready var main_node = get_node("/root/main")
 @onready var request: HTTPRequest = $HTTPRequest
-@onready var state_label: Label = $StateLabel
+#@onready var state_label: Label = $StateLabel
 var request_start_time: int
 var id_token = null
 
@@ -20,28 +20,28 @@ func on_login_succeeded(auth: Dictionary):
 		print("✅ ID Token: %s" % id_token)
 		send_token_to_server(id_token)
 	else:
-		state_label.text = "❌ ไม่มี id_token"
+		#state_label.text = "❌ ไม่มี id_token"
 		print("❌ ไม่พบ id_token ใน auth")
 
 func on_signup_succeeded(auth: Dictionary):
 	print("✅ Signup Auth Object: %s" % auth)
-	state_label.text = "✅ สมัครสำเร็จ!"
+	#state_label.text = "✅ สมัครสำเร็จ!"
 	if auth.has("idtoken"):
 		id_token = auth.idtoken
 		print("✅ ID Token: %s" % id_token)
 		Firebase.Auth.save_auth(auth)
 		send_token_to_server(id_token)
 	else:
-		state_label.text = "❌ ไม่มี id_token"
+		#state_label.text = "❌ ไม่มี id_token"
 		print("❌ ไม่พบ id_token ใน auth")
 
 func on_login_failed(_code: int, message: String):
 	print("❌ Login failed: %s (Code: %d)" % [message, _code])
-	state_label.text = "❌ ล็อกอินล้มเหลว: %s" % message
+	#state_label.text = "❌ ล็อกอินล้มเหลว: %s" % message
 
 func on_signup_failed(_code: int, message: String):
 	print("❌ Signup failed: %s (Code: %d)" % [message, _code])
-	state_label.text = "❌ สมัครล้มเหลว: %s" % message
+	#state_label.text = "❌ สมัครล้มเหลว: %s" % message
 
 func _on_sign_in_google_pressed():
 	print("🔑 Google Sign-In pressed")
@@ -62,7 +62,7 @@ func send_token_to_server(id_token: String):
 	var err = request.request(url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		print("❌ Failed to send request: %s" % error_to_string(err))
-		state_label.text = "❌ HTTP request error: %s" % err
+		#state_label.text = "❌ HTTP request error: %s" % err
 
 # auth_page.gd
 func _on_token_verified(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray):
@@ -72,7 +72,7 @@ func _on_token_verified(result: int, response_code: int, _headers: PackedStringA
 	print("📦 Response: %s" % response_text)
 	var response = JSON.parse_string(response_text)
 	if response_code == 200 && response.success:
-		state_label.text = "✅ ล็อกอินสำเร็จ: %s" % response.uid
+		#state_label.text = "✅ ล็อกอินสำเร็จ: %s" % response.uid
 		if id_token:
 			print("🔗 Connecting to WebSocket with token")
 			var ws_manager = get_node("/root/main/ws_manager")
@@ -81,19 +81,19 @@ func _on_token_verified(result: int, response_code: int, _headers: PackedStringA
 			ws_manager.ws_error.connect(_on_ws_error, CONNECT_ONE_SHOT)
 		else:
 			print("❌ No id_token available")
-			state_label.text = "❌ No id_token available"
+			#state_label.text = "❌ No id_token available"
 	else:
-		state_label.text = "❌ ล็อกอินล้มเหลว: %s" % response.error
+		#state_label.text = "❌ ล็อกอินล้มเหลว: %s" % response.error
 		print("❌ Auth failed: %s" % response.error)
 
 func _on_ws_connected():
 	print("✅ WebSocket connected and authenticated")
-	state_label.text = "✅ เชื่อมต่อ WebSocket สำเร็จ"
+	#state_label.text = "✅ เชื่อมต่อ WebSocket สำเร็จ"
 	main_node._load_scene("lobby")
 
 func _on_ws_error(error: String):
 	print("❌ WebSocket connection failed: %s" % error)
-	state_label.text = "❌ WebSocket error: %s" % error
+	#state_label.text = "❌ WebSocket error: %s" % error
 
 func error_to_string(err: int) -> String:
 	match err:
