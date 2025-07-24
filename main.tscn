@@ -43,6 +43,7 @@ texture_pressed = ExtResource("4_272bh")
 texture_hover = ExtResource("5_5vw27")
 
 [node name="blur_backgound" type="Panel" parent="CanvasLayer"]
+visible = false
 offset_right = 1920.0
 offset_bottom = 1080.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_h2yge")

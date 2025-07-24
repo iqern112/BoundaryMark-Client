@@ -5,7 +5,6 @@ var current_scene: Node = null
 var ws_manager: Node = preload("res://Scripts/websocket_manager.gd").new()
 
 func _ready():
-
 	add_child(ws_manager)
 	ws_manager.name = "ws_manager"
 	_load_scene("auth_page")
