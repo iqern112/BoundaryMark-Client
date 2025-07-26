@@ -1,7 +1,5 @@
 # ws_handle.gd
-extends PopupPanel
-
-@onready var state_label: Label = $status
+extends Node
 
 func _ready():
 	await get_tree().process_frame
@@ -16,12 +14,9 @@ func _ready():
 
 func _on_ws_connected():
 	print("✅ WebSocket connected")
-	state_label.text = "✅ WebSocket connected"
 
 func _on_ws_disconnected():
 	print("❌ WebSocket disconnected")
-	state_label.text = "❌ WebSocket disconnected"
 
 func _on_ws_error(error: String):
 	print("❌ WebSocket error: %s" % error)
-	state_label.text = "❌ WebSocket error: %s" % error
