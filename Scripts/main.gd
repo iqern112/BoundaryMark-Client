@@ -45,5 +45,5 @@ func _on_setting_buttom_pressed() -> void:
 	$CanvasLayer/blur_backgound.visible = true
 
 
-func _on_button_pressed() -> void:
+func _on_back_pressed() -> void:
 	$CanvasLayer/blur_backgound.visible = false

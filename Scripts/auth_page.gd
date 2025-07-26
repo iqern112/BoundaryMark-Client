@@ -8,8 +8,6 @@ var request_start_time: int
 var id_token = null
 
 func _ready():
-	DisplayServer.window_set_size(Vector2i(960, 540))
-
 	Firebase.Auth.login_succeeded.connect(on_login_succeeded)
 	Firebase.Auth.signup_succeeded.connect(on_signup_succeeded)
 	Firebase.Auth.login_failed.connect(on_login_failed)
