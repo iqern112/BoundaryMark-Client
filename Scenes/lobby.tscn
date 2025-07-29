@@ -1,6 +1,7 @@
-[gd_scene load_steps=4 format=3 uid="uid://b6ic2qd2w50j1"]
+[gd_scene load_steps=5 format=3 uid="uid://b6ic2qd2w50j1"]
 
 [ext_resource type="Script" uid="uid://dgca2301ab7dm" path="res://Scripts/lobby.gd" id="1_nvaej"]
+[ext_resource type="Texture2D" uid="uid://38nnmnlrwal6" path="res://asset/paper1.png" id="2_y0s6v"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nvaej"]
 load_path = "res://.godot/imported/backgound1.png-80059ff4dd6bfbf4a381b4fbe7b96a27.ctex"
@@ -20,61 +21,138 @@ offset_bottom = 1080.0
 texture = SubResource("CompressedTexture2D_nvaej")
 
 [node name="lobby" type="Label" parent="."]
-offset_left = 826.0
-offset_top = 89.0
-offset_right = 973.0
-offset_bottom = 184.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 802.0
+offset_top = 24.0
+offset_right = 1046.0
+offset_bottom = 181.0
+grow_horizontal = 2
+size_flags_horizontal = 4
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 60
+theme_override_font_sizes/font_size = 100
 text = "ล็อบบี้"
 
-[node name="Control" type="Control" parent="."]
+[node name="room_list" type="Control" parent="."]
+custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
 
-[node name="create_room" type="Button" parent="Control"]
+[node name="TextureRect" type="TextureRect" parent="room_list"]
 layout_mode = 0
-offset_left = 836.0
-offset_top = 247.0
-offset_right = 994.0
-offset_bottom = 299.0
-text = "create room
-"
+offset_left = 686.0
+offset_top = 174.0
+offset_right = 1886.0
+offset_bottom = 1024.0
+texture = ExtResource("2_y0s6v")
 
-[node name="room_list" type="PanelContainer" parent="Control"]
+[node name="create_room" type="Button" parent="room_list"]
 layout_mode = 0
-offset_left = 615.0
-offset_top = 331.0
-offset_right = 1188.0
-offset_bottom = 1000.0
+offset_left = 1140.0
+offset_top = 262.0
+offset_right = 1380.0
+offset_bottom = 343.0
+text = "create"
 
-[node name="VBoxContainer" type="VBoxContainer" parent="Control/room_list"]
+[node name="ScrollContainer" type="ScrollContainer" parent="room_list"]
+clip_contents = false
+layout_mode = 0
+offset_left = 823.0
+offset_top = 363.0
+offset_right = 1765.0
+offset_bottom = 951.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="room_list/ScrollContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="PopupPanel" type="PopupPanel" parent="."]
-position = Vector2i(770, 173)
+[node name="create_room" type="PopupPanel" parent="."]
+initial_position = 1
 size = Vector2i(300, 400)
-visible = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_nvaej")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="PopupPanel"]
+[node name="VBoxContainer" type="VBoxContainer" parent="create_room"]
 offset_right = 300.0
 offset_bottom = 400.0
 
-[node name="max_player" type="Label" parent="PopupPanel/VBoxContainer"]
+[node name="max_player" type="Label" parent="create_room/VBoxContainer"]
 layout_mode = 2
 theme_override_font_sizes/font_size = 20
 text = "max player"
 horizontal_alignment = 1
 
-[node name="OptionButton" type="OptionButton" parent="PopupPanel/VBoxContainer"]
+[node name="max_playeropp" type="OptionButton" parent="create_room/VBoxContainer"]
 layout_mode = 2
 
-[node name="create" type="Button" parent="PopupPanel/VBoxContainer"]
+[node name="Mode" type="Label" parent="create_room/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Mode"
+horizontal_alignment = 1
+
+[node name="Mode_opp" type="OptionButton" parent="create_room/VBoxContainer"]
+layout_mode = 2
+
+[node name="Status" type="Label" parent="create_room/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Status"
+horizontal_alignment = 1
+
+[node name="Statusopp" type="OptionButton" parent="create_room/VBoxContainer"]
+layout_mode = 2
+
+[node name="PasswordLabel" type="Label" parent="create_room/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Password"
+horizontal_alignment = 1
+
+[node name="PasswordInput" type="LineEdit" parent="create_room/VBoxContainer"]
+layout_mode = 2
+
+[node name="create" type="Button" parent="create_room/VBoxContainer"]
 layout_mode = 2
 text = "create"
 
-[connection signal="pressed" from="Control/create_room" to="." method="_on_create_room_pressed"]
-[connection signal="pressed" from="PopupPanel/VBoxContainer/create" to="." method="_on_create_pressed"]
+[node name="JoinPasswordPopup" type="PopupPanel" parent="."]
+auto_translate_mode = 1
+initial_position = 1
+size = Vector2i(300, 400)
+theme_override_styles/panel = SubResource("StyleBoxFlat_nvaej")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="JoinPasswordPopup"]
+offset_right = 300.0
+offset_bottom = 400.0
+
+[node name="PasswordLabel" type="Label" parent="JoinPasswordPopup/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Password"
+horizontal_alignment = 1
+
+[node name="PasswordInput" type="LineEdit" parent="JoinPasswordPopup/VBoxContainer"]
+layout_mode = 2
+
+[node name="Join" type="Button" parent="JoinPasswordPopup/VBoxContainer"]
+layout_mode = 2
+text = "Join"
+
+[node name="Cancel" type="Button" parent="JoinPasswordPopup/VBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="test" type="Button" parent="."]
+offset_left = 292.0
+offset_top = 146.0
+offset_right = 454.0
+offset_bottom = 227.0
+text = "test"
+
+[connection signal="pressed" from="room_list/create_room" to="." method="_on_create_room_pressed"]
+[connection signal="pressed" from="create_room/VBoxContainer/create" to="." method="_on_create_pressed"]
+[connection signal="pressed" from="JoinPasswordPopup/VBoxContainer/Join" to="." method="_on_create_pressed"]
+[connection signal="pressed" from="JoinPasswordPopup/VBoxContainer/Cancel" to="." method="_on_create_pressed"]
+[connection signal="pressed" from="test" to="." method="_on_test_pressed"]

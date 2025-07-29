@@ -9,8 +9,8 @@
 [ext_resource type="Texture2D" uid="uid://nro6kvmmcpk7" path="res://asset/15.png" id="5_5vw27"]
 [ext_resource type="Script" uid="uid://dr0xubj6bdw" path="res://Scripts/music_control.gd" id="8_5vw27"]
 [ext_resource type="Script" uid="uid://mdma6lu57ydg" path="res://Scripts/display_mode_button.gd" id="9_kek77"]
-[ext_resource type="Script" uid="uid://doopbtki6uo6p" path="res://noauto_popup.gd" id="10_efxa6"]
-[ext_resource type="Script" uid="uid://b1tqd858yr0yc" path="res://autoclose_popup.gd" id="11_dg77c"]
+[ext_resource type="Script" uid="uid://doopbtki6uo6p" path="res://Scripts/noauto_popup.gd" id="10_efxa6"]
+[ext_resource type="Script" uid="uid://b1tqd858yr0yc" path="res://Scripts/autoclose_popup.gd" id="11_dg77c"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 bg_color = Color(0.01, 0.01, 0.01, 0.552941)

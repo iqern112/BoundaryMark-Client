@@ -119,6 +119,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="login_backgound" type="TextureRect" parent="register"]
+layout_mode = 0
 offset_left = 573.0
 offset_top = 350.0
 offset_right = 1373.0
@@ -269,6 +270,7 @@ offset_right = 40.0
 offset_bottom = 40.0
 
 [node name="login_backgound" type="TextureRect" parent="login"]
+layout_mode = 0
 offset_left = 406.0
 offset_top = 338.0
 offset_right = 1206.0
@@ -388,6 +390,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
 text = "สมัครบัญชี"
 
 [node name="box1" type="TextureRect" parent="login"]
+layout_mode = 0
 offset_left = 1212.0
 offset_top = 316.0
 offset_right = 1512.0
