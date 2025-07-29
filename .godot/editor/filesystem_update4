@@ -1,5 +1,10 @@
-res://Scenes/lobby.tscn
-res://main.tscn
 res://Scenes/auth_page.tscn
+res://main.tscn
+res://Scenes/lobby.tscn
 res://Scenes/room.tscn
 res://Scenes/game_room.tscn
+res://Scripts/main.gd
+res://Scripts/setting.gd
+res://default_bus_layout.tres
+res://Scripts/music_control.gd
+res://Scripts/display_mode_button.gd
