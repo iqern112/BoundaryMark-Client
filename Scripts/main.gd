@@ -43,7 +43,8 @@ func _exit_tree():
 
 func _on_setting_buttom_pressed() -> void:
 	$CanvasLayer/blur_backgound.visible = true
-
+	$CanvasLayer/setting_buttom.visible = false
 
 func _on_back_pressed() -> void:
 	$CanvasLayer/blur_backgound.visible = false
+	$CanvasLayer/setting_buttom.visible = true

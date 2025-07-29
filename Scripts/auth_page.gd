@@ -3,7 +3,17 @@ extends Node2D
 
 @onready var main_node = get_node("/root/main")
 @onready var request: HTTPRequest = $HTTPRequest
-#@onready var state_label: Label = $StateLabel
+
+@onready var login_mail = $login/login_backgound/in_mail
+@onready var login_pass = $login/login_backgound/in_pass
+
+@onready var register_mail = $register/login_backgound/in_mail
+@onready var register_pass = $register/login_backgound/in_pass
+@onready var register_confirmpass = $register/login_backgound/in_comfirmpass
+
+@onready var autoclose_popup = get_node("/root/main/autoclose_popup")
+@onready var noautoclose_popup = get_node("/root/main/noautoclose_popup")
+
 var request_start_time: int
 var id_token = null
 
@@ -20,28 +30,27 @@ func on_login_succeeded(auth: Dictionary):
 		print("✅ ID Token: %s" % id_token)
 		send_token_to_server(id_token)
 	else:
-		#state_label.text = "❌ ไม่มี id_token"
 		print("❌ ไม่พบ id_token ใน auth")
+		autoclose_popup.show_errorautoclose("❌ ไม่พบ id_token ใน auth")
 
 func on_signup_succeeded(auth: Dictionary):
 	print("✅ Signup Auth Object: %s" % auth)
-	#state_label.text = "✅ สมัครสำเร็จ!"
 	if auth.has("idtoken"):
 		id_token = auth.idtoken
 		print("✅ ID Token: %s" % id_token)
 		Firebase.Auth.save_auth(auth)
 		send_token_to_server(id_token)
 	else:
-		#state_label.text = "❌ ไม่มี id_token"
 		print("❌ ไม่พบ id_token ใน auth")
+		autoclose_popup.show_errorautoclose("❌ ไม่พบ id_token ใน auth")
 
 func on_login_failed(_code: int, message: String):
 	print("❌ Login failed: %s (Code: %d)" % [message, _code])
-	#state_label.text = "❌ ล็อกอินล้มเหลว: %s" % message
+	noautoclose_popup.show_error("❌ Login failed: %s (Code: %d)" % [message, _code])
 
 func on_signup_failed(_code: int, message: String):
 	print("❌ Signup failed: %s (Code: %d)" % [message, _code])
-	#state_label.text = "❌ สมัครล้มเหลว: %s" % message
+	noautoclose_popup.show_error("❌ Signup failed: %s (Code: %d)" % [message, _code])
 
 func _on_sign_in_google_pressed():
 	print("🔑 Google Sign-In pressed")
@@ -62,7 +71,7 @@ func send_token_to_server(id_token: String):
 	var err = request.request(url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		print("❌ Failed to send request: %s" % error_to_string(err))
-		#state_label.text = "❌ HTTP request error: %s" % err
+		noautoclose_popup.show_error("❌ Failed to send request: %s" % error_to_string(err))
 
 # auth_page.gd
 func _on_token_verified(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray):
@@ -81,19 +90,18 @@ func _on_token_verified(result: int, response_code: int, _headers: PackedStringA
 			ws_manager.ws_error.connect(_on_ws_error, CONNECT_ONE_SHOT)
 		else:
 			print("❌ No id_token available")
-			#state_label.text = "❌ No id_token available"
+			noautoclose_popup.show_error("❌ No id_token available")
 	else:
-		#state_label.text = "❌ ล็อกอินล้มเหลว: %s" % response.error
 		print("❌ Auth failed: %s" % response.error)
+		noautoclose_popup.show_error("❌ Auth failed: %s" % response.error)
 
 func _on_ws_connected():
 	print("✅ WebSocket connected and authenticated")
-	#state_label.text = "✅ เชื่อมต่อ WebSocket สำเร็จ"
 	main_node._load_scene("lobby")
 
 func _on_ws_error(error: String):
 	print("❌ WebSocket connection failed: %s" % error)
-	#state_label.text = "❌ WebSocket error: %s" % error
+	noautoclose_popup.show_error("❌ WebSocket connection failed: %s" % error)
 
 func error_to_string(err: int) -> String:
 	match err:
@@ -110,3 +118,45 @@ func error_to_string(err: int) -> String:
 func _on_anonymous_pressed() -> void:
 	print("👤 Anonymous Sign-In pressed")
 	Firebase.Auth.login_anonymous()
+
+
+func _on_back_button_pressed() -> void:
+	$login.visible = true
+	$register.visible = false
+
+
+func _on_register_buttom_pressed() -> void:
+	var email = register_mail.text.strip_edges()
+	var password = register_pass.text.strip_edges()
+	var confirm = register_confirmpass.text.strip_edges()
+
+	if email.is_empty() or password.is_empty() or confirm.is_empty():
+		print("⚠️ กรุณากรอกข้อมูลให้ครบถ้วน")
+		autoclose_popup.show_errorautoclose("⚠️ กรุณากรอกข้อมูลให้ครบถ้วน",1.5)
+		return
+
+	if password != confirm:
+		print("❌ รหัสผ่านไม่ตรงกัน")
+		autoclose_popup.show_errorautoclose("❌ รหัสผ่านไม่ตรงกัน",1.5)
+		return
+
+	print("📝 กำลังสมัคร: %s" % email)
+	Firebase.Auth.signup_with_email_and_password(email, password)
+
+
+func _on_login_button_pressed() -> void:
+	var email = login_mail.text.strip_edges()
+	var password = login_pass.text.strip_edges()
+
+	if email.is_empty() or password.is_empty():
+		print("⚠️ กรุณากรอกอีเมลและรหัสผ่าน")
+		autoclose_popup.show_errorautoclose("⚠️ กรุณากรอกอีเมลและรหัสผ่าน",1.5)
+		return
+
+	print("🔐 กำลังล็อกอิน: %s" % email)
+	Firebase.Auth.login_with_email_and_password(email, password)
+
+
+func _on_toregister_buttom_pressed() -> void:
+	$login.visible = false
+	$register.visible = true

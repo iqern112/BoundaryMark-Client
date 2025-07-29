@@ -1,7 +1,8 @@
 # ws_handle.gd
-extends PopupPanel
+extends Node2D
 
-@onready var state_label: Label = $status
+@onready var autoclose_popup = get_node("/root/main/autoclose_popup")
+@onready var noautoclose_popup = get_node("/root/main/noautoclose_popup")
 
 func _ready():
 	await get_tree().process_frame
@@ -16,12 +17,11 @@ func _ready():
 
 func _on_ws_connected():
 	print("✅ WebSocket connected")
-	state_label.text = "✅ WebSocket connected"
 
 func _on_ws_disconnected():
 	print("❌ WebSocket disconnected")
-	state_label.text = "❌ WebSocket disconnected"
+	noautoclose_popup.show_error("❌ WebSocket disconnected")
 
 func _on_ws_error(error: String):
 	print("❌ WebSocket error: %s" % error)
-	state_label.text = "❌ WebSocket error: %s" % error
+	noautoclose_popup.show_error("❌ WebSocket error: %s" % error)

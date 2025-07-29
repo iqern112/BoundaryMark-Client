@@ -111,15 +111,32 @@ theme_override_font_sizes/font_size = 54
 text = "A GAME IMPROVE MATHEMATICAL"
 horizontal_alignment = 1
 
-[node name="login_backgound" type="TextureRect" parent="."]
-offset_left = 406.0
-offset_top = 338.0
-offset_right = 1206.0
-offset_bottom = 898.0
+[node name="register" type="Control" parent="."]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="login_backgound" type="TextureRect" parent="register"]
+offset_left = 573.0
+offset_top = 350.0
+offset_right = 1373.0
+offset_bottom = 910.0
 texture = ExtResource("4_hvggc")
 expand_mode = 1
 
-[node name="email" type="Label" parent="login_backgound"]
+[node name="register" type="Label" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 266.0
+offset_top = 55.0
+offset_right = 544.0
+offset_bottom = 118.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "ลงชื่อสมัครบัญชี"
+
+[node name="email" type="Label" parent="register/login_backgound"]
 layout_mode = 0
 offset_left = 182.0
 offset_top = 173.0
@@ -129,7 +146,147 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
 text = "อีเมล"
 
-[node name="login" type="Label" parent="login_backgound"]
+[node name="in_mail" type="LineEdit" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 186.0
+offset_right = 652.0
+offset_bottom = 226.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.412153, 0.412152, 0.412152, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+placeholder_text = "กรอกอีเมล..."
+alignment = 1
+
+[node name="pass" type="Label" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 177.0
+offset_top = 257.0
+offset_right = 297.0
+offset_bottom = 313.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "รหัสผ่าน"
+
+[node name="in_pass" type="LineEdit" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 345.0
+offset_top = 265.0
+offset_right = 651.0
+offset_bottom = 305.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.411765, 0.411765, 0.411765, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+placeholder_text = "กรอกรหัสผ่าน..."
+alignment = 1
+secret = true
+
+[node name="comfirm_pass" type="Label" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 176.0
+offset_top = 335.0
+offset_right = 296.0
+offset_bottom = 391.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "ยืนยันรหัส"
+
+[node name="in_comfirmpass" type="LineEdit" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 346.0
+offset_top = 343.0
+offset_right = 652.0
+offset_bottom = 383.0
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0.411765, 0.411765, 0.411765, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+placeholder_text = "กรอกรหัสผ่าน..."
+alignment = 1
+secret = true
+
+[node name="back_button" type="Button" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 214.0
+offset_top = 428.0
+offset_right = 322.0
+offset_bottom = 483.0
+theme_override_colors/font_disabled_color = Color(0.151276, 0.151276, 0.151276, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+text = "กลับ"
+
+[node name="register_buttom" type="Button" parent="register/login_backgound"]
+layout_mode = 0
+offset_left = 449.0
+offset_top = 429.0
+offset_right = 599.0
+offset_bottom = 484.0
+theme_override_colors/font_disabled_color = Color(0.151276, 0.151276, 0.151276, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 32
+theme_override_styles/focus = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/hover = SubResource("StyleBoxFlat_eq6ik")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
+theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
+text = "สมัครบัญชี"
+
+[node name="login" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="login_backgound" type="TextureRect" parent="login"]
+offset_left = 406.0
+offset_top = 338.0
+offset_right = 1206.0
+offset_bottom = 898.0
+texture = ExtResource("4_hvggc")
+expand_mode = 1
+
+[node name="email" type="Label" parent="login/login_backgound"]
+layout_mode = 0
+offset_left = 182.0
+offset_top = 173.0
+offset_right = 256.0
+offset_bottom = 229.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+text = "อีเมล"
+
+[node name="login" type="Label" parent="login/login_backgound"]
 layout_mode = 0
 offset_left = 281.0
 offset_top = 56.0
@@ -139,7 +296,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "ลงชื่อเข้าใช้งาน"
 
-[node name="in_mail" type="LineEdit" parent="login_backgound"]
+[node name="in_mail" type="LineEdit" parent="login/login_backgound"]
 layout_mode = 0
 offset_left = 334.0
 offset_top = 185.0
@@ -153,7 +310,7 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
 placeholder_text = "กรอกอีเมล..."
 alignment = 1
 
-[node name="pass" type="Label" parent="login_backgound"]
+[node name="pass" type="Label" parent="login/login_backgound"]
 layout_mode = 0
 offset_left = 176.0
 offset_top = 271.0
@@ -163,7 +320,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
 text = "รหัสผ่าน"
 
-[node name="in_pass" type="LineEdit" parent="login_backgound"]
+[node name="in_pass" type="LineEdit" parent="login/login_backgound"]
 layout_mode = 0
 offset_left = 335.0
 offset_top = 280.0
@@ -178,7 +335,7 @@ placeholder_text = "กรอกรหัสผ่าน..."
 alignment = 1
 secret = true
 
-[node name="login_button" type="Button" parent="login_backgound"]
+[node name="login_button" type="Button" parent="login/login_backgound"]
 layout_mode = 0
 offset_left = 215.0
 offset_top = 383.0
@@ -204,7 +361,7 @@ theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
 text = "ล็อกอิน"
 
-[node name="register_buttom" type="Button" parent="login_backgound"]
+[node name="toregister_buttom" type="Button" parent="login/login_backgound"]
 layout_mode = 0
 offset_left = 454.0
 offset_top = 383.0
@@ -230,14 +387,14 @@ theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
 text = "สมัครบัญชี"
 
-[node name="box1" type="TextureRect" parent="."]
+[node name="box1" type="TextureRect" parent="login"]
 offset_left = 1212.0
 offset_top = 316.0
 offset_right = 1512.0
 offset_bottom = 916.0
 texture = ExtResource("6_eq6ik")
 
-[node name="oruse" type="Label" parent="box1"]
+[node name="oruse" type="Label" parent="login/box1"]
 layout_mode = 0
 offset_left = 97.0
 offset_top = 69.0
@@ -247,7 +404,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "หรือใช้"
 
-[node name="sign_in_google" type="Button" parent="box1"]
+[node name="sign_in_google" type="Button" parent="login/box1"]
 layout_mode = 0
 offset_left = 101.0
 offset_top = 186.0
@@ -259,7 +416,7 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ds5ck")
 text = "
 "
 
-[node name="anonymous" type="Button" parent="box1"]
+[node name="anonymous" type="Button" parent="login/box1"]
 layout_mode = 0
 offset_left = 100.0
 offset_top = 333.0
@@ -269,5 +426,9 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_qmgkw")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_5oww2")
 theme_override_styles/normal = SubResource("StyleBoxTexture_5oww2")
 
-[connection signal="pressed" from="box1/sign_in_google" to="." method="_on_sign_in_google_pressed"]
-[connection signal="pressed" from="box1/anonymous" to="." method="_on_anonymous_pressed"]
+[connection signal="pressed" from="register/login_backgound/back_button" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="register/login_backgound/register_buttom" to="." method="_on_register_buttom_pressed"]
+[connection signal="pressed" from="login/login_backgound/login_button" to="." method="_on_login_button_pressed"]
+[connection signal="pressed" from="login/login_backgound/toregister_buttom" to="." method="_on_toregister_buttom_pressed"]
+[connection signal="pressed" from="login/box1/sign_in_google" to="." method="_on_sign_in_google_pressed"]
+[connection signal="pressed" from="login/box1/anonymous" to="." method="_on_anonymous_pressed"]
