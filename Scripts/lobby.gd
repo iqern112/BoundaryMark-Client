@@ -117,7 +117,7 @@ func _on_ws_message_received(data: Dictionary):
 			update_room_list(data)
 		"room-created":
 			my_room_id = data.room_id
-			$PopupPanel.hide()
+			$create_room.hide()
 			get_node("/root/main")._load_scene("room", {"room_id": my_room_id})
 		"room-joined":
 			my_room_id = data.room_id
@@ -161,13 +161,14 @@ func update_room_list(lobby_state: Dictionary):
 			room_instances[room.room_id] = panel
 		
 		# อัปเดตข้อมูลใน panel
-		var room_id_label: Label = panel.get_node("scene_holder/lobby/room_list/ScrollContainer/VBoxContainer/RoomTemplate/HBoxContainer/VBoxContainer/RoomIDLabel")
-		var number_label: Label = panel.get_node("scene_holder/lobby/room_list/ScrollContainer/VBoxContainer/RoomTemplate/HBoxContainer/VBoxContainer/PlayersNumber")
-		var mode_label: Label = panel.get_node("scene_holder/lobby/room_list/ScrollContainer/VBoxContainer/RoomTemplate/HBoxContainer/mode")
-		var status_label: Label = panel.get_node("scene_holder/lobby/room_list/ScrollContainer/VBoxContainer/RoomTemplate/HBoxContainer/status")
-		var join_button: Button = panel.get_node("scene_holder/lobby/room_list/ScrollContainer/VBoxContainer/RoomTemplate/HBoxContainer/join")
-		
-		room_id_label.text = "Room ID: %s" % room.room_id
+		var room_id_label: Label = panel.get_node("VBoxContainer/HBoxContainer/RoomIDLabel")
+		var number_label: Label = panel.get_node("VBoxContainer/HBoxContainer/PlayersNumber")
+		var mode_label: Label = panel.get_node("VBoxContainer/HBoxContainer/mode")
+		var status_label: Label = panel.get_node("VBoxContainer/HBoxContainer/status")
+		var join_button: Button = panel.get_node("VBoxContainer/HBoxContainer/join")
+
+
+		#room_id_label.text = "Room ID: %s" % room.room_id
 		number_label.text = "%d/%d" % [room.players, room.max_players]
 		mode_label.text = "Mode: %s" % (room.mode if room.has("mode") else "Classic")
 		var status = room.status if room.has("status") else "Public"
@@ -186,7 +187,8 @@ func update_room_list(lobby_state: Dictionary):
 		panel.show()
 
 func _on_create_room_pressed() -> void:
-	$PopupPanel.popup()
+	$create_room.popup()
+
 
 func _on_create_pressed() -> void:
 	if selected_status == "Private" and (password_input.text.strip_edges().length() < 4 or password_input.text.contains(" ")):

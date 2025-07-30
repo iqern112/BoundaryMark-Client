@@ -1,13 +1,13 @@
+VBoxContainer
+Label
+PanelContainer
 Button
 TextureRect
 LineEdit
-PanelContainer
 Panel
 Control
-VBoxContainer
 ScrollContainer
 VScrollBar
-Label
 HBoxContainer
 Node2D
 Timer
