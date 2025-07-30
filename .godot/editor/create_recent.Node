@@ -1,7 +1,8 @@
+OptionButton
+Button
 VBoxContainer
 Label
 PanelContainer
-Button
 TextureRect
 LineEdit
 Panel

@@ -129,23 +129,23 @@ expand_mode = 1
 
 [node name="register" type="Label" parent="register/login_backgound"]
 layout_mode = 0
-offset_left = 266.0
-offset_top = 55.0
-offset_right = 544.0
-offset_bottom = 118.0
+offset_left = 321.0
+offset_top = 56.0
+offset_right = 485.0
+offset_bottom = 119.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
-text = "ลงชื่อสมัครบัญชี"
+text = "Register"
 
 [node name="email" type="Label" parent="register/login_backgound"]
 layout_mode = 0
-offset_left = 182.0
-offset_top = 173.0
-offset_right = 256.0
-offset_bottom = 229.0
+offset_left = 166.0
+offset_top = 178.0
+offset_right = 253.0
+offset_bottom = 234.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
-text = "อีเมล"
+text = "Email"
 
 [node name="in_mail" type="LineEdit" parent="register/login_backgound"]
 layout_mode = 0
@@ -158,18 +158,18 @@ theme_override_colors/font_placeholder_color = Color(0.412153, 0.412152, 0.41215
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-placeholder_text = "กรอกอีเมล..."
+placeholder_text = "Enter Email..."
 alignment = 1
 
 [node name="pass" type="Label" parent="register/login_backgound"]
 layout_mode = 0
-offset_left = 177.0
+offset_left = 165.0
 offset_top = 257.0
-offset_right = 297.0
+offset_right = 322.0
 offset_bottom = 313.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
-text = "รหัสผ่าน"
+text = "Password"
 
 [node name="in_pass" type="LineEdit" parent="register/login_backgound"]
 layout_mode = 0
@@ -182,19 +182,19 @@ theme_override_colors/font_placeholder_color = Color(0.411765, 0.411765, 0.41176
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-placeholder_text = "กรอกรหัสผ่าน..."
+placeholder_text = "Enter Password..."
 alignment = 1
 secret = true
 
 [node name="comfirm_pass" type="Label" parent="register/login_backgound"]
 layout_mode = 0
-offset_left = 176.0
-offset_top = 335.0
-offset_right = 296.0
-offset_bottom = 391.0
+offset_left = 165.0
+offset_top = 337.0
+offset_right = 322.0
+offset_bottom = 393.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
-text = "ยืนยันรหัส"
+text = "Password"
 
 [node name="in_comfirmpass" type="LineEdit" parent="register/login_backgound"]
 layout_mode = 0
@@ -207,7 +207,7 @@ theme_override_colors/font_placeholder_color = Color(0.411765, 0.411765, 0.41176
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-placeholder_text = "กรอกรหัสผ่าน..."
+placeholder_text = "comfirm password..."
 alignment = 1
 secret = true
 
@@ -235,7 +235,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-text = "กลับ"
+text = "back"
 
 [node name="register_buttom" type="Button" parent="register/login_backgound"]
 layout_mode = 0
@@ -261,7 +261,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-text = "สมัครบัญชี"
+text = "register"
 
 [node name="login" type="Control" parent="."]
 layout_mode = 3
@@ -280,23 +280,23 @@ expand_mode = 1
 
 [node name="email" type="Label" parent="login/login_backgound"]
 layout_mode = 0
-offset_left = 182.0
-offset_top = 173.0
-offset_right = 256.0
-offset_bottom = 229.0
+offset_left = 158.0
+offset_top = 179.0
+offset_right = 245.0
+offset_bottom = 235.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
-text = "อีเมล"
+text = "Email"
 
 [node name="login" type="Label" parent="login/login_backgound"]
 layout_mode = 0
-offset_left = 281.0
-offset_top = 56.0
-offset_right = 534.0
-offset_bottom = 119.0
+offset_left = 357.0
+offset_top = 59.0
+offset_right = 461.0
+offset_bottom = 122.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
-text = "ลงชื่อเข้าใช้งาน"
+text = "Login"
 
 [node name="in_mail" type="LineEdit" parent="login/login_backgound"]
 layout_mode = 0
@@ -309,18 +309,18 @@ theme_override_colors/font_placeholder_color = Color(0.412153, 0.412152, 0.41215
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-placeholder_text = "กรอกอีเมล..."
+placeholder_text = "Enter Email.."
 alignment = 1
 
 [node name="pass" type="Label" parent="login/login_backgound"]
 layout_mode = 0
-offset_left = 176.0
+offset_left = 156.0
 offset_top = 271.0
-offset_right = 296.0
+offset_right = 313.0
 offset_bottom = 327.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 35
-text = "รหัสผ่าน"
+text = "Password"
 
 [node name="in_pass" type="LineEdit" parent="login/login_backgound"]
 layout_mode = 0
@@ -333,7 +333,7 @@ theme_override_colors/font_placeholder_color = Color(0.411765, 0.411765, 0.41176
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-placeholder_text = "กรอกรหัสผ่าน..."
+placeholder_text = "Enter Password..."
 alignment = 1
 secret = true
 
@@ -361,7 +361,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-text = "ล็อกอิน"
+text = "login"
 
 [node name="toregister_buttom" type="Button" parent="login/login_backgound"]
 layout_mode = 0
@@ -387,7 +387,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_yllwf")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_jv1hq")
 theme_override_styles/normal = SubResource("StyleBoxFlat_jv1hq")
-text = "สมัครบัญชี"
+text = "register"
 
 [node name="box1" type="TextureRect" parent="login"]
 layout_mode = 0
@@ -399,13 +399,13 @@ texture = ExtResource("6_eq6ik")
 
 [node name="oruse" type="Label" parent="login/box1"]
 layout_mode = 0
-offset_left = 97.0
+offset_left = 82.0
 offset_top = 69.0
-offset_right = 204.0
+offset_right = 213.0
 offset_bottom = 132.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
-text = "หรือใช้"
+text = "or use"
 
 [node name="sign_in_google" type="Button" parent="login/box1"]
 layout_mode = 0
