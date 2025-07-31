@@ -1,3 +1,4 @@
+Panel
 OptionButton
 Button
 VBoxContainer
@@ -5,11 +6,9 @@ Label
 PanelContainer
 TextureRect
 LineEdit
-Panel
 Control
 ScrollContainer
 VScrollBar
 HBoxContainer
 Node2D
 Timer
-PopupPanel

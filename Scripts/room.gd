@@ -103,6 +103,7 @@ func _on_start_button_pressed():
 func _on_leave_room_pressed():
 	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("leave-room", {"room_id": room_id})
+	await get_tree().create_timer(0.3).timeout # รอ ทำให้เมื่อออกจากล็อบบี้แล้วมันไม่เกิดการโหลดห้องไม่ทัน
 	get_node("/root/main")._load_scene("lobby")
 	start_button.text = "Start Game!"
 	is_ready = false

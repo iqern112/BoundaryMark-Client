@@ -116,9 +116,9 @@ func _on_status_selected(index: int) -> void:
 	password_input.visible = selected_status == "Private"
 
 func _on_room_range_selected(index: int) -> void:
-	var range = ["1-20", "21-40", "41-60", "61-80", "81-100"][index]
-	var ws_manager = get_node("/root/main/ws_manager")
-	ws_manager.send_message("request-lobby-state", {"range": range})
+	var selected_range = ["1-20", "21-40", "41-60", "61-80", "81-100"][index]
+	ws_manager.send_message("request-lobby-state", {"range": selected_range})
+
 
 func _on_ws_message_received(data: Dictionary):
 	match data.type:
@@ -200,7 +200,6 @@ func _on_create_pressed() -> void:
 			print("❌ Password must be at least 4 characters and no spaces")
 		return
 	
-	var ws_manager = get_node("/root/main/ws_manager")
 	var message = {
 		"max_players": max_player_in_room,
 		"mode": selected_mode,
@@ -218,7 +217,6 @@ func _on_room_button_pressed(room_id: String, status: String) -> void:
 	if status == "Private":
 		join_password_popup.popup_centered()
 	else:
-		var ws_manager = get_node("/root/main/ws_manager")
 		ws_manager.send_message("join-room", {"room_id": room_id})
 
 func _on_confirm_join_pressed() -> void:
@@ -229,7 +227,6 @@ func _on_confirm_join_pressed() -> void:
 		else:
 			print("❌ Password must be at least 4 characters and no spaces")
 		return
-	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("join-room", {"room_id": pending_room_id, "password": password})
 
 func _on_cancel_join_pressed() -> void:
@@ -243,7 +240,31 @@ func _on_test_pressed() -> void:
 		"rooms": [
 			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
 			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
-			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"}
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
+			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
+			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
+			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
 		]
 	}
 	_on_ws_message_received(test_lobby_state)

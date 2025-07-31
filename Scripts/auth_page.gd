@@ -61,12 +61,12 @@ func _on_sign_in_google_pressed():
 	else:
 		Firebase.Auth.get_auth_localhost(provider, 8060)
 
-func send_token_to_server(id_token: String):
+func send_token_to_server(token: String):
 	print("⏱️ Start sending token")
 	request_start_time = Time.get_ticks_msec()
 	var url = "http://localhost:8000/verify"
 	var headers = ["Content-Type: application/json"]
-	var body = JSON.stringify({"idtoken": id_token})
+	var body = JSON.stringify({"idtoken": token})
 	request.request_completed.connect(_on_token_verified, CONNECT_ONE_SHOT)
 	var err = request.request(url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
@@ -74,7 +74,7 @@ func send_token_to_server(id_token: String):
 		noautoclose_popup.show_error("❌ Failed to send request: %s" % error_to_string(err))
 
 # auth_page.gd
-func _on_token_verified(result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray):
+func _on_token_verified(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray):
 	var duration = Time.get_ticks_msec() - request_start_time
 	print("✅ Token verified in %d ms" % duration)
 	var response_text = body.get_string_from_utf8()

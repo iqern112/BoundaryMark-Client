@@ -1,42 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://b6ic2qd2w50j1"]
+[gd_scene load_steps=10 format=3 uid="uid://b6ic2qd2w50j1"]
 
 [ext_resource type="Script" uid="uid://dgca2301ab7dm" path="res://Scripts/lobby.gd" id="1_nvaej"]
 [ext_resource type="Texture2D" uid="uid://38nnmnlrwal6" path="res://asset/paper1.png" id="2_y0s6v"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_nvaej"]
 load_path = "res://.godot/imported/backgound1.png-80059ff4dd6bfbf4a381b4fbe7b96a27.ctex"
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0s6v"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u1o2k"]
-bg_color = Color(0.862745, 0.862745, 0.862745, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nvaej"]
 corner_radius_top_left = 10
@@ -58,6 +26,18 @@ content_margin_top = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4233d"]
 content_margin_top = 10.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y0s6v"]
+bg_color = Color(0.929715, 0.929715, 0.929714, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="lobby" type="Node2D"]
 script = ExtResource("1_nvaej")
@@ -85,6 +65,8 @@ text = "Lobby"
 custom_minimum_size = Vector2(1920, 1080)
 layout_mode = 3
 anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
 
 [node name="TextureRect" type="TextureRect" parent="room_list"]
 layout_mode = 0
@@ -103,38 +85,13 @@ offset_bottom = 322.0
 
 [node name="create_room" type="Button" parent="room_list"]
 layout_mode = 0
-offset_left = 1159.0
-offset_top = 257.0
-offset_right = 1379.0
-offset_bottom = 317.0
-theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 35
-theme_override_styles/focus = SubResource("StyleBoxFlat_y0s6v")
-theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_y0s6v")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_y0s6v")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_y0s6v")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_u1o2k")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_u1o2k")
-theme_override_styles/hover = SubResource("StyleBoxFlat_y0s6v")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_y0s6v")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_u1o2k")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_y0s6v")
-theme_override_styles/normal = SubResource("StyleBoxFlat_y0s6v")
+offset_left = 1164.0
+offset_top = 261.0
+offset_right = 1384.0
+offset_bottom = 325.0
 text = "create room"
 
 [node name="ScrollContainer" type="ScrollContainer" parent="room_list"]
-clip_contents = false
 layout_mode = 0
 offset_left = 784.0
 offset_top = 370.0
@@ -237,11 +194,25 @@ layout_mode = 2
 text = "Cancel"
 
 [node name="test" type="Button" parent="."]
-offset_left = 292.0
-offset_top = 146.0
-offset_right = 454.0
-offset_bottom = 227.0
+offset_left = 1536.0
+offset_top = 259.0
+offset_right = 1698.0
+offset_bottom = 323.0
 text = "test"
+
+[node name="profile" type="Panel" parent="."]
+offset_left = 98.0
+offset_top = 190.0
+offset_right = 598.0
+offset_bottom = 490.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y0s6v")
+
+[node name="leader_board" type="Panel" parent="."]
+offset_left = 102.0
+offset_top = 521.0
+offset_right = 602.0
+offset_bottom = 1021.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y0s6v")
 
 [connection signal="pressed" from="room_list/create_room" to="." method="_on_create_room_pressed"]
 [connection signal="pressed" from="create_room/VBoxContainer/create" to="." method="_on_create_pressed"]
