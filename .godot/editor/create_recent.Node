@@ -1,12 +1,12 @@
+VBoxContainer
+Label
+Control
 Panel
 OptionButton
 Button
-VBoxContainer
-Label
 PanelContainer
 TextureRect
 LineEdit
-Control
 ScrollContainer
 VScrollBar
 HBoxContainer

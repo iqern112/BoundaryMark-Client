@@ -1,6 +1,7 @@
-res://Scenes/auth_page.tscn
 res://main.tscn
+res://Scenes/auth_page.tscn
 res://Scenes/lobby.tscn
 res://Scenes/room.tscn
 res://Scenes/game_room.tscn
 res://Scenes/room_template.tscn
+res://Scripts/lobby.gd

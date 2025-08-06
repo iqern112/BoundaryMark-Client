@@ -200,18 +200,32 @@ offset_right = 1698.0
 offset_bottom = 323.0
 text = "test"
 
-[node name="profile" type="Panel" parent="."]
+[node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(500, 300)
+layout_mode = 3
+anchors_preset = 0
 offset_left = 98.0
 offset_top = 190.0
-offset_right = 598.0
-offset_bottom = 490.0
+offset_right = 138.0
+offset_bottom = 230.0
+
+[node name="profile_bg" type="Panel" parent="Control"]
+offset_right = 500.0
+offset_bottom = 300.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_y0s6v")
 
-[node name="leader_board" type="Panel" parent="."]
+[node name="leader_board" type="Control" parent="."]
+custom_minimum_size = Vector2(500, 500)
+layout_mode = 3
+anchors_preset = 0
 offset_left = 102.0
 offset_top = 521.0
-offset_right = 602.0
-offset_bottom = 1021.0
+offset_right = 142.0
+offset_bottom = 561.0
+
+[node name="Ld_bg" type="Panel" parent="leader_board"]
+offset_right = 500.0
+offset_bottom = 500.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_y0s6v")
 
 [connection signal="pressed" from="room_list/create_room" to="." method="_on_create_room_pressed"]
