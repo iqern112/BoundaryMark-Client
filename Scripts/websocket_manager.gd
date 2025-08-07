@@ -150,7 +150,7 @@ func _on_data_received():
 	if data == null:
 		print("❌ Failed to parse JSON: %s" % data_str)
 		return
-	print("📥 WebSocket data: %s" % data)
+	#print("📥 WebSocket data: %s" % data)
 	if !data.has("type"):
 		print("❌ Error: Message missing type: %s" % data)
 		return

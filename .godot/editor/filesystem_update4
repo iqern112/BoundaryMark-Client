@@ -5,3 +5,4 @@ res://Scenes/auth_page.tscn
 res://Scenes/room.tscn
 res://Scenes/game_room.tscn
 res://Scenes/room_template.tscn
+res://Scripts/websocket_manager.gd

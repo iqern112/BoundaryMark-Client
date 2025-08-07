@@ -100,8 +100,8 @@ func _ready() -> void:
 	mode_option.item_selected.connect(_on_mode_selected)
 	status_option.item_selected.connect(_on_status_selected)
 	room_range_dropdown.item_selected.connect(_on_room_range_selected)
-	join_password_popup.get_node("VBoxContainer/Join").pressed.connect(_on_confirm_join_pressed)
-	join_password_popup.get_node("VBoxContainer/Cancel").pressed.connect(_on_cancel_join_pressed)
+	join_password_popup.get_node("VBoxContainer/Join").pressed.connect(_on_confirm_join_pressed)#อาจต้องแก้
+	join_password_popup.get_node("VBoxContainer/Cancel").pressed.connect(_on_cancel_join_pressed)#อาจต้องแก้
 	change_username_button.pressed.connect(_on_change_username_button_pressed)
 	confirm_username_button.pressed.connect(_on_confirm_username_pressed)
 	cancel_username_button.pressed.connect(_on_cancel_username_pressed)
@@ -229,6 +229,7 @@ func update_leaderboard(entries: Array) -> void:
 	print("📄 Leaderboard text: %s" % leaderboard_label.text)
 
 func update_room_list(lobby_state: Dictionary) -> void:
+	print("📥 Received lobby-state: %s" % JSON.stringify(lobby_state))
 	if not is_instance_valid(room_list_container):
 		if error_popup:
 			error_popup.show_error("❌ Error: room_list_container is null in update_room_list")
@@ -240,6 +241,7 @@ func update_room_list(lobby_state: Dictionary) -> void:
 		child.queue_free()
 	
 	for room in lobby_state.rooms:
+		print("🔍 Processing room: %s" % JSON.stringify(room))
 		var panel: PanelContainer = ROOM_TEMPLATE.instantiate()
 		room_list_container.add_child(panel)
 		
