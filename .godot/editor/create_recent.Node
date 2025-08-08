@@ -1,3 +1,6 @@
+TabBar
+TabContainer
+TextureRect
 RichTextLabel
 Label
 HBoxContainer
@@ -10,6 +13,3 @@ ItemList
 PanelContainer
 Control
 OptionButton
-TextureRect
-ScrollContainer
-VScrollBar

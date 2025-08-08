@@ -3,9 +3,9 @@ extends Node2D
 
 @onready var player_list_container: VBoxContainer = $player_inroom/VBoxContainer
 @onready var start_button: Button = $start_button
-@onready var chat_input: TextEdit = $chat_input
-@onready var chat_display: RichTextLabel = $chat_display
-@onready var send_chat_button: Button = $send_chat
+@onready var chat_input: TextEdit = $TabContainer/TabBar/chat_input
+@onready var chat_display: RichTextLabel = $TabContainer/TabBar/chat_display
+@onready var send_chat_button: Button = $TabContainer/TabBar/send_chat
 var room_id: String = ""
 var is_ready: bool = false
 
