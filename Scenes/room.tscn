@@ -1,18 +1,53 @@
-[gd_scene load_steps=7 format=3 uid="uid://cacku3bom5n1g"]
+[gd_scene load_steps=14 format=3 uid="uid://cacku3bom5n1g"]
 
 [ext_resource type="Script" uid="uid://e7igpybpflg5" path="res://Scripts/room.gd" id="1_mbine"]
 [ext_resource type="Texture2D" uid="uid://dc8m4g7g822dh" path="res://asset/รวมUI.png" id="2_lsht4"]
+[ext_resource type="PackedScene" uid="uid://dqilwtad600qb" path="res://Scenes/player_template.tscn" id="3_fr46g"]
+[ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/seza.png" id="4_4gp0m"]
+[ext_resource type="Texture2D" uid="uid://mts4rfpfdphi" path="res://asset/rama.png" id="4_6mpvv"]
+[ext_resource type="Texture2D" uid="uid://r52b278mhahd" path="res://asset/chin.png" id="5_phao3"]
+[ext_resource type="Texture2D" uid="uid://brl0h4q6i1f5v" path="res://asset/asog.png" id="6_ojh4s"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mbine"]
 load_path = "res://.godot/imported/backgound1.png-80059ff4dd6bfbf4a381b4fbe7b96a27.ctex"
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fr46g"]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fr46g"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(1, 1, 1, 0.635294)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mpvv"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mbine"]
-bg_color = Color(1, 1, 1, 0.858824)
+bg_color = Color(1, 1, 1, 0.470588)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsht4"]
 bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gkney"]
+content_margin_left = 10.0
+content_margin_top = 10.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
 
 [node name="Room" type="Node2D"]
 script = ExtResource("1_mbine")
@@ -22,7 +57,7 @@ offset_right = 1920.0
 offset_bottom = 1080.0
 texture = SubResource("CompressedTexture2D_mbine")
 
-[node name="TextureRect" type="TextureRect" parent="."]
+[node name="avatar_bg_box" type="TextureRect" parent="."]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -34,47 +69,106 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("2_lsht4")
 
-[node name="player_inroom" type="Panel" parent="."]
-offset_left = 637.0
-offset_top = 336.0
-offset_right = 1068.0
-offset_bottom = 867.0
-theme_override_styles/panel = SubResource("StyleBoxTexture_fr46g")
+[node name="MyPlayerPanel" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(400, 200)
+offset_left = 1335.0
+offset_top = 158.0
+offset_right = 1735.0
+offset_bottom = 358.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_fr46g")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="player_inroom"]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 0.132
-anchor_top = -0.075
-anchor_right = 0.132
-anchor_bottom = -0.075
-offset_left = -61.892
-offset_top = 38.825
-offset_right = 367.108
-offset_bottom = 564.825
+[node name="VBoxContainer" type="VBoxContainer" parent="MyPlayerPanel"]
+layout_mode = 2
 
-[node name="room_id" type="Label" parent="."]
+[node name="UsernameLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "UsernameLabel"
+
+[node name="TitleLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "TitleLabel"
+
+[node name="StatusLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "StatusLabel"
+
+[node name="UsernameLabel4" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "PositionLabel"
+
+[node name="RoomInfo" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RoomLabel" type="Label" parent="RoomInfo"]
+layout_mode = 0
 offset_left = 637.0
 offset_top = 113.0
 offset_right = 1049.0
-offset_bottom = 197.0
+offset_bottom = 176.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 40
 text = "Room:"
 horizontal_alignment = 1
 
+[node name="ModeLabel" type="Label" parent="RoomInfo"]
+layout_mode = 0
+offset_left = 580.0
+offset_top = 185.0
+offset_right = 735.0
+offset_bottom = 233.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "ModeLabel"
+
+[node name="PlayerCountLabel" type="Label" parent="RoomInfo"]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 182.0
+offset_right = 1121.0
+offset_bottom = 230.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "PlayerNum"
+
+[node name="PlayerListContainer" type="VBoxContainer" parent="."]
+anchors_preset = -1
+anchor_left = 0.132
+anchor_top = -0.075
+anchor_right = 0.132
+anchor_bottom = -0.075
+offset_left = 572.0
+offset_top = 338.0
+offset_right = 1113.0
+offset_bottom = 858.0
+
+[node name="player_template" parent="PlayerListContainer" instance=ExtResource("3_fr46g")]
+layout_mode = 2
+
 [node name="start_button" type="Button" parent="."]
-offset_left = 1428.0
-offset_top = 858.0
-offset_right = 1643.0
-offset_bottom = 924.0
+offset_left = 1347.0
+offset_top = 841.0
+offset_right = 1507.0
+offset_bottom = 907.0
 text = "start game"
 
 [node name="leave_room" type="Button" parent="."]
-offset_left = 174.0
-offset_top = 866.0
-offset_right = 382.0
-offset_bottom = 929.0
+offset_left = 1573.0
+offset_top = 845.0
+offset_right = 1731.0
+offset_bottom = 908.0
 text = "leave
 "
 
@@ -84,38 +178,119 @@ offset_left = 1338.0
 offset_top = 385.0
 offset_right = 1738.0
 offset_bottom = 785.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6mpvv")
 current_tab = 0
 
-[node name="TabBar" type="TabBar" parent="TabContainer"]
+[node name="Chat" type="TabBar" parent="TabContainer"]
 layout_mode = 2
 metadata/_tab_index = 0
 
-[node name="chat_display" type="RichTextLabel" parent="TabContainer/TabBar"]
-offset_left = 23.0
-offset_top = 14.0
-offset_right = 382.0
-offset_bottom = 193.0
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Chat"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+theme_override_constants/separation = 20
+
+[node name="chat_display" type="RichTextLabel" parent="TabContainer/Chat/VBoxContainer"]
+custom_minimum_size = Vector2(380, 200)
+layout_mode = 2
+theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mbine")
 
-[node name="send_chat" type="Button" parent="TabContainer/TabBar"]
-offset_left = 307.0
-offset_top = 222.0
-offset_right = 383.0
-offset_bottom = 271.0
-text = "send"
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Chat/VBoxContainer"]
+layout_mode = 2
 
-[node name="chat_input" type="TextEdit" parent="TabContainer/TabBar"]
-offset_left = 21.0
-offset_top = 226.0
-offset_right = 283.0
-offset_bottom = 274.0
+[node name="chat_input" type="TextEdit" parent="TabContainer/Chat/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(330, 0)
+layout_mode = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_lsht4")
 
-[node name="TabBar2" type="TabBar" parent="TabContainer"]
+[node name="send_chat" type="Button" parent="TabContainer/Chat/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "send"
+
+[node name="Settings" type="TabBar" parent="TabContainer"]
 visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
+[node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -16.0
+offset_right = 16.0
+offset_bottom = 80.0
+grow_horizontal = 2
+
+[node name="MaxPlayersOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+
+[node name="ModeOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="StatusOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Button" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+
+[node name="Button2" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+
+[node name="LeaderPopup" type="PopupPanel" parent="."]
+position = Vector2i(650, 223)
+size = Vector2i(400, 400)
+visible = true
+theme_override_styles/panel = SubResource("StyleBoxFlat_gkney")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeaderPopup"]
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 390.0
+offset_bottom = 390.0
+theme_override_constants/separation = 30
+
+[node name="selectLeader" type="Label" parent="LeaderPopup/VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Select Leader"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="LeaderPopup/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="seza" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("4_4gp0m")
+
+[node name="chin" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("5_phao3")
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="LeaderPopup/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="asog" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("6_ojh4s")
+
+[node name="rama" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer2"]
+layout_mode = 2
+texture_normal = ExtResource("4_6mpvv")
+
 [connection signal="pressed" from="start_button" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="leave_room" to="." method="_on_leave_room_pressed"]
-[connection signal="pressed" from="TabContainer/TabBar/send_chat" to="." method="_on_send_chat_pressed"]
+[connection signal="pressed" from="TabContainer/Chat/VBoxContainer/HBoxContainer/send_chat" to="." method="_on_send_chat_pressed"]
