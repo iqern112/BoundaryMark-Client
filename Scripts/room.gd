@@ -66,30 +66,56 @@ func update_room_ui(room_state: Dictionary):
 	mode_label.text = "Mode: " + room_state.mode
 	player_count_label.text = "จำนวน: " + str(room_state.players.size()) + "/" + str(room_state.max_players)
 	
-	# ข้อมูลผู้เล่นตัวเอง
-	var my_player = room_state.players.filter(func(p): return p.uid == my_uid)[0]
-	my_username_label.text = "ผู้เล่น: " + my_player.username
-	my_title_label.text = "ฉายา: " + my_player.title
-	my_status_label.text = "สถานะ: " + ("พร้อม" if is_ready else "ไม่พร้อม")
-	my_position_label.text = "ตำแหน่ง: " + ("เจ้าของห้อง" if room_state.owner_uid == my_uid else "ไม่ใช่เจ้าของห้อง")
+	# แปลง players เป็น array ตามชนิดข้อมูลที่ได้รับ
+	print(typeof(room_state.players))  # 17 = Dictionary, 18 = Array
+	print(room_state.players)
+	var players_array = []
+	if typeof(room_state.players) == TYPE_DICTIONARY:
+		for key in room_state.players.keys():
+			players_array.append(room_state.players[key])
+	elif typeof(room_state.players) == TYPE_ARRAY:
+		players_array = room_state.players
+	else:
+		print("Error: room_state.players is neither Dictionary nor Array")
+		return
 	
-	# แสดง/ซ่อนส่วนควบคุมการตั้งค่าสำหรับผู้เล่นที่ไม่ใช่เจ้าของห้อง
+	# หาผู้เล่นตัวเอง
+	var filtered_players = players_array.filter(func(p): return p.uid == my_uid)
+	var my_player = null
+	if filtered_players.size() > 0:
+		my_player = filtered_players[0]
+	else:
+		my_player = null
+	
+	if my_player != null:
+		my_username_label.text = "ผู้เล่น: " + my_player.username
+		my_title_label.text = "ฉายา: " + my_player.title
+		my_status_label.text = "สถานะ: " + ("พร้อม" if is_ready else "ไม่พร้อม")
+		my_position_label.text = "ตำแหน่ง: " + ("เจ้าของห้อง" if room_state.owner_uid == my_uid else "ไม่ใช่เจ้าของห้อง")
+	else:
+		my_username_label.text = "ผู้เล่น: ไม่พบข้อมูล"
+		my_title_label.text = ""
+		my_status_label.text = ""
+		my_position_label.text = ""
+
+	# แสดง/ซ่อนส่วนควบคุมการตั้งค่าสำหรับเจ้าของห้อง
 	var settings_container = $TabContainer/Settings/VBoxContainer
 	settings_container.visible = room_state.owner_uid == my_uid
-	
+
 	# รายชื่อผู้เล่น
 	for child in player_list_container.get_children():
 		child.queue_free()
-	for player in room_state.players:
+	for player in players_array:
 		var player_instance = player_template.instantiate()
 		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/UsernameLabel").text = "ผู้เล่น: " + player.username
 		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/HBoxContainer/TitleLabel").text = "ฉายา: " + player.title
-		player_instance.get_node("$HBoxContainer/Panel/VBoxContainer/HBoxContainer/StatusLabel").text = "สถานะ: " + ("พร้อม" if room_state.ready[player.uid] else "ไม่พร้อม")
-		var avatar_path = "res://assets/leaders/" + player.leader_avatar + ".png" if player.leader_avatar != "?" else "res://assets/question_mark.png"
+		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/HBoxContainer/StatusLabel").text = "สถานะ: " + ("พร้อม" if room_state.ready[player.uid] else "ไม่พร้อม")
+		var avatar_path = "res://assets/leaders/" + player.leader_avatar + ".png" if player.leader_avatar != "" else "res://assets/question_mark.png"
 		player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(avatar_path)
 		if player.uid == my_uid and room_state.mode != "Random leader":
-			player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state.mode, room_state.players))
+			player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state.mode, players_array))
 		player_list_container.add_child(player_instance)
+
 
 func _on_avatar_pressed(mode: String, all_players: Array):
 	# อ้างถึง TextureButton ใน LeaderPopup

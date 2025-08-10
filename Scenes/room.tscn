@@ -97,7 +97,7 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
 text = "StatusLabel"
 
-[node name="UsernameLabel4" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+[node name="PositionLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
@@ -234,13 +234,15 @@ layout_mode = 2
 layout_mode = 2
 size_flags_horizontal = 4
 
-[node name="Button" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+[node name="apply_settings_button" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
+text = "apply"
 
-[node name="Button2" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+[node name="cancel_settings_button" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
+text = "cancel_settings_button"
 
 [node name="LeaderPopup" type="PopupPanel" parent="."]
 position = Vector2i(650, 223)
@@ -285,7 +287,3 @@ texture_normal = ExtResource("6_ojh4s")
 [node name="rama" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 texture_normal = ExtResource("4_6mpvv")
-
-[connection signal="pressed" from="start_button" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="leave_room" to="." method="_on_leave_room_pressed"]
-[connection signal="pressed" from="TabContainer/Chat/VBoxContainer/HBoxContainer/send_chat" to="." method="_on_send_chat_pressed"]
