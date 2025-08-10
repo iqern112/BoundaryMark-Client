@@ -1,12 +1,11 @@
-[gd_scene load_steps=14 format=3 uid="uid://cacku3bom5n1g"]
+[gd_scene load_steps=13 format=3 uid="uid://cacku3bom5n1g"]
 
 [ext_resource type="Script" uid="uid://e7igpybpflg5" path="res://Scripts/room.gd" id="1_mbine"]
 [ext_resource type="Texture2D" uid="uid://dc8m4g7g822dh" path="res://asset/รวมUI.png" id="2_lsht4"]
-[ext_resource type="PackedScene" uid="uid://dqilwtad600qb" path="res://Scenes/player_template.tscn" id="3_fr46g"]
-[ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/seza.png" id="4_4gp0m"]
-[ext_resource type="Texture2D" uid="uid://mts4rfpfdphi" path="res://asset/rama.png" id="4_6mpvv"]
-[ext_resource type="Texture2D" uid="uid://r52b278mhahd" path="res://asset/chin.png" id="5_phao3"]
-[ext_resource type="Texture2D" uid="uid://brl0h4q6i1f5v" path="res://asset/asog.png" id="6_ojh4s"]
+[ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/leader1.png" id="4_4gp0m"]
+[ext_resource type="Texture2D" uid="uid://mts4rfpfdphi" path="res://asset/leader4.png" id="4_6mpvv"]
+[ext_resource type="Texture2D" uid="uid://r52b278mhahd" path="res://asset/leader2.png" id="5_phao3"]
+[ext_resource type="Texture2D" uid="uid://brl0h4q6i1f5v" path="res://asset/leader3.png" id="6_ojh4s"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mbine"]
 load_path = "res://.godot/imported/backgound1.png-80059ff4dd6bfbf4a381b4fbe7b96a27.ctex"
@@ -154,9 +153,6 @@ offset_top = 338.0
 offset_right = 1113.0
 offset_bottom = 858.0
 
-[node name="player_template" parent="PlayerListContainer" instance=ExtResource("3_fr46g")]
-layout_mode = 2
-
 [node name="start_button" type="Button" parent="."]
 offset_left = 1347.0
 offset_top = 841.0
@@ -249,7 +245,6 @@ layout_mode = 2
 [node name="LeaderPopup" type="PopupPanel" parent="."]
 position = Vector2i(650, 223)
 size = Vector2i(400, 400)
-visible = true
 theme_override_styles/panel = SubResource("StyleBoxFlat_gkney")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="LeaderPopup"]

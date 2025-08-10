@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r52b278mhahd"
-path="res://.godot/imported/chin.png-5b951e5efd53589409873ce5dd4f4869.ctex"
+uid="uid://brl0h4q6i1f5v"
+path="res://.godot/imported/leader3.png-0edabbf5c7abbddf60582b7127bbbdab.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/chin.png"
-dest_files=["res://.godot/imported/chin.png-5b951e5efd53589409873ce5dd4f4869.ctex"]
+source_file="res://asset/leader3.png"
+dest_files=["res://.godot/imported/leader3.png-0edabbf5c7abbddf60582b7127bbbdab.ctex"]
 
 [params]
 

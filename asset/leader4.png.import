@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://brl0h4q6i1f5v"
-path="res://.godot/imported/asog.png-7514c0556a74bca3af6cbf69ffac24a3.ctex"
+uid="uid://mts4rfpfdphi"
+path="res://.godot/imported/leader4.png-abd5533dae774a075d59f1f3cef208fb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/asog.png"
-dest_files=["res://.godot/imported/asog.png-7514c0556a74bca3af6cbf69ffac24a3.ctex"]
+source_file="res://asset/leader4.png"
+dest_files=["res://.godot/imported/leader4.png-abd5533dae774a075d59f1f3cef208fb.ctex"]
 
 [params]
 

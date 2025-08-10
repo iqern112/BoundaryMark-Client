@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bpjrw6f5t7ax6"
-path="res://.godot/imported/seza.png-86d211f3c33d376c8dca4c4711110b63.ctex"
+uid="uid://r52b278mhahd"
+path="res://.godot/imported/leader2.png-b06ac26e3e07b9523638893c5d37fe45.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/seza.png"
-dest_files=["res://.godot/imported/seza.png-86d211f3c33d376c8dca4c4711110b63.ctex"]
+source_file="res://asset/leader2.png"
+dest_files=["res://.godot/imported/leader2.png-b06ac26e3e07b9523638893c5d37fe45.ctex"]
 
 [params]
 

@@ -1,116 +1,147 @@
-# room.gd
 extends Node2D
 
-@onready var player_list_container: VBoxContainer = $player_inroom/VBoxContainer
-@onready var start_button: Button = $start_button
-@onready var chat_input: TextEdit = $TabContainer/TabBar/chat_input
-@onready var chat_display: RichTextLabel = $TabContainer/TabBar/chat_display
-@onready var send_chat_button: Button = $TabContainer/TabBar/send_chat
+@onready var room_label: Label = $RoomInfo/RoomLabel
+@onready var mode_label: Label = $RoomInfo/ModeLabel
+@onready var player_count_label: Label = $RoomInfo/PlayerCountLabel
+@onready var player_list_container: VBoxContainer = $PlayerListContainer
+@onready var my_username_label: Label = $MyPlayerPanel/VBoxContainer/UsernameLabel
+@onready var my_title_label: Label = $MyPlayerPanel/VBoxContainer/TitleLabel
+@onready var my_status_label: Label = $MyPlayerPanel/VBoxContainer/StatusLabel
+@onready var my_position_label: Label = $MyPlayerPanel/VBoxContainer/PositionLabel
+@onready var max_players_option: OptionButton = $TabContainer/Settings/VBoxContainer/MaxPlayersOption
+@onready var mode_option: OptionButton = $TabContainer/Settings/VBoxContainer/ModeOption
+@onready var status_option: OptionButton = $TabContainer/Settings/VBoxContainer/StatusOption
+@onready var apply_settings_button: Button = $TabContainer/Settings/VBoxContainer/HBoxContainer/apply_settings_button
+@onready var chat_input: TextEdit = $TabContainer/Chat/VBoxContainer/HBoxContainer/chat_input
+@onready var chat_display: RichTextLabel = $TabContainer/Chat/VBoxContainer/chat_display
+@onready var send_chat_button: Button = $TabContainer/Chat/VBoxContainer/HBoxContainer/send_chat
+@onready var ready_button: Button = $start_button
+@onready var leave_button: Button = $leave_room
+@onready var noautoclose_popup = get_node("/root/main/noautoclose_popup")
+@onready var autoclose_popup = get_node("/root/main/autoclose_popup")
+@onready var leader_popup: PopupPanel = $LeaderPopup
+
 var room_id: String = ""
 var is_ready: bool = false
+var my_uid: String = "" # ตั้งค่าจาก ws_manager หรือ auth
+var leader_options = ["leader1", "leader2", "leader3", "leader4"]
+var player_template = preload("res://scenes/player_template.tscn") # PanelContainer กับ UsernameLabel, TitleLabel, StatusLabel, AvatarTextureButton
 
 func _ready():
-	if not is_instance_valid(player_list_container):
-		print("❌ Error: player_list_container is null")
-		return
-	if not is_instance_valid(start_button):
-		print("❌ Error: start_button is null")
-		return
-	if not is_instance_valid(chat_input):
-		print("❌ Error: chat_input is null")
-		return
-	if not is_instance_valid(chat_display):
-		print("❌ Error: chat_display is null")
-		return
-	if not is_instance_valid(send_chat_button):
-		print("❌ Error: send_chat_button is null")
-		return
 	var ws_manager = get_node("/root/main/ws_manager")
-	if not is_instance_valid(ws_manager):
-		print("❌ Error: ws_manager is null")
-		return
-	if not ws_manager.ws_message_received.is_connected(_on_ws_message_received):
-		ws_manager.ws_message_received.connect(_on_ws_message_received)
-	room_id = get_meta("params").room_id if has_meta("params") else ""
-	if room_id.is_empty():
-		print("❌ Error: room_id is empty")
-	else:
-		print("✅ Room initialized: room_id=%s" % room_id)
+	ws_manager.ws_message_received.connect(_on_ws_message_received)
+	ready_button.connect("pressed", _on_ready_pressed)
+	leave_button.connect("pressed", _on_leave_room_pressed)
+	send_chat_button.connect("pressed", _on_send_chat_pressed)
+	apply_settings_button.connect("pressed", _on_apply_settings_pressed)
+	
+	# ตั้งค่า OptionButton
+	max_players_option.add_item("2")
+	max_players_option.add_item("3")
+	max_players_option.add_item("4")
+	mode_option.add_item("Repeatable leaders")
+	mode_option.add_item("Random leader")
+	mode_option.add_item("Unique leader")
+	status_option.add_item("Public")
+	status_option.add_item("Private")
+	
+	# ตั้งค่า TabContainer ให้เลือกแท็บ Chat เป็นค่าเริ่มต้น
+	var tab_container = $TabContainer
+	tab_container.current_tab = 0 # แท็บ Chat
 
 func _on_ws_message_received(data: Dictionary):
-	print("📥 Received message: %s" % data)
 	match data.type:
-		"error":
-			print("❌ Error: %s" % data.error)
-		"room-joined":
-			print("✅ Joined room: room_id=%s" % data.room_id)
-			room_id = data.room_id
 		"room-state":
-			print("📥 Room state: room_id=%s, players=%s, ready=%s" % [data.room_id, data.players, data.ready])
-			update_player_list(data)
-			if data.state == "playing" && all_players_ready(data.ready):
-				print("✅ All players ready, loading game_room")
-				get_node("/root/main")._load_scene("game_room", {"room_id": room_id})
-		"chat":
-			if is_instance_valid(chat_display):
-				print("📥 Chat message: sender=%s, username=%s, message=%s" % [data.sender, data.get("username", "Unknown"), data.message])
-				display_chat_message(data)
-			else:
-				print("❌ Error: chat_display is null when receiving chat")
+			update_room_ui(data)
+		"lobby-joined":
+			if data.reason:
+				autoclose_popup.show_error_autoclose(data.reason)
+			get_node("/root/main")._load_scene("lobby")
+		"error":
+			noautoclose_popup.show_error(data.error)
 
-func update_player_list(room_state: Dictionary):
-	if not is_instance_valid(player_list_container):
-		print("❌ Error: player_list_container is null in update_player_list")
-		return
+func update_room_ui(room_state: Dictionary):
+	room_id = room_state.room_id
+	room_label.text = "Room: " + room_state.room_id
+	mode_label.text = "Mode: " + room_state.mode
+	player_count_label.text = "จำนวน: " + str(room_state.players.size()) + "/" + str(room_state.max_players)
 	
+	# ข้อมูลผู้เล่นตัวเอง
+	var my_player = room_state.players.filter(func(p): return p.uid == my_uid)[0]
+	my_username_label.text = "ผู้เล่น: " + my_player.username
+	my_title_label.text = "ฉายา: " + my_player.title
+	my_status_label.text = "สถานะ: " + ("พร้อม" if is_ready else "ไม่พร้อม")
+	my_position_label.text = "ตำแหน่ง: " + ("เจ้าของห้อง" if room_state.owner_uid == my_uid else "ไม่ใช่เจ้าของห้อง")
+	
+	# แสดง/ซ่อนส่วนควบคุมการตั้งค่าสำหรับผู้เล่นที่ไม่ใช่เจ้าของห้อง
+	var settings_container = $TabContainer/Settings/VBoxContainer
+	settings_container.visible = room_state.owner_uid == my_uid
+	
+	# รายชื่อผู้เล่น
 	for child in player_list_container.get_children():
 		child.queue_free()
-	
 	for player in room_state.players:
-		var label = Label.new()
-		var username = player.username if player.has("username") else "Unknown"
-		var uid = player.uid if player.has("uid") else ""
-		var ready_status = "Ready" if room_state.ready.get(uid, false) else "Not Ready"
-		label.text = "Player: %s | Status: %s" % [username, ready_status]
-		player_list_container.add_child(label)
-		print("✅ Updated player: uid=%s, username=%s, status=%s" % [uid, username, ready_status])
+		var player_instance = player_template.instantiate()
+		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/UsernameLabel").text = "ผู้เล่น: " + player.username
+		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/HBoxContainer/TitleLabel").text = "ฉายา: " + player.title
+		player_instance.get_node("$HBoxContainer/Panel/VBoxContainer/HBoxContainer/StatusLabel").text = "สถานะ: " + ("พร้อม" if room_state.ready[player.uid] else "ไม่พร้อม")
+		var avatar_path = "res://assets/leaders/" + player.leader_avatar + ".png" if player.leader_avatar != "?" else "res://assets/question_mark.png"
+		player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(avatar_path)
+		if player.uid == my_uid and room_state.mode != "Random leader":
+			player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state.mode, room_state.players))
+		player_list_container.add_child(player_instance)
 
-func all_players_ready(ready_status: Dictionary) -> bool:
-	for player in ready_status:
-		if !ready_status[player]:
-			return false
-	return ready_status.size() >= 2
+func _on_avatar_pressed(mode: String, all_players: Array):
+	# อ้างถึง TextureButton ใน LeaderPopup
+	var buttons = [
+		$LeaderPopup/VBoxContainer/HBoxContainer/seza,  # leader1
+		$LeaderPopup/VBoxContainer/HBoxContainer/chin, # leader2
+		$LeaderPopup/VBoxContainer/HBoxContainer2/asog, # leader3
+		$LeaderPopup/VBoxContainer/HBoxContainer2/rama # leader4
+	]
+	
+	# อัปเดต TextureButton ตาม leader_options
+	for i in range(leader_options.size()):
+		var leader = leader_options[i]
+		var button = buttons[i]
+		button.texture_normal = load("res://assets/leaders/" + leader + ".png")
+		button.disabled = false
+		if mode == "Unique leader":
+			for p in all_players:
+				if p.leader_avatar == leader and p.uid != my_uid:
+					button.disabled = true
+					break
+		# ลบการเชื่อมต่อสัญญาณเก่าทั้งหมด
+		if button.is_connected("pressed", _on_leader_selected):
+			button.disconnect("pressed", _on_leader_selected)
+		# เชื่อมต่อสัญญาณใหม่
+		button.connect("pressed", _on_leader_selected.bind(leader))
+	
+	# แสดง LeaderPopup
+	leader_popup.popup_centered()
 
-func display_chat_message(chat_data: Dictionary):
-	if not is_instance_valid(chat_display):
-		print("❌ Error: chat_display is null in display_chat_message")
-		return
-	var sender = chat_data.get("username", chat_data.sender)
-	var message = chat_data.message
-	var time = Time.get_time_string_from_unix_time(chat_data.timestamp / 1000)
-	chat_display.append_text("[color=gray][%s][/color] [color=blue]%s[/color]: %s\n" % [time, sender, message])
-	chat_display.scroll_to_line(chat_display.get_line_count() - 1)
-	print("✅ Displayed chat: %s: %s" % [sender, message])
-
-func _on_start_button_pressed():
-	is_ready = !is_ready
-	start_button.text = "Ready..." if is_ready else "Start Game!"
+func _on_leader_selected(new_leader: String):
 	var ws_manager = get_node("/root/main/ws_manager")
-	var message = {"room_id": room_id, "ready": is_ready}
-	print("📤 Sending mark-ready: %s" % message)
-	ws_manager.send_message("mark-ready", message)
+	ws_manager.send_message("change-leader", {"room_id": room_id, "new_leader": new_leader})
+	leader_popup.hide()
+
+func _on_apply_settings_pressed():
+	var new_max = int(max_players_option.text)
+	var new_mode = mode_option.text
+	var new_status = status_option.text
+	var ws_manager = get_node("/root/main/ws_manager")
+	ws_manager.send_message("update-room-settings", {"room_id": room_id, "max_players": new_max, "mode": new_mode, "status": new_status})
+
+func _on_ready_pressed():
+	is_ready = !is_ready
+	ready_button.text = "พร้อม" if is_ready else "ไม่พร้อม"
+	var ws_manager = get_node("/root/main/ws_manager")
+	ws_manager.send_message("mark-ready", {"room_id": room_id, "ready": is_ready})
 
 func _on_leave_room_pressed():
 	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("leave-room", {"room_id": room_id})
-	await get_tree().create_timer(0.3).timeout # รอ ทำให้เมื่อออกจากล็อบบี้แล้วมันไม่เกิดการโหลดห้องไม่ทัน
 	get_node("/root/main")._load_scene("lobby")
-	start_button.text = "Start Game!"
-	is_ready = false
-	if is_instance_valid(chat_display):
-		chat_display.clear()
-	else:
-		print("❌ Error: chat_display is null when clearing")
 
 func _on_send_chat_pressed():
 	var message = chat_input.text.strip_edges()
@@ -118,10 +149,12 @@ func _on_send_chat_pressed():
 		print("❌ Invalid chat message")
 		return
 	var ws_manager = get_node("/root/main/ws_manager")
-	var chat_message = {
-		"room_id": room_id,
-		"message": message
-	}
-	print("📤 Sending chat: %s" % chat_message)
-	ws_manager.send_message("chat", chat_message)
+	ws_manager.send_message("chat", {"room_id": room_id, "message": message})
 	chat_input.text = ""
+
+func display_chat_message(chat_data: Dictionary):
+	var sender = chat_data.get("username", chat_data.sender)
+	var message = chat_data.message
+	var time = Time.get_time_string_from_unix_time(chat_data.timestamp / 1000)
+	chat_display.append_text("[color=gray][%s][/color] [color=blue]%s[/color]: %s\n" % [time, sender, message])
+	chat_display.scroll_to_line(chat_display.get_line_count() - 1)
