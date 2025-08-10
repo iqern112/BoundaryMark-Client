@@ -21,9 +21,12 @@ extends Node2D
 @onready var autoclose_popup = get_node("/root/main/autoclose_popup")
 @onready var leader_popup: PopupPanel = $LeaderPopup
 
+var room_state = {}  # เก็บสถานะปัจจุบันของห้อง
+var my_uid = "uid_1234" # จำลอง uid ของเรา
+
 var room_id: String = ""
 var is_ready: bool = false
-var my_uid: String = "" # ตั้งค่าจาก ws_manager หรือ auth
+#var my_uid: String = "" # ตั้งค่าจาก ws_manager หรือ auth
 var leader_options = ["leader1", "leader2", "leader3", "leader4"]
 var player_template = preload("res://scenes/player_template.tscn") # PanelContainer กับ UsernameLabel, TitleLabel, StatusLabel, AvatarTextureButton
 
@@ -48,6 +51,10 @@ func _ready():
 	# ตั้งค่า TabContainer ให้เลือกแท็บ Chat เป็นค่าเริ่มต้น
 	var tab_container = $TabContainer
 	tab_container.current_tab = 0 # แท็บ Chat
+	
+	
+	$BtnTestCreateRoom.connect("pressed", Callable(self, "_on_test_create_room"))
+	$BtnTestJoinRoom.connect("pressed", Callable(self, "_on_test_join_room"))
 
 func _on_ws_message_received(data: Dictionary):
 	match data.type:
@@ -110,7 +117,7 @@ func update_room_ui(room_state: Dictionary):
 		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/UsernameLabel").text = "ผู้เล่น: " + player.username
 		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/HBoxContainer/TitleLabel").text = "ฉายา: " + player.title
 		player_instance.get_node("HBoxContainer/Panel/VBoxContainer/HBoxContainer/StatusLabel").text = "สถานะ: " + ("พร้อม" if room_state.ready[player.uid] else "ไม่พร้อม")
-		var avatar_path = "res://assets/leaders/" + player.leader_avatar + ".png" if player.leader_avatar != "" else "res://assets/question_mark.png"
+		var avatar_path = "res://assets/leaders/" + player.leader_avatar + ".png" if player.leader_avatar != "" else "res://asset/question_mark.png"
 		player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(avatar_path)
 		if player.uid == my_uid and room_state.mode != "Random leader":
 			player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state.mode, players_array))
@@ -184,3 +191,47 @@ func display_chat_message(chat_data: Dictionary):
 	var time = Time.get_time_string_from_unix_time(chat_data.timestamp / 1000)
 	chat_display.append_text("[color=gray][%s][/color] [color=blue]%s[/color]: %s\n" % [time, sender, message])
 	chat_display.scroll_to_line(chat_display.get_line_count() - 1)
+
+func _on_test_create_room():
+	var test_room_state = {
+		"type": "room-state",
+		"room_id": "room_123",
+		"owner_uid": my_uid,
+		"mode": "Repeatable leaders",
+		"max_players": 4,
+		"players": [
+			{
+				"uid": my_uid,
+				"username": "Player_Test",
+				"title": "นักรบ",
+				"leader_avatar": "leader1"
+			}
+		],
+		"ready": { my_uid: false }
+	}
+	_on_ws_message_received(test_room_state)
+
+func _on_test_join_room():
+	var test_room_state = {
+		"type": "room-state",
+		"room_id": "room_123",
+		"owner_uid": "uid_owner",
+		"mode": "Unique leader",
+		"max_players": 3,
+		"players": [
+			{
+				"uid": "uid_owner",
+				"username": "Owner",
+				"title": "หัวหน้า",
+				"leader_avatar": "leader2"
+			},
+			{
+				"uid": my_uid,
+				"username": "Player_Test",
+				"title": "ลูกทีม",
+				"leader_avatar": ""
+			}
+		],
+		"ready": { "uid_owner": true, my_uid: false }
+	}
+	_on_ws_message_received(test_room_state)
