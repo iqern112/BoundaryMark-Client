@@ -24,6 +24,7 @@ extends Node2D
 @onready var confirm_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/ConfirmButton
 @onready var cancel_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/CancelButton
 const ROOM_TEMPLATE = preload("res://Scenes/room_template.tscn")
+#@onready var main_node = get_node("/root/main")
 
 var max_player_in_room: int = 2
 var selected_mode: String = "Repeatable leaders"
@@ -173,6 +174,7 @@ func _on_ws_message_received(data: Dictionary) -> void:
 			get_node("/root/main")._load_scene("room", {"room_id": my_room_id})
 		"auth-success":
 			my_uid = data.uid if data.has("uid") else my_uid
+			#main_node.set_uid(my_uid)
 			ws_manager.send_message("request-profile", {})
 			ws_manager.send_message("request-leaderboard", {})
 		"profile":

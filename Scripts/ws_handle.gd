@@ -3,6 +3,7 @@ extends Node2D
 
 @onready var autoclose_popup = get_node("/root/main/autoclose_popup")
 @onready var noautoclose_popup = get_node("/root/main/noautoclose_popup")
+#var 
 
 func _ready():
 	await get_tree().process_frame
@@ -14,6 +15,7 @@ func _ready():
 		print("✅ ws_handle connected to ws_manager signals")
 	else:
 		print("❌ ws_manager not found")
+
 
 func _on_ws_connected():
 	print("✅ WebSocket connected")

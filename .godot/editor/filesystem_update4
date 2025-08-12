@@ -1,8 +1,11 @@
 res://main.tscn
-res://Scripts/room.gd
+res://Scripts/ws_handle.gd
 res://Scenes/auth_page.tscn
 res://Scenes/lobby.tscn
 res://Scenes/room.tscn
 res://Scenes/game_room.tscn
 res://Scenes/room_template.tscn
 res://Scenes/player_template.tscn
+res://Scripts/room.gd
+res://Scripts/lobby.gd
+res://Scripts/main.gd

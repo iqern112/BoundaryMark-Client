@@ -4,13 +4,32 @@ extends Node
 var current_scene: Node = null
 var ws_manager: Node = preload("res://Scripts/websocket_manager.gd").new()
 
+var player_uid: String = ""
+
+
+
 func _ready():
 	add_child(ws_manager)
 	ws_manager.name = "ws_manager"
+	ws_manager.ws_message_received.connect(_on_ws_message_received)
 	_load_scene("auth_page")
+
+
+func _on_ws_message_received(data: Dictionary) -> void:
+	# สมมติว่าข้อมูล profile จาก server มาแบบ { "type": "profile", "profile": { "uid": "xxxx" } }
+	if data.has("type") and data.type == "profile":
+		if data.has("profile") and data.profile.has("uid"):
+			set_uid(data.profile.uid)
 
 func connect_to_websocket(id_token: String):
 	ws_manager.connect_to_websocket(id_token)
+
+func set_uid(uid: String) -> void:
+	player_uid = uid
+	print("🎯 UID set in main: ", player_uid)
+
+func get_uid() -> String:
+	return player_uid
 
 func _load_scene(path_name: String, params: Dictionary = {}):
 	if current_scene:
