@@ -1,4 +1,5 @@
 Button
+LineEdit
 VBoxContainer
 Label
 TextureButton
@@ -11,4 +12,3 @@ Control
 TabBar
 TabContainer
 TextureRect
-RichTextLabel

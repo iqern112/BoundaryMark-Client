@@ -31,6 +31,8 @@ content_margin_bottom = 10.0
 bg_color = Color(1, 1, 1, 0.470588)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsht4"]
+content_margin_left = 10.0
+content_margin_right = 10.0
 bg_color = Color(1, 1, 1, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gkney"]
@@ -125,9 +127,9 @@ horizontal_alignment = 1
 [node name="ModeLabel" type="Label" parent="RoomInfo"]
 layout_mode = 0
 offset_left = 576.0
-offset_top = 189.0
+offset_top = 177.0
 offset_right = 1115.0
-offset_bottom = 237.0
+offset_bottom = 225.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "ModeLabel"
@@ -135,13 +137,24 @@ horizontal_alignment = 1
 
 [node name="PlayerCountLabel" type="Label" parent="RoomInfo"]
 layout_mode = 0
-offset_left = 574.0
-offset_top = 259.0
-offset_right = 1116.0
-offset_bottom = 307.0
+offset_left = 575.0
+offset_top = 223.0
+offset_right = 1117.0
+offset_bottom = 271.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 text = "PlayerNum"
+horizontal_alignment = 1
+
+[node name="RoomStatusLabel" type="Label" parent="RoomInfo"]
+layout_mode = 0
+offset_left = 573.0
+offset_top = 271.0
+offset_right = 1115.0
+offset_bottom = 319.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "RoomStatus"
 horizontal_alignment = 1
 
 [node name="PlayerListContainer" type="VBoxContainer" parent="."]
@@ -177,9 +190,10 @@ offset_top = 385.0
 offset_right = 1738.0
 offset_bottom = 785.0
 theme_override_styles/panel = SubResource("StyleBoxFlat_6mpvv")
-current_tab = 0
+current_tab = 1
 
 [node name="Chat" type="TabBar" parent="TabContainer"]
+visible = false
 layout_mode = 2
 metadata/_tab_index = 0
 
@@ -201,6 +215,7 @@ layout_mode = 2
 [node name="chat_input" type="TextEdit" parent="TabContainer/Chat/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(330, 0)
 layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_lsht4")
 
 [node name="send_chat" type="Button" parent="TabContainer/Chat/VBoxContainer/HBoxContainer"]
@@ -208,7 +223,6 @@ layout_mode = 2
 text = "send"
 
 [node name="Settings" type="TabBar" parent="TabContainer"]
-visible = false
 layout_mode = 2
 metadata/_tab_index = 1
 
@@ -232,6 +246,9 @@ layout_mode = 2
 [node name="StatusOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2
 
+[node name="password_input" type="LineEdit" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+
 [node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 4
@@ -244,7 +261,10 @@ text = "apply"
 [node name="cancel_settings_button" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-text = "cancel_settings_button"
+text = "cancel"
+
+[node name="toggle_password" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
+layout_mode = 2
 
 [node name="LeaderPopup" type="PopupPanel" parent="."]
 position = Vector2i(650, 223)
