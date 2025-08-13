@@ -9,7 +9,7 @@ signal success_shown(message: String)
 func _ready():
 	auto_hide_timer.timeout.connect(_on_auto_hide_timeout)
 
-func show_errorautoclose(message: String, duration: float = 2.0):
+func show_error_autoclose(message: String, duration: float = 2.0):
 	if noautoclose_popup and noautoclose_popup.visible:
 		noautoclose_popup.hide()
 	success_message.text = message

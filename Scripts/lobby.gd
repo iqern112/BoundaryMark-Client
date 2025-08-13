@@ -24,7 +24,7 @@ extends Node2D
 @onready var confirm_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/ConfirmButton
 @onready var cancel_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/CancelButton
 const ROOM_TEMPLATE = preload("res://Scenes/room_template.tscn")
-#@onready var main_node = get_node("/root/main")
+@onready var main_node = get_node("/root/main")
 
 var max_player_in_room: int = 2
 var selected_mode: String = "Repeatable leaders"
@@ -281,6 +281,27 @@ func update_room_list(lobby_state: Dictionary) -> void:
 func _on_create_room_pressed() -> void:
 	$create_room.popup()
 
+#func _on_create_pressed() -> void:
+	#if selected_status == "Private" and (password_input.text.strip_edges().length() < 4 or password_input.text.contains(" ")):
+		#if error_popup:
+			#error_popup.show_error("❌ Password must be at least 4 characters and no spaces")
+		#else:
+			#print("❌ Password must be at least 4 characters and no spaces")
+		#return
+	#
+	#var message = {
+		#"max_players": max_player_in_room,
+		#"mode": selected_mode,
+		#"status": selected_status,
+		#"turn_time": 30,
+		#"extra_time": 10
+	#}
+	#if selected_status == "Private":
+		#message.password = password_input.text.strip_edges()
+	#main_node.set_room_pass(password)
+	#print("📤 Sending create-room: %s" % message)
+	#ws_manager.send_message("create-room", message)
+
 func _on_create_pressed() -> void:
 	if selected_status == "Private" and (password_input.text.strip_edges().length() < 4 or password_input.text.contains(" ")):
 		if error_popup:
@@ -288,7 +309,7 @@ func _on_create_pressed() -> void:
 		else:
 			print("❌ Password must be at least 4 characters and no spaces")
 		return
-	
+
 	var message = {
 		"max_players": max_player_in_room,
 		"mode": selected_mode,
@@ -296,10 +317,20 @@ func _on_create_pressed() -> void:
 		"turn_time": 30,
 		"extra_time": 10
 	}
+
 	if selected_status == "Private":
-		message.password = password_input.text.strip_edges()
+		var password = password_input.text.strip_edges()
+		message.password = password
+		# เก็บรหัสใน main เพื่อไปใช้ตอนเข้า room
+		main_node.set_room_pass(password)
+		print("66666666666666666666666"+password)
+	else:
+		# ถ้าห้อง public ก็เก็บค่าว่าง
+		main_node.set_room_pass("")
+
 	print("📤 Sending create-room: %s" % message)
 	ws_manager.send_message("create-room", message)
+
 
 func _on_room_button_pressed(room_id: String, status: String) -> void:
 	pending_room_id = room_id

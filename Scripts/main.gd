@@ -5,7 +5,7 @@ var current_scene: Node = null
 var ws_manager: Node = preload("res://Scripts/websocket_manager.gd").new()
 
 var player_uid: String = ""
-
+var room_pass: String = ""
 
 
 func _ready():
@@ -30,6 +30,12 @@ func set_uid(uid: String) -> void:
 
 func get_uid() -> String:
 	return player_uid
+
+func set_room_pass(password: String) -> void:
+	room_pass = password
+
+func get_room_pass() -> String:
+	return room_pass
 
 func _load_scene(path_name: String, params: Dictionary = {}):
 	if current_scene:

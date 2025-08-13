@@ -72,14 +72,6 @@ func _on_status_option_changed(index: int) -> void:
 	var selected_status = status_option.get_item_text(index)
 	password_input.visible = (selected_status == "Private")
 	toggle_password_visibility_button.visible = password_input.visible
-	# อย่าเคลียร์ password_input.text เพราะอยากเก็บไว้แสดง
-	#if not password_input.visible:
-	#    password_input.text = ""  
-	#var selected_status = status_option.get_item_text(index)
-	#password_input.visible = (selected_status == "Private")
-	#toggle_password_visibility_button.visible = password_input.visible
-	#if not password_input.visible:
-		#password_input.text = ""  # เคลียร์รหัสถ้าไม่ต้องใช้
 
 func _on_toggle_password_visibility_pressed():
 	password_visible = !password_visible
@@ -90,21 +82,53 @@ func _on_toggle_password_visibility_pressed():
 func _on_ws_message_received(data: Dictionary):
 	match data.type:
 		"room-state":
+			print("📥 [DEBUG] Received room-state:", data)
+			# ถ้าเราไม่อยู่ใน players ของห้องแล้ว ให้กลับไป lobby เลย
+			if typeof(data.players) == TYPE_DICTIONARY:
+				if not data.players.has(my_uid):
+					print("🚪 You are no longer in this room. Returning to lobby.")
+					autoclose_popup.show_error_autoclose("คุณถูกลบออกจากห้อง")
+					get_node("/root/main")._load_scene("lobby")
+					return
+			elif typeof(data.players) == TYPE_ARRAY:
+				var still_here = false
+				for p in data.players:
+					if p.uid == my_uid:
+						still_here = true
+						break
+				if not still_here:
+					print("🚪 You are no longer in this room. Returning to lobby.")
+					autoclose_popup.show_error_autoclose("คุณถูกลบออกจากห้อง")
+					get_node("/root/main")._load_scene("lobby")
+					return
 			update_room_ui(data)
+
 		"lobby-joined":
+			print("🚪 [DEBUG] Received lobby-joined:", data)
 			if data.reason:
 				autoclose_popup.show_error_autoclose(data.reason)
+			# เคลียร์ค่า room_id, is_ready และ UI
+			room_id = ""
+			is_ready = false
 			get_node("/root/main")._load_scene("lobby")
+
 		"chat":
 			display_chat_message(data)
+
 		"error":
 			noautoclose_popup.show_error(data.error)
 
+
 func update_room_ui(room_state: Dictionary):
-	room_id = room_state["room_id"]
-	room_label.text = "Room: " + str(room_state["room_id"])
+	# อัปเดต original_* จาก server state ก่อน
+	original_max_players = int(room_state.get("max_players", 2))
+	original_mode = str(room_state.get("mode", "Repeatable leaders"))
+	original_status = str(room_state.get("status", "Public"))
+	
+	room_id = str(room_state["room_id"])
+	room_label.text = "Room: " + room_id
 	mode_label.text = "Mode: " + str(room_state["mode"])
-	player_count_label.text = "Player Number: " + str(room_state["players"].size()) + "/" + str(room_state["max_players"])
+	player_count_label.text = "Player Number: " + str(room_state["players"].size()) + "/" + str(int(room_state["max_players"]))
 	RoomStatusLabel.text = "Status: " + str(room_state["status"])
 	
 	var max_players_index = get_item_index_by_text(max_players_option, str(original_max_players).strip_edges())
@@ -122,8 +146,10 @@ func update_room_ui(room_state: Dictionary):
 		# ถ้า server ส่ง password ที่ไม่ว่าง ให้เก็บและแสดง
 		if room_state.has("password") and room_state["password"] != "":
 			current_password = room_state["password"]
-		# แต่ถ้า server ส่งค่าว่างหรือไม่มี รักษา current_password เดิมไว้ ไม่เปลี่ยน
-		# หรือถ้าต้องการ ลองเพิ่ม check นี้
+		else:
+			main_node = get_node("/root/main")
+			password_input.text = main_node.get_room_pass()
+			current_password = main_node.get_room_pass()
 	else:
 		# ถ้าไม่ใช่ private ให้เคลียร์
 		current_password = ""
@@ -146,7 +172,9 @@ func update_room_ui(room_state: Dictionary):
 		return
 
 	# หาผู้เล่นตัวเอง
-	var filtered_players = players_array.filter(func(p): return p["uid"] == my_uid)
+	#var filtered_players = players_array.filter(func(p): return p["uid"] == my_uid)
+	var filtered_players = players_array.filter(func(p):
+		return typeof(p) == TYPE_DICTIONARY and p.has("uid") and p["uid"] == my_uid)
 	var my_player = null
 	if filtered_players.size() > 0:
 		my_player = filtered_players[0]
@@ -181,6 +209,8 @@ func update_room_ui(room_state: Dictionary):
 		player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(avatar_path)
 
 		if player["uid"] == my_uid and room_state["mode"] != "Random leader":
+			#var your_avatar_path = "res://asset/select_your_leader.pn"
+			#player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(your_avatar_path)
 			player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state["mode"], players_array))
 
 		player_list_container.add_child(player_instance)
@@ -264,7 +294,8 @@ func _on_apply_settings_pressed():
 		var pw = password_input.text.strip_edges()
 		if pw.length() >= 4:
 			update_data["password"] = pw
-			current_password = pw  # เก็บรหัสนี้ไว้เลย
+			main_node.set_room_pass(pw)
+			#current_password = pw  # เก็บรหัสนี้ไว้เลย
 		else:
 			print("❌ รหัสผ่านต้องมีความยาวอย่างน้อย 4 ตัวอักษร")
 			return

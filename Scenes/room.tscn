@@ -1,11 +1,15 @@
-[gd_scene load_steps=13 format=3 uid="uid://cacku3bom5n1g"]
+[gd_scene load_steps=17 format=3 uid="uid://cacku3bom5n1g"]
 
 [ext_resource type="Script" uid="uid://e7igpybpflg5" path="res://Scripts/room.gd" id="1_mbine"]
 [ext_resource type="Texture2D" uid="uid://dc8m4g7g822dh" path="res://asset/รวมUI.png" id="2_lsht4"]
 [ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/leader1.png" id="4_4gp0m"]
 [ext_resource type="Texture2D" uid="uid://mts4rfpfdphi" path="res://asset/leader4.png" id="4_6mpvv"]
+[ext_resource type="Texture2D" uid="uid://c27uw3xgtj7hf" path="res://asset/leader1_dis.png" id="4_phao3"]
 [ext_resource type="Texture2D" uid="uid://r52b278mhahd" path="res://asset/leader2.png" id="5_phao3"]
+[ext_resource type="Texture2D" uid="uid://b6ns15cehcvvh" path="res://asset/leader2_dis.png" id="6_ilpkg"]
 [ext_resource type="Texture2D" uid="uid://brl0h4q6i1f5v" path="res://asset/leader3.png" id="6_ojh4s"]
+[ext_resource type="Texture2D" uid="uid://c6pv6r5u2wxfo" path="res://asset/leader3_dis.png" id="8_jghof"]
+[ext_resource type="Texture2D" uid="uid://d4hn4bw00ics" path="res://asset/leader4_dis.png" id="10_wph6n"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mbine"]
 load_path = "res://.godot/imported/backgound1.png-80059ff4dd6bfbf4a381b4fbe7b96a27.ctex"
@@ -292,10 +296,12 @@ alignment = 1
 [node name="leader1" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("4_4gp0m")
+texture_disabled = ExtResource("4_phao3")
 
 [node name="leader2" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 texture_normal = ExtResource("5_phao3")
+texture_disabled = ExtResource("6_ilpkg")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="LeaderPopup/VBoxContainer"]
 layout_mode = 2
@@ -305,7 +311,9 @@ alignment = 1
 [node name="leader3" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 texture_normal = ExtResource("6_ojh4s")
+texture_disabled = ExtResource("8_jghof")
 
 [node name="leader4" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer2"]
 layout_mode = 2
 texture_normal = ExtResource("4_6mpvv")
+texture_disabled = ExtResource("10_wph6n")
