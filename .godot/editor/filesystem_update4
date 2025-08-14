@@ -6,3 +6,4 @@ res://Scenes/game_room.tscn
 res://Scenes/room_template.tscn
 res://Scenes/player_template.tscn
 res://Scripts/room.gd
+res://Scripts/lobby.gd

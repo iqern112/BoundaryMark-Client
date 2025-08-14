@@ -281,27 +281,6 @@ func update_room_list(lobby_state: Dictionary) -> void:
 func _on_create_room_pressed() -> void:
 	$create_room.popup()
 
-#func _on_create_pressed() -> void:
-	#if selected_status == "Private" and (password_input.text.strip_edges().length() < 4 or password_input.text.contains(" ")):
-		#if error_popup:
-			#error_popup.show_error("❌ Password must be at least 4 characters and no spaces")
-		#else:
-			#print("❌ Password must be at least 4 characters and no spaces")
-		#return
-	#
-	#var message = {
-		#"max_players": max_player_in_room,
-		#"mode": selected_mode,
-		#"status": selected_status,
-		#"turn_time": 30,
-		#"extra_time": 10
-	#}
-	#if selected_status == "Private":
-		#message.password = password_input.text.strip_edges()
-	#main_node.set_room_pass(password)
-	#print("📤 Sending create-room: %s" % message)
-	#ws_manager.send_message("create-room", message)
-
 func _on_create_pressed() -> void:
 	if selected_status == "Private" and (password_input.text.strip_edges().length() < 4 or password_input.text.contains(" ")):
 		if error_popup:

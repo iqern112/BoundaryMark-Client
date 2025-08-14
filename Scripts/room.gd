@@ -250,7 +250,7 @@ func _on_avatar_pressed(mode: String, all_players: Array):
 		$LeaderPopup/VBoxContainer/HBoxContainer2/leader3, # leader3
 		$LeaderPopup/VBoxContainer/HBoxContainer2/leader4 # leader4
 	]
-	
+	print(6666666666666666666)
 	# อัปเดต TextureButton ตาม leader_options
 	for i in range(leader_options.size()):
 		var leader = leader_options[i]
@@ -274,6 +274,7 @@ func _on_avatar_pressed(mode: String, all_players: Array):
 func _on_leader_selected(new_leader: String):
 	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("change-leader", {"room_id": room_id, "new_leader": new_leader})
+	print(new_leader)
 	leader_popup.hide()
 
 
