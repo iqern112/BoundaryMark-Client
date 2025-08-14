@@ -111,12 +111,29 @@ func _on_ws_message_received(data: Dictionary):
 			room_id = ""
 			is_ready = false
 			get_node("/root/main")._load_scene("lobby")
-
 		"chat":
 			display_chat_message(data)
-
 		"error":
 			noautoclose_popup.show_error(data.error)
+		"to-game":
+			print("🎮 Switching to game room...")
+			#clear_room_ui()
+			main_node._load_scene("game_room", {"room_id": room_id})
+
+#func clear_room_ui():
+	## เคลียร์ avatar list
+	#for child in avatars_container.get_children():
+		#child.queue_free()
+	#
+	## เคลียร์ชื่อผู้เล่น / ปุ่ม
+	#player_name_label.text = ""
+	#ready_button.disabled = false
+	#ready_button.text = "พร้อม"
+	#
+	## รีเซตค่าภายใน
+	#room_id = ""
+	#players.clear()
+	#ready_states.clear()
 
 
 func update_room_ui(room_state: Dictionary):
@@ -209,8 +226,6 @@ func update_room_ui(room_state: Dictionary):
 		player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(avatar_path)
 
 		if player["uid"] == my_uid and room_state["mode"] != "Random leader":
-			#var your_avatar_path = "res://asset/select_your_leader.pn"
-			#player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(your_avatar_path)
 			player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state["mode"], players_array))
 
 		player_list_container.add_child(player_instance)
@@ -250,8 +265,6 @@ func _on_avatar_pressed(mode: String, all_players: Array):
 		$LeaderPopup/VBoxContainer/HBoxContainer2/leader3, # leader3
 		$LeaderPopup/VBoxContainer/HBoxContainer2/leader4 # leader4
 	]
-	print(6666666666666666666)
-	# อัปเดต TextureButton ตาม leader_options
 	for i in range(leader_options.size()):
 		var leader = leader_options[i]
 		var button = buttons[i]
