@@ -50,8 +50,8 @@ func _load_scene(path_name: String, params: Dictionary = {}):
 			scene_path = "res://Scenes/lobby.tscn"
 		"room":
 			scene_path = "res://Scenes/room.tscn"
-		"game_room":
-			scene_path = "res://Scenes/game_room.tscn"
+		"game":
+			scene_path = "res://Scenes/game.tscn"
 		_:
 			push_error("Unknown scene name: %s" % path_name)
 			return

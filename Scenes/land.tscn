@@ -1,0 +1,28 @@
+[gd_scene load_steps=0 format=3 uid="uid://loor1eejsp3o"]
+
+[node name="land" type="Panel"]
+offset_left = 1.0
+offset_top = -289.0
+offset_right = 597.0
+offset_bottom = -12.0
+mouse_filter = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 0
+offset_right = 595.0
+offset_bottom = 276.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer0" type="VBoxContainer" parent="ScrollContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer1" type="VBoxContainer" parent="ScrollContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="ScrollContainer/HBoxContainer"]
+layout_mode = 2
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="ScrollContainer/HBoxContainer"]
+layout_mode = 2

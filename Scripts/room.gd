@@ -118,7 +118,7 @@ func _on_ws_message_received(data: Dictionary):
 		"to-game":
 			print("🎮 Switching to game room...")
 			#clear_room_ui()
-			main_node._load_scene("game_room", {"room_id": room_id})
+			main_node._load_scene("game", {"room_id": room_id})
 
 #func clear_room_ui():
 	## เคลียร์ avatar list
