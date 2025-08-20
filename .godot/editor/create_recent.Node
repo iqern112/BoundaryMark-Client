@@ -1,3 +1,4 @@
+TextureRect
 Button
 LineEdit
 VBoxContainer
@@ -11,4 +12,3 @@ OptionButton
 Control
 TabBar
 TabContainer
-TextureRect

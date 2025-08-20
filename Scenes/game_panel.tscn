@@ -1,0 +1,206 @@
+[gd_scene load_steps=6 format=3 uid="uid://b16jy047gcuvr"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6pi7u"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0lq8"]
+bg_color = Color(1, 1, 1, 0.643137)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy05s"]
+bg_color = Color(0.862745, 0.862745, 0.862745, 0.486275)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpwft"]
+bg_color = Color(0.885184, 0.558595, 0.584078, 0.85098)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypx3w"]
+bg_color = Color(0.256862, 0.668606, 0.70159, 1)
+corner_radius_top_left = 20
+corner_radius_top_right = 20
+corner_radius_bottom_right = 20
+corner_radius_bottom_left = 20
+
+[node name="game_panel" type="Panel"]
+z_index = -2
+offset_left = 660.0
+offset_top = 670.0
+offset_right = 1260.0
+offset_bottom = 1070.0
+pivot_offset = Vector2(300, 200)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_6pi7u")
+
+[node name="asset" type="Panel" parent="."]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 125.0
+offset_right = 110.0
+offset_bottom = 125.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 590.0
+offset_bottom = 110.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="Panel1" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+
+[node name="Panel2" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+
+[node name="Panel3" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+
+[node name="Panel4" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+
+[node name="Panel5" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jpwft")
+
+[node name="endturn" type="Panel" parent="HBoxContainer/Panel5"]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_right = 100.0
+offset_bottom = 100.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+
+[node name="Label" type="Label" parent="HBoxContainer/Panel5/endturn"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 12.0
+offset_right = 74.0
+offset_bottom = 35.0
+text = "0:00"
+
+[node name="endturn" type="Button" parent="HBoxContainer/Panel5/endturn"]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 56.0
+offset_right = 90.0
+offset_bottom = 91.0
+text = "endturn"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="."]
+layout_mode = 2
+offset_left = 10.0
+offset_top = 125.0
+offset_right = 590.0
+offset_bottom = 385.0
+mouse_filter = 2
+theme_override_constants/separation = 20
+
+[node name="asset" type="Panel" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+
+[node name="science" type="Panel" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+
+[node name="militaly" type="Panel" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+
+[node name="score" type="Panel" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+
+[node name="Panel5" type="Panel" parent="HBoxContainer2"]
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_ypx3w")
+
+[node name="score" type="Panel" parent="HBoxContainer2/Panel5"]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_top = 201.0
+offset_right = 100.0
+offset_bottom = 260.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_jpwft")
+
+[node name="Label" type="Label" parent="HBoxContainer2/Panel5/score"]
+layout_mode = 0
+offset_left = 44.0
+offset_top = 26.0
+offset_right = 84.0
+offset_bottom = 49.0
+text = "3"
+
+[node name="num" type="Panel" parent="HBoxContainer2/Panel5"]
+visible = false
+custom_minimum_size = Vector2(100, 0)
+layout_mode = 0
+offset_left = -1.0
+offset_top = 176.0
+offset_right = 99.0
+offset_bottom = 226.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+
+[node name="Label" type="Label" parent="HBoxContainer2/Panel5/num"]
+layout_mode = 0
+offset_left = 44.0
+offset_right = 84.0
+offset_bottom = 23.0
+text = "0"
+
+[node name="gold" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 36.0
+offset_top = -198.0
+offset_right = 567.0
+offset_bottom = -64.0
+mouse_filter = 2
