@@ -1,4 +1,5 @@
 res://main.tscn
+res://Scripts/game.gd
 res://Scenes/auth_page.tscn
 res://Scenes/lobby.tscn
 res://Scenes/room.tscn
