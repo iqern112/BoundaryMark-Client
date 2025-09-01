@@ -479,7 +479,8 @@ func update_land():
 	var card_name = all_info_p_card["players"][player_key]["land"][Stage]
 	var new_stage = int(Stage)
 	new_stage = (new_stage % 4) - 1
-	
+	if(new_stage == -1):
+		new_stage = 0
 	
 	var card_button
 	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
@@ -1188,7 +1189,7 @@ func update_token(state):
 			tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path))
 			for j in range(center_token["central_token"].size() - 1):
 				var new_position_token = position_token
-				new_position_token += Vector2(100*j,100)
+				new_position_token += Vector2(100+(100*j),0)
 				token_button = center_token["central_token"][j+1]
 				
 				var tween = create_tween()
@@ -1275,7 +1276,7 @@ func press_endturn():
 	time_count = -100
 
 func _on_timer_timeout() -> void:
-	var id = all_info_p_card["current_turn"]
+	#var id = all_info_p_card["current_turn"]
 	var endturn = get_node("/root/main/scene_holder/game/"+str(my_player_id)+"/HBoxContainer/Panel5/endturn")
 	var endturnb = get_node("/root/main/scene_holder/game/"+str(my_player_id)+"/HBoxContainer/Panel5/endturn/endturn")
 	
