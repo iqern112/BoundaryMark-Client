@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bwgha38qeljin"
-path="res://.godot/imported/textbox2.png-bc5cb03769cf37372e6bfd2ca2d09931.ctex"
+uid="uid://ed3ma3v60r3o"
+path="res://.godot/imported/dis_slot.png-cea23a3dded15e0d1ab42adb3d670dff.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/textbox2.png"
-dest_files=["res://.godot/imported/textbox2.png-bc5cb03769cf37372e6bfd2ca2d09931.ctex"]
+source_file="res://asset/dis_slot.png"
+dest_files=["res://.godot/imported/dis_slot.png-cea23a3dded15e0d1ab42adb3d670dff.ctex"]
 
 [params]
 

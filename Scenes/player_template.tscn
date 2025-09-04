@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://dqilwtad600qb"]
 
-[ext_resource type="Texture2D" uid="uid://bvr38xv8lkhb4" path="res://asset/question_mark.png" id="1_fx8nl"]
+[ext_resource type="Texture2D" uid="uid://cxbo3i5jvx8ml" path="res://asset/question_mark.png" id="1_fx8nl"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6mpvv"]
 content_margin_left = 10.0

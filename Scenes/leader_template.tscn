@@ -1,0 +1,35 @@
+[gd_scene load_steps=3 format=3 uid="uid://d0rlxvbtvosrd"]
+
+[ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/leader1.png" id="1_5b72f"]
+[ext_resource type="Texture2D" uid="uid://b8f8ie3v3jr4m" path="res://asset/tbg.png" id="2_cec2g"]
+
+[node name="leader_template" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 111.0
+offset_bottom = 110.0
+
+[node name="leader_image" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 5.0
+offset_right = 106.0
+offset_bottom = 105.0
+texture = ExtResource("1_5b72f")
+
+[node name="tbg" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 82.0
+offset_top = -10.0
+offset_right = 122.0
+offset_bottom = 30.0
+texture = ExtResource("2_cec2g")
+
+[node name="timer" type="Label" parent="tbg"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 7.0
+offset_right = 26.0
+offset_bottom = 33.0
+text = "0"

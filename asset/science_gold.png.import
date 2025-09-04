@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://xjupmj4xsqxb"
-path="res://.godot/imported/token_brid.png-3b46f9cf701d5b7b6479326a5fce4750.ctex"
+uid="uid://cigshyur2lig0"
+path="res://.godot/imported/science_gold.png-e27f86970ecb3e4599ab66d944c5b78a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/token_brid.png"
-dest_files=["res://.godot/imported/token_brid.png-3b46f9cf701d5b7b6479326a5fce4750.ctex"]
+source_file="res://asset/science_gold.png"
+dest_files=["res://.godot/imported/science_gold.png-e27f86970ecb3e4599ab66d944c5b78a.ctex"]
 
 [params]
 

@@ -293,7 +293,7 @@ func _on_create_pressed() -> void:
 		"max_players": max_player_in_room,
 		"mode": selected_mode,
 		"status": selected_status,
-		"turn_time": 30,
+		"turn_time": 5,
 		"extra_time": 10
 	}
 
@@ -335,59 +335,3 @@ func _on_cancel_join_pressed() -> void:
 
 func _on_cancel_create_room_pressed() -> void:
 	$create_room.hide()
-
-func _on_test_pressed() -> void:
-	var test_lobby_state = {
-		"type": "lobby-state",
-		"rooms": [
-			{"room_id": "1", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
-			{"room_id": "2", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
-			{"room_id": "3", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
-			{"room_id": "4", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
-			{"room_id": "5", "players": 1, "max_players": 3, "mode": "Random leader", "status": "Private"},
-			{"room_id": "6", "players": 3, "max_players": 3, "mode": "Unique leader", "status": "Private"},
-			{"room_id": "7", "players": 2, "max_players": 4, "mode": "Repeatable leaders", "status": "Public"},
-		]
-	}
-	_on_ws_message_received(test_lobby_state)
-	# Test Leaderboard with 0 entries
-	var test_empty_leaderboard = {
-		"type": "leaderboard",
-		"entries": []
-	}
-	_on_ws_message_received(test_empty_leaderboard)
-	# Test Leaderboard with 2 entries
-	var test_two_entries = {
-		"type": "leaderboard",
-		"entries": [
-			{"username": "Player_wgSz", "score": 100, "title": "นักรบ"},
-			{"username": "dash2", "score": 50, "title": "ทหารใหม่"}
-		]
-	}
-	_on_ws_message_received(test_two_entries)
-	# Test Leaderboard with 5 entries
-	var test_five_entries = {
-		"type": "leaderboard",
-		"entries": [
-			{"username": "Player_wgSz", "score": 100, "title": "นักรบ"},
-			{"username": "dash2", "score": 50, "title": "ทหารใหม่"},
-			{"username": "Player_abc", "score": 30, "title": "ทหารใหม่"},
-			{"username": "Player_def", "score": 20, "title": "ทหารใหม่"},
-			{"username": "Player_ghi", "score": 10, "title": "ทหารใหม่"}
-		]
-	}
-	_on_ws_message_received(test_five_entries)
-	# Test Leaderboard with 7 entries
-	var test_seven_entries = {
-		"type": "leaderboard",
-		"entries": [
-			{"username": "Player_wgSz", "score": 100, "title": "นักรบ"},
-			{"username": "dash2", "score": 50, "title": "ทหารใหม่"},
-			{"username": "Player_abc", "score": 30, "title": "ทหารใหม่"},
-			{"username": "Player_def", "score": 20, "title": "ทหารใหม่"},
-			{"username": "Player_ghi", "score": 10, "title": "ทหารใหม่"},
-			{"username": "Player_jkl", "score": 5, "title": "ทหารใหม่"},
-			{"username": "Player_mno", "score": 0, "title": "ทหารใหม่"}
-		]
-	}
-	_on_ws_message_received(test_seven_entries)

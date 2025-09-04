@@ -38,6 +38,8 @@ var current_password: String = ""
 var original_max_players: int = 0
 var original_mode: String = "Repeatable leaders"
 var original_status: String = "Public"
+var my_leader_avatar: String = ""  # ตัวแปรเก็บ leader ปัจจุบันของผู้เล่น
+
 
 func _ready():
 	my_uid = main_node.get_uid()
@@ -225,8 +227,13 @@ func update_room_ui(room_state: Dictionary):
 		var avatar_path = "res://asset/" + player["leader_avatar"] + ".png" if player["leader_avatar"] != "" else "res://asset/question_mark.png"
 		player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(avatar_path)
 
+		#if player["uid"] == my_uid and room_state["mode"] != "Random leader":
+			#player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state["mode"], players_array))
+		var btn = player_instance.get_node("HBoxContainer/AvatarTextureButton")
 		if player["uid"] == my_uid and room_state["mode"] != "Random leader":
-			player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state["mode"], players_array))
+			if player["leader_avatar"] == "":
+				btn.texture_normal = preload("res://asset/select_your_leader.png")
+			btn.connect("pressed", _on_avatar_pressed.bind(room_state["mode"], players_array))
 
 		player_list_container.add_child(player_instance)
 
@@ -285,10 +292,11 @@ func _on_avatar_pressed(mode: String, all_players: Array):
 	leader_popup.popup_centered()
 
 func _on_leader_selected(new_leader: String):
+	my_leader_avatar = new_leader   # เก็บไว้ client-side
 	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("change-leader", {"room_id": room_id, "new_leader": new_leader})
-	print(new_leader)
 	leader_popup.hide()
+
 
 
 func _on_apply_settings_pressed():
@@ -325,11 +333,20 @@ func _on_apply_settings_pressed():
 
 func _on_ready_pressed():
 	is_ready = !is_ready
+	
+	if is_ready and original_mode != "Random leader":
+		if my_leader_avatar == "":
+			is_ready = false
+			autoclose_popup.show_error_autoclose("กรุณาเลือก leader ก่อน")
+			return
+	
 	ready_button.text = "พร้อม" if is_ready else "ไม่พร้อม"
 	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("mark-ready", {"room_id": room_id, "ready": is_ready})
 
+
 func _on_leave_room_pressed():
+	my_leader_avatar = ""
 	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("leave-room", {"room_id": room_id})
 	get_node("/root/main")._load_scene("lobby")

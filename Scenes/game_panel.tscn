@@ -1,9 +1,10 @@
-[gd_scene load_steps=6 format=3 uid="uid://b16jy047gcuvr"]
+[gd_scene load_steps=5 format=3 uid="uid://dmyf4y3ugp2wv"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6pi7u"]
+[ext_resource type="Texture2D" uid="uid://x6en0385ncxe" path="res://asset/land_base.png" id="1_27fjd"]
+[ext_resource type="Texture2D" uid="uid://d0t1kgo1wif4g" path="res://asset/card_base.png" id="2_3e6qy"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_r0lq8"]
-bg_color = Color(1, 1, 1, 0.643137)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpwft"]
+bg_color = Color(0.885184, 0.558595, 0.584078, 0.85098)
 corner_radius_top_left = 20
 corner_radius_top_right = 20
 corner_radius_bottom_right = 20
@@ -16,44 +17,25 @@ border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
 border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+corner_radius_top_left = 50
+corner_radius_top_right = 50
+corner_radius_bottom_right = 50
+corner_radius_bottom_left = 50
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jpwft"]
-bg_color = Color(0.885184, 0.558595, 0.584078, 0.85098)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ypx3w"]
-bg_color = Color(0.256862, 0.668606, 0.70159, 1)
-corner_radius_top_left = 20
-corner_radius_top_right = 20
-corner_radius_bottom_right = 20
-corner_radius_bottom_left = 20
-
-[node name="game_panel" type="Panel"]
-z_index = -2
-offset_left = 660.0
-offset_top = 670.0
-offset_right = 1260.0
-offset_bottom = 1070.0
-pivot_offset = Vector2(300, 200)
+[node name="game_panel" type="Control"]
+layout_mode = 3
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -325.0
+offset_top = -410.0
+offset_right = 325.0
+grow_horizontal = 2
+grow_vertical = 0
+pivot_offset = Vector2(325, 205)
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxEmpty_6pi7u")
-
-[node name="asset" type="Panel" parent="."]
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 0
-offset_left = 10.0
-offset_top = 125.0
-offset_right = 110.0
-offset_bottom = 125.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 custom_minimum_size = Vector2(100, 100)
@@ -65,61 +47,35 @@ offset_bottom = 110.0
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="Panel1" type="Panel" parent="HBoxContainer"]
+[node name="Panel1" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+texture = ExtResource("1_27fjd")
 
-[node name="Panel2" type="Panel" parent="HBoxContainer"]
+[node name="Panel2" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+texture = ExtResource("1_27fjd")
 
-[node name="Panel3" type="Panel" parent="HBoxContainer"]
+[node name="Panel3" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+texture = ExtResource("1_27fjd")
 
-[node name="Panel4" type="Panel" parent="HBoxContainer"]
+[node name="Panel4" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
+texture = ExtResource("1_27fjd")
 
-[node name="Panel5" type="Panel" parent="HBoxContainer"]
+[node name="Panel5" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_jpwft")
-
-[node name="endturn" type="Panel" parent="HBoxContainer/Panel5"]
-visible = false
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 0
-offset_right = 100.0
-offset_bottom = 100.0
-mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_oy05s")
-
-[node name="Label" type="Label" parent="HBoxContainer/Panel5/endturn"]
-layout_mode = 0
-offset_left = 34.0
-offset_top = 12.0
-offset_right = 74.0
-offset_bottom = 35.0
-text = "0:00"
-
-[node name="endturn" type="Button" parent="HBoxContainer/Panel5/endturn"]
-visible = false
-layout_mode = 0
-offset_left = 9.0
-offset_top = 56.0
-offset_right = 90.0
-offset_bottom = 91.0
-text = "endturn"
+texture = ExtResource("1_27fjd")
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="."]
 layout_mode = 2
@@ -130,43 +86,44 @@ offset_bottom = 385.0
 mouse_filter = 2
 theme_override_constants/separation = 20
 
-[node name="asset" type="Panel" parent="HBoxContainer2"]
+[node name="asset" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+texture = ExtResource("2_3e6qy")
 
-[node name="science" type="Panel" parent="HBoxContainer2"]
+[node name="science" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+texture = ExtResource("2_3e6qy")
 
-[node name="militaly" type="Panel" parent="HBoxContainer2"]
+[node name="militaly" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+texture = ExtResource("2_3e6qy")
 
-[node name="score" type="Panel" parent="HBoxContainer2"]
+[node name="score" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_r0lq8")
+texture = ExtResource("2_3e6qy")
 
-[node name="Panel5" type="Panel" parent="HBoxContainer2"]
+[node name="Panel5" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_ypx3w")
+texture = ExtResource("2_3e6qy")
 
 [node name="score" type="Panel" parent="HBoxContainer2/Panel5"]
 visible = false
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 0
-offset_top = 201.0
-offset_right = 100.0
-offset_bottom = 260.0
+offset_left = 7.0
+offset_top = 205.0
+offset_right = 107.0
+offset_bottom = 264.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_jpwft")
 

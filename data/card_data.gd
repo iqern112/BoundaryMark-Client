@@ -10,5 +10,6 @@ const CARDS = {#value ,type
 	"militaly_3" : [2.0,"militaly"],
 	"score_1" : [3.0,"score"],
 	"score_2" : [2.0,"score"],
-	"gold_1" : [0.0,"asset"]
+	"asset_gold" : [0.0,"asset"],
+	"science_gold" : [0.0,"science"]
 }

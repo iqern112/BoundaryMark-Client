@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://d3qcidy4g8cfo"
-path="res://.godot/imported/textbox1.png-cbb5531c1cd050f865d94114ce4dd241.ctex"
+uid="uid://b8f8ie3v3jr4m"
+path="res://.godot/imported/tbg.png-c04c73f563374a025b1c8534bd741521.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/textbox1.png"
-dest_files=["res://.godot/imported/textbox1.png-cbb5531c1cd050f865d94114ce4dd241.ctex"]
+source_file="res://asset/tbg.png"
+dest_files=["res://.godot/imported/tbg.png-c04c73f563374a025b1c8534bd741521.ctex"]
 
 [params]
 

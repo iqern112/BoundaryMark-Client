@@ -120,13 +120,6 @@ offset_bottom = 958.0
 layout_mode = 2
 size_flags_vertical = 3
 
-[node name="test" type="Button" parent="."]
-offset_left = 1536.0
-offset_top = 259.0
-offset_right = 1698.0
-offset_bottom = 323.0
-text = "test"
-
 [node name="create_room" type="PopupPanel" parent="."]
 position = Vector2i(1090, 120)
 size = Vector2i(300, 400)
@@ -311,6 +304,5 @@ layout_mode = 2
 text = "Cancel"
 
 [connection signal="pressed" from="room_list/create_room" to="." method="_on_create_room_pressed"]
-[connection signal="pressed" from="test" to="." method="_on_test_pressed"]
 [connection signal="pressed" from="create_room/VBoxContainer/create" to="." method="_on_create_pressed"]
 [connection signal="pressed" from="create_room/VBoxContainer/cancel_create_room" to="." method="_on_cancel_create_room_pressed"]

@@ -1,0 +1,25 @@
+[gd_scene format=3 uid="uid://dy1nrvcj8gxif"]
+
+[node name="log_info" type="Panel"]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 154.0
+offset_bottom = 203.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 50.0
+offset_bottom = 96.0
+
+[node name="name" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "asss1"
+
+[node name="value" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "1/2"
+
+[node name="left" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+text = "ใช้ได้"
