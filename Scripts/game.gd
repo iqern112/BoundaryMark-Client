@@ -181,7 +181,9 @@ func setup_decks():
 	var new_count_deck_bg = count_deck_bg.instantiate()
 	new_count_deck_bg.name = str("count_"+str(str(0)))
 	game.add_child(new_count_deck_bg)
-	new_count_deck_bg.position = central_deck_position
+	var new_central_deck_position = central_deck_position
+	new_central_deck_position -= Vector2(25,25)
+	new_count_deck_bg.position = new_central_deck_position
 	var new_count_deck = new_count_deck_bg.get_node("count")
 	new_count_deck.text = str(int(all_info_p_card["count_cen"]))
 	
@@ -224,7 +226,9 @@ func setup_decks():
 		new_count_deck_bg.name = str("count_"+str(next_player_id))
 		game.add_child(new_count_deck_bg)
 		
-		new_count_deck_bg.position = player_deck_position[i]
+		var new_player_deck_position = player_deck_position[i]
+		new_player_deck_position -= Vector2(25,25)
+		new_count_deck_bg.position = new_player_deck_position
 		
 		new_count_deck = new_count_deck_bg.get_node("count")
 		new_count_deck.text = str(int(all_info_p_card["players"][next_player_id]["count_deck"]))
@@ -694,7 +698,7 @@ func token_status():
 				token_status.set_meta("status","war")
 				token_num = token_num + 1
 	elif all_info_p_card["token_status"] == 0 && token_num != 0:
-		for token_no in range(token_num):
+		for token_no in range(token_num	):
 			var tween3 = create_tween()
 			token_status = get_node("/root/main/scene_holder/game/token_status"+str(token_no + 1))
 			texture_path = card_texture_path + "token_bird" + ".png"

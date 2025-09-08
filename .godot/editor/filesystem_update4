@@ -9,4 +9,3 @@ res://Scenes/log_info.tscn
 res://Scenes/player_template.tscn
 res://Scenes/golden.tscn
 res://Scenes/count_deck.tscn
-res://Scripts/game.gd
