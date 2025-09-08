@@ -1,9 +1,9 @@
+TextureRect
+TextureButton
 Panel
 VBoxContainer
 Label
 Control
-TextureRect
-TextureButton
 Node2D
 Button
 LineEdit

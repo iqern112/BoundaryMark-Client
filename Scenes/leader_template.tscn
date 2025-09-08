@@ -33,3 +33,20 @@ offset_top = 7.0
 offset_right = 26.0
 offset_bottom = 33.0
 text = "0"
+
+[node name="moew" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -10.0
+offset_top = -11.0
+offset_right = 30.0
+offset_bottom = 29.0
+texture = ExtResource("2_cec2g")
+
+[node name="timer" type="Label" parent="moew"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 7.0
+offset_right = 26.0
+offset_bottom = 33.0
+text = "0"

@@ -6,6 +6,7 @@ const player_land_panel_path = "res://Scenes/land.tscn"
 const player_gold_panel_path = "res://Scenes/golden.tscn"
 const leader_template = "res://Scenes/leader_template.tscn"
 const log_info = "res://Scenes/log_info.tscn"
+const count_deck = "res://Scenes/count_deck.tscn"
 
 var notdraw = 0
 var no_finit = 0
@@ -173,10 +174,28 @@ func set_leader():
 
 
 func setup_decks():
+	var game = get_node("/root/main/scene_holder/game")
+	var count_deck_bg = preload(count_deck)
 	center_token["central_token"] = {}
 	create_card_buttons(str(0), central_deck_position,0,0)
+	var new_count_deck_bg = count_deck_bg.instantiate()
+	new_count_deck_bg.name = str("count_"+str(str(0)))
+	game.add_child(new_count_deck_bg)
+	new_count_deck_bg.position = central_deck_position
+	var new_count_deck = new_count_deck_bg.get_node("count")
+	new_count_deck.text = str(int(all_info_p_card["count_cen"]))
+	
 	for i in range(4):
 		create_token_buttons(i+1,0)
+	
+	var position_token = get_node("/root/main/scene_holder/game/token_location").global_position
+	new_count_deck_bg = count_deck_bg.instantiate()
+	new_count_deck_bg.name = str("count_token")
+	game.add_child(new_count_deck_bg)
+	new_count_deck_bg.position = position_token
+	new_count_deck = new_count_deck_bg.get_node("count")
+	new_count_deck.text = str(int(all_info_p_card["count_token"]))
+	
 	var my_index = player_orders.find(my_player_id)
 	if my_index == -1:
 		print("Error: My player ID not found in player_orders!")
@@ -198,6 +217,18 @@ func setup_decks():
 		player_orders_new.append(next_player_id)
 		create_card_buttons(next_player_id, player_deck_position[i],0,0) # สร้างการ์ดในตำแหน่งที่เหมาะสม
 		create_p_panel(next_player_id,player_penal_position[i],penal_rotation[i])
+		
+		
+		
+		new_count_deck_bg = count_deck_bg.instantiate()
+		new_count_deck_bg.name = str("count_"+str(next_player_id))
+		game.add_child(new_count_deck_bg)
+		
+		new_count_deck_bg.position = player_deck_position[i]
+		
+		new_count_deck = new_count_deck_bg.get_node("count")
+		new_count_deck.text = str(int(all_info_p_card["players"][next_player_id]["count_deck"]))
+		
 
 
 func start_turn():
@@ -631,6 +662,21 @@ func update(Stage):
 											create_card_buttons(form, deck_posi,1,0)
 										else:
 											create_card_buttons(form, deck_posi,0,0)
+		if all_info_p_card.has("count_cen"):
+			var new_count_deck = get_node("/root/main/scene_holder/game/count_0/count")
+			new_count_deck.text = str(int(all_info_p_card["count_cen"]))
+		if all_info_p_card["players"][player_key].has("count_deck"):
+			var new_count_deck = get_node("/root/main/scene_holder/game/count_"+str(player_key)+"/count")
+			new_count_deck.text = str(int(all_info_p_card["players"][player_key]["count_deck"]))
+		if all_info_p_card.has("moew"):
+			var moew
+			for player in player_orders_new:
+				if all_info_p_card["moew"] == player:
+					moew = get_node("/root/main/scene_holder/game/leader_info/" +str(player)+"/moew")
+					moew.visible = true
+				else:
+					moew = get_node("/root/main/scene_holder/game/leader_info/" +str(player)+"/moew")
+					moew.visible = false
 
 
 func token_status():
@@ -648,7 +694,7 @@ func token_status():
 				token_status.set_meta("status","war")
 				token_num = token_num + 1
 	elif all_info_p_card["token_status"] == 0 && token_num != 0:
-		for token_no in range(num_p):
+		for token_no in range(token_num):
 			var tween3 = create_tween()
 			token_status = get_node("/root/main/scene_holder/game/token_status"+str(token_no + 1))
 			texture_path = card_texture_path + "token_bird" + ".png"
@@ -775,22 +821,22 @@ func update_hand(peer_id,O_id,card_button):
 		tween2.tween_property(card_button, "scale", Vector2(0,1), 0.1)
 		tween2.connect("finished", Callable(self, "_on_tween_finished").bind(card_button,texture_path))
 		
-	print("❌❌❌:dis:", old_discard.size())
-	if old_discard.size() > 0:
-		var new_old_discard = old_discard.duplicate()
-		
-		if new_old_discard.size() == 1:
-			new_old_discard[0].mouse_entered.disconnect(func(): _on_player_hover(new_old_discard[0]))
-			new_old_discard[0].mouse_exited.disconnect(func(): _on_player_not_hover(new_old_discard[0]))
-		for card in range(new_old_discard.size()-1):
-			print("❌❌❌:new_old_discard:", new_old_discard)
-			new_old_discard[card+1].mouse_entered.disconnect(func(): _on_player_hover(new_old_discard[card+1]))
-			new_old_discard[card+1].mouse_exited.disconnect(func(): _on_player_not_hover(new_old_discard[card+1]))
-			old_discard.erase(new_old_discard[card])
-			new_old_discard[card].queue_free()
-	else:
-		card_button.mouse_entered.connect(func(): _on_player_hover(card_button))
-		card_button.mouse_exited.connect(func(): _on_player_not_hover(card_button))
+	#print("❌❌❌:dis:", old_discard.size())
+	#if old_discard.size() > 0:
+		#var new_old_discard = old_discard.duplicate()
+		#
+		#if new_old_discard.size() == 1:
+			#new_old_discard[0].mouse_entered.disconnect(func(): _on_player_hover(new_old_discard[0]))
+			#new_old_discard[0].mouse_exited.disconnect(func(): _on_player_not_hover(new_old_discard[0]))
+		#for card in range(new_old_discard.size()-1):
+			#print("❌❌❌:new_old_discard:", new_old_discard)
+			#new_old_discard[card+1].mouse_entered.disconnect(func(): _on_player_hover(new_old_discard[card+1]))
+			#new_old_discard[card+1].mouse_exited.disconnect(func(): _on_player_not_hover(new_old_discard[card+1]))
+			#old_discard.erase(new_old_discard[card])
+			#new_old_discard[card].queue_free()
+	#else:
+	card_button.mouse_entered.connect(func(): _on_player_hover(card_button))
+	card_button.mouse_exited.connect(func(): _on_player_not_hover(card_button))
 	print("❌❌❌:disf:", old_discard)
 
 
@@ -798,6 +844,12 @@ func update_token(state):
 	var token_button
 	var player_key = all_info_p_card["players"].keys()[1]
 	var no = int(all_info_p_card["players"][player_key]["token"])
+	
+	if all_info_p_card.has("count_token"):
+			var new_count_deck = get_node("/root/main/scene_holder/game/count_token/count")
+			new_count_deck.text = str(int(all_info_p_card["count_token"]))
+	
+	
 	if center_token["central_token"].size() < 3:
 		var token_key = center_token["central_token"].keys()
 		token_button = center_token["central_token"][token_key[no - 1]]
