@@ -298,16 +298,23 @@ func create_token_buttons(i,staus):
 		tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path1))
 
 
-func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,i):
+func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,status,leader):
 	var texture_path
 	var O_index
 	var wird = 100
 	var position_card_own
 	var card_button = TextureButton.new()
 	index = index + 1
-	texture_path = card_texture_path + card_name + ".png"
+	
+	card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
+	if status == "can":
+		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
+	else:
+		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + "_disable.png"
+		card_button.disabled = true
+		
 	if p_id == my_player_id:
-		position_card_own = get_node("/root/main/scene_holder/game/" +str(p_id)+"/land/ScrollContainer/HBoxContainer/VBoxContainer"+str(count_glod))
+		position_card_own = get_node("/root/main/scene_holder/game/" +str(p_id)+"/land/ScrollContainer/land/"+str(foor))
 		count_glod = (count_glod + 1)%4
 		position_card_own.add_child(card_button)
 	else:
@@ -318,12 +325,13 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,i):
 	card_button.set_meta("owner",p_id)
 	card_button.set_meta("type","land")
 	card_button.set_meta("value",0)
-	card_button.set_meta("Stage",i + 1)
-	card_button.name = str(str(p_id)+"_land_"+str(i + 1))
+	card_button.set_meta("Stage",foor)
+	card_button.name = str(str(p_id)+"_land_"+str(card_name))
 	card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	card_button.rotation_degrees = rotation_i
 	card_button.z_index = index
-	card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
+	
+	
 
 
 func create_card_buttons_gold(p_id,O_id,card_name, node_gold,rotation_i,i):
@@ -430,7 +438,8 @@ func chard_gold(peer_id,O_id):
 
 func update_plus():
 	var player_key = str(all_info_p_card["players"])
-	var land_mark = all_info_p_card["show_central_lands"]
+	var leader = str(all_info_p_card["central_lands"].keys()[0])
+	var land_mark = all_info_p_card["central_lands"][leader]
 	var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
 	black_gold.visible = true
 	var parent = black_gold.get_parent()
@@ -453,9 +462,24 @@ func update_plus():
 		new_panel.visible = true
 		count_glod = 0
 		hight_gold_count = 0
-		for i in range(land_mark.size()):
-			var card_name = land_mark[i]
-			create_card_buttons_land_mark(player_key,card_name,posi_land_new,0,i)
+		for land_name in all_info_p_card["show_central_lands"]["down"]:
+			if land_name in land_mark:
+				print("down:",land_name)
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,"down","can",leader)
+			else:
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,"down","not",leader)
+		for land_name in all_info_p_card["show_central_lands"]["mid"]:
+			if land_name in land_mark:
+				print("mid:",land_name)
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,"mid","can",leader)
+			else:
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,"mid","not",leader)
+		for land_name in all_info_p_card["show_central_lands"]["up"]:
+			if land_name in land_mark:
+				print("up:",land_name)
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,"up","can",leader)
+			else:
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,"up","not",leader)
 		no_finit = 5
 		notdraw = 0
 		card_button.queue_free()
@@ -463,17 +487,15 @@ func update_plus():
 
 func update_land():
 	var player_key = all_info_p_card["players"].keys()[0]
-	var Stage = all_info_p_card["players"][player_key]["land"].keys()[0]
-	var card_name = all_info_p_card["players"][player_key]["land"][Stage]
-	var new_stage = int(Stage)
-	new_stage = (new_stage % 4) - 1
-	if(new_stage == -1):
-		new_stage = 3
+	var leader = all_info_p_card["players"][player_key]["land"].keys()[0]
+	var foor = all_info_p_card["players"][player_key]["land"][leader].keys()[0]
+	var card_name = all_info_p_card["players"][player_key]["land"][leader][foor]
+	
 	
 	var card_button
 	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
 	if player_key == my_player_id:
-		card_button = get_node("/root/main/scene_holder/game/" +str(player_key)+"/land/ScrollContainer/HBoxContainer/VBoxContainer"+str(new_stage)+"/"+str(player_key)+"_land_"+str(Stage))
+		card_button = get_node("/root/main/scene_holder/game/" +str(player_key)+"/land/ScrollContainer/land/"+str(foor)+"/"+str(player_key)+"_land_"+str(card_name))
 		card_button.get_parent().remove_child(card_button)
 		$cards.add_child(card_button)
 		var cname = card_button.get_meta("card_name",card_button)
@@ -489,9 +511,9 @@ func update_land():
 		tween.tween_property(card_button, "global_position", posi, 0.5)
 		
 		land_new.queue_free()
-		card_button.name = str(str(player_key)+"_land_mark_"+str(player_land[player_key].size()))
+		
 		card_button.disabled = true
-		card_button.set_meta("Stage",player_land[player_key].size() + 1)
+		
 		card_button.z_index = index
 		#print(player_hand[peer_id])
 		#print(card_button.z_index)
@@ -504,16 +526,16 @@ func update_land():
 		var w_index = player_orders_new.find(player_key)
 		count_glod = 0
 		hight_gold_count = 0
-		create_card_buttons_land_mark(player_key,card_name,posi,penal_rotation[w_index],player_land[player_key].size())
-		card_button = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+"_land_"+str(player_land[player_key].size() + 1))
+		create_card_buttons_land_mark(player_key,card_name,posi,penal_rotation[w_index],foor,"can",leader,)
+		card_button = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+"_land_"+str(card_name))
 		card_button.disabled = true
 		player_land[player_key][player_land[player_key].size() + 1] = card_button
-		card_button.name = str(str(player_key)+"_land_mark_"+str(player_land[player_key].size()))
+		
 		
 		var tween = create_tween()
 		tween.tween_property(card_button, "global_position", posi, 0.5)
 		
-		var cname = card_button.get_meta("card_name",card_button)
+		
 
 		var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
 		black_gold.visible = false

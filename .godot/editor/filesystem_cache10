@@ -1,9 +1,9 @@
 ea4bc82a6ad023ab7ee23ee620429895
-::res://::1757342825
+::res://::1757522373
 default_bus_layout.tres::AudioBusLayout/AudioBusLayout::7507866068010192684::1756973991::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile/TextFile::-1::1756973991::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D/CompressedTexture2D::5119770615110366327::1756973991::1756973991::1::::<><><>0<>0<>904f8f14c5fe148604b74dadf0c8a73c<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
-main.tscn::PackedScene::5681634998419740106::1757332873::0::1::::<><><>0<>0<><>::uid://bdg1wvokojl1k::::res://Scripts/main.gd<>uid://dtb27h7bs645w::::res://Scripts/ws_handle.gd<>uid://b3v6rtnm47lga::::res://asset/post-apocalyptic_morning_bpm80.mp3<>uid://cylrsyy3nobuy::::res://asset/14.png<>uid://du6iy26qbkofs::::res://asset/setting_window.png<>uid://xbqj2l2ifsvi::::res://asset/16.png<>uid://nro6kvmmcpk7::::res://asset/15.png<>uid://dr0xubj6bdw::::res://Scripts/music_control.gd<>uid://mdma6lu57ydg::::res://Scripts/display_mode_button.gd<>uid://doopbtki6uo6p::::res://Scripts/noauto_popup.gd<>uid://b1tqd858yr0yc::::res://Scripts/autoclose_popup.gd
+main.tscn::PackedScene/PackedScene::5681634998419740106::1757522281::0::1::::<><><>0<>0<><>::uid://bdg1wvokojl1k::::res://Scripts/main.gd<>uid://dtb27h7bs645w::::res://Scripts/ws_handle.gd<>uid://b3v6rtnm47lga::::res://asset/post-apocalyptic_morning_bpm80.mp3<>uid://cylrsyy3nobuy::::res://asset/14.png<>uid://du6iy26qbkofs::::res://asset/setting_window.png<>uid://xbqj2l2ifsvi::::res://asset/16.png<>uid://nro6kvmmcpk7::::res://asset/15.png<>uid://dr0xubj6bdw::::res://Scripts/music_control.gd<>uid://mdma6lu57ydg::::res://Scripts/display_mode_button.gd<>uid://doopbtki6uo6p::::res://Scripts/noauto_popup.gd<>uid://b1tqd858yr0yc::::res://Scripts/autoclose_popup.gd
 ::res://addons/::1756981356
 ::res://addons/godot-firebase/::1756981356
 icon.svg::CompressedTexture2D/CompressedTexture2D::1932520971276548949::1756973991::1756973991::1::::<><><>0<>0<>8cad35af410112003f816638b4225940<>res://.godot/imported/icon.svg-5c4f39d37c9275a3768de73a392fd315.ctex::
@@ -71,7 +71,7 @@ httpsseclient_plugin.gd::GDScript/GDScript::2172181288757769164::1756973991::0::
 icon.png::CompressedTexture2D/CompressedTexture2D::8372943067964061061::1756973991::1756973991::1::::<><><>0<>0<>54592ca961b33e106f007180923a9003<>res://.godot/imported/icon.png-fd61c0c5f1d1b4df37e0abe3d8f80985.ctex::
 plugin.cfg::TextFile/TextFile::-1::1756973991::0::1::::<><><>0<>0<><>::
 README.md::TextFile/TextFile::-1::1756973991::0::1::::<><><>0<>0<><>::
-::res://asset/::1756981738
+::res://asset/::1757522373
 14.png::CompressedTexture2D/CompressedTexture2D::6481147402086780676::1756973991::1756973991::1::::<><><>0<>0<>720f6612c984a57dea88abdbd5237bce<>res://.godot/imported/14.png-71ff308a8a6a3cc733426dfca1f5147e.ctex::
 15.png::CompressedTexture2D/CompressedTexture2D::948455344858971072::1756973991::1756973991::1::::<><><>0<>0<>9f97e1354ab8885aeb9d33ea3b4baee6<>res://.godot/imported/15.png-3c23f77f82990440d6c8a04d62db6305.ctex::
 16.png::CompressedTexture2D/CompressedTexture2D::1617396761819179746::1756973991::1756973991::1::::<><><>0<>0<>15c2798c40be9a940c4311a71134cf2e<>res://.godot/imported/16.png-d7887b0dd0207ff90e04250583ee59f4.ctex::
@@ -91,22 +91,22 @@ box1-1.png::CompressedTexture2D/CompressedTexture2D::1246800692201684935::175697
 card_base.png::CompressedTexture2D/CompressedTexture2D::8954803157086629844::1756973991::1756973991::1::::<><><>0<>0<>42570eb3ca950f69aceff44e6298c044<>res://.godot/imported/card_base.png-f4947baafbcd2d9ae7675b50cf43cf64.ctex::
 disable_1.png::CompressedTexture2D/CompressedTexture2D::2967412576803021391::1756973991::1756973991::1::::<><><>0<>0<>916909e7c922d4b8a313d927f17f779f<>res://.godot/imported/disable_1.png-bf7892062400e3af5a5bcfb4f54c9d56.ctex::
 dis_slot.png::CompressedTexture2D/CompressedTexture2D::288670057389725794::1756973991::1756973991::1::::<><><>0<>0<>ab3e1eeb7d2aef885324788fdbcc2fae<>res://.godot/imported/dis_slot.png-cea23a3dded15e0d1ab42adb3d670dff.ctex::
+Emperor Caesar.png::CompressedTexture2D/CompressedTexture2D::3458905851730650589::1756973991::1757522360::1::::<><><>0<>0<>4f577faf742454fb73d20fecd8f1fdde<>res://.godot/imported/Emperor Caesar.png-24b061c7d0796d1950f08f4a755295ac.ctex::
+Emperor Caesar_dis.png::CompressedTexture2D/CompressedTexture2D::6735255367546925803::1756973991::1757522355::1::::<><><>0<>0<>34a5ecb46fc5d8107ec660a3901aeb50<>res://.godot/imported/Emperor Caesar_dis.png-5e9085e1de9c7b867530e7c8211ac972.ctex::
 gold_1.png::CompressedTexture2D/CompressedTexture2D::8405866872472458977::1756973991::1756973991::1::::<><><>0<>0<>3a26e37141becc30ef2bb6bbcd3d15ec<>res://.godot/imported/gold_1.png-f4fd32f1fe844079c657e9c24e07ccc8.ctex::
+King Ashoka.png::CompressedTexture2D/CompressedTexture2D::3603871155525047381::1756973991::1757522349::1::::<><><>0<>0<>6a79b485a0f392a6f9f711cbda51035c<>res://.godot/imported/King Ashoka.png-33b0732291b4bb6a5bce0108b279a663.ctex::
+King Ashoka_dis.png::CompressedTexture2D/CompressedTexture2D::6980992543122016116::1756973991::1757522344::1::::<><><>0<>0<>2d327d31137f24294e74ce9b3949f763<>res://.godot/imported/King Ashoka_dis.png-7cec0c7e58554e747ce888276178493c.ctex::
+King Ramesses.png::CompressedTexture2D/CompressedTexture2D::882634896185885754::1756973991::1757522333::1::::<><><>0<>0<>2e28dc359bc7e4d5ac591c9336f5a2c3<>res://.godot/imported/King Ramesses.png-b246986e5bf0d34b334b9d69c99a4ee1.ctex::
+King Ramesses_dis.png::CompressedTexture2D/CompressedTexture2D::270883245807897806::1756973991::1757522338::1::::<><><>0<>0<>c732082f9ebca3f14fac10d02552ade6<>res://.godot/imported/King Ramesses_dis.png-68ce61d2d3f9a86fc2381049ecd86782.ctex::
 land_base.png::CompressedTexture2D/CompressedTexture2D::1678606555220677762::1756973991::1756973991::1::::<><><>0<>0<>29bf4967b2460b58635309b843ee7f69<>res://.godot/imported/land_base.png-f297bce72c11fc125558b51ba3857b5e.ctex::
-leader1.png::CompressedTexture2D/CompressedTexture2D::3458905851730650589::1756973991::1756973991::1::::<><><>0<>0<>84f137c9303d02a1e92561a1548ddf1f<>res://.godot/imported/leader1.png-9b8140c919e054c436fb6f524cd81cf8.ctex::
-leader1_dis.png::CompressedTexture2D/CompressedTexture2D::6735255367546925803::1756973991::1756973991::1::::<><><>0<>0<>2ecc88139b6c090fa5fee1411512aa40<>res://.godot/imported/leader1_dis.png-685838edf058fac069289c6ec5210575.ctex::
-leader2.png::CompressedTexture2D/CompressedTexture2D::1256784288146818825::1756973991::1756973991::1::::<><><>0<>0<>32b957664032e09a6f859db1e127a4e8<>res://.godot/imported/leader2.png-b06ac26e3e07b9523638893c5d37fe45.ctex::
-leader2_dis.png::CompressedTexture2D/CompressedTexture2D::4590252662767518501::1756973991::1756973991::1::::<><><>0<>0<>453df8865e0efcc3ed66f50ebbc42cfb<>res://.godot/imported/leader2_dis.png-17043080a8f11d5510176b4e8bc49a39.ctex::
-leader3.png::CompressedTexture2D/CompressedTexture2D::3603871155525047381::1756973991::1756973991::1::::<><><>0<>0<>12300251a4a7daf4f76046f476b2f85e<>res://.godot/imported/leader3.png-0edabbf5c7abbddf60582b7127bbbdab.ctex::
-leader3_dis.png::CompressedTexture2D/CompressedTexture2D::6980992543122016116::1756973991::1756973991::1::::<><><>0<>0<>18bfa709d0789cd2ad932949e7153a13<>res://.godot/imported/leader3_dis.png-ee21c6344d2689724803ac84e67e4155.ctex::
-leader4.png::CompressedTexture2D/CompressedTexture2D::882634896185885754::1756973991::1756973991::1::::<><><>0<>0<>f3dd0c1c99a649dc9152425a198472e4<>res://.godot/imported/leader4.png-abd5533dae774a075d59f1f3cef208fb.ctex::
-leader4_dis.png::CompressedTexture2D/CompressedTexture2D::270883245807897806::1756973991::1756973991::1::::<><><>0<>0<>8138b72cadec0c754e9530da60273a0a<>res://.godot/imported/leader4_dis.png-bb98527c348e969bbfe1493f3f062382.ctex::
 militaly_1.png::CompressedTexture2D/CompressedTexture2D::4275698329817759136::1756973991::1756981729::1::::<><><>0<>0<>2be7ca165a762f4d25138c3ec2553e36<>res://.godot/imported/militaly_1.png-14f2ba5c09955a116e950578f4f9cf9a.ctex::
 militaly_2.png::CompressedTexture2D/CompressedTexture2D::4090361655567012293::1756973991::1756981738::1::::<><><>0<>0<>2d2cbc04f16fe2af9413311e235e8ce4<>res://.godot/imported/militaly_2.png-749f7b97340f16c84ad2f32157dab5a0.ctex::
 militaly_3.png::CompressedTexture2D/CompressedTexture2D::7357196237533656320::1756973991::1756981701::1::::<><><>0<>0<>6e85f4009034249897a4e8639c369f6f<>res://.godot/imported/militaly_3.png-80be5fef6c05890bc47713cfa7ecd8b5.ctex::
 paper1.png::CompressedTexture2D/CompressedTexture2D::2034225274861638645::1756973991::1756973991::1::::<><><>0<>0<>b95634f92cbc5fd70fef637c203a0cd9<>res://.godot/imported/paper1.png-b4901b5fa625c0d497ac27d69f3b0639.ctex::
 plus.png::CompressedTexture2D/CompressedTexture2D::1038066612056307863::1756973991::1756973991::1::::<><><>0<>0<>9b01762720ece7987b34b5bda9d73d29<>res://.godot/imported/plus.png-286c20c5a63abef6d2ffc94a60f16d75.ctex::
 post-apocalyptic_morning_bpm80.mp3::AudioStreamMP3/AudioStreamMP3::4396973842276766344::1756973991::1756973991::1::::<><><>0<>0<>fa2a247cc79f6bb335427bd087021417<>res://.godot/imported/post-apocalyptic_morning_bpm80.mp3-9206ecbbcf3c0c2421ea42fefeca5c03.mp3str::
+Qin Shi Huang.png::CompressedTexture2D/CompressedTexture2D::1256784288146818825::1756973991::1757522368::1::::<><><>0<>0<>c3955e5d0277e24792dca99d6686e387<>res://.godot/imported/Qin Shi Huang.png-27f8211565b3d16cb3d1d65fdea873f8.ctex::
+Qin Shi Huang_dis.png::CompressedTexture2D::4590252662767518501::1756973991::1757522374::1::::<><><>0<>0<>a6b094b06f8bc2db12ec89630c60a6a2<>res://.godot/imported/Qin Shi Huang_dis.png-49be62d607dab54dbae7812e8c93419b.ctex::
 question_mark.png::CompressedTexture2D/CompressedTexture2D::6390149655911932367::1756973991::1756973991::1::::<><><>0<>0<>f5f8c5ea721639521a5e454f6d931784<>res://.godot/imported/question_mark.png-55910015f4bbbf0ccba12a2633919a02.ctex::
 science_1.png::CompressedTexture2D/CompressedTexture2D::7635156107056891512::1756973991::1756973991::1::::<><><>0<>0<>2e0eb40c80336ddfbdb41eeb39b62665<>res://.godot/imported/science_1.png-6bc0167ad902b0073777adf641e96356.ctex::
 science_2.png::CompressedTexture2D/CompressedTexture2D::3136319844302029849::1756973991::1756973991::1::::<><><>0<>0<>b4ab0cf330f3507cccf4952118401771<>res://.godot/imported/science_2.png-49d1daa563c37119a44647f483ea33e1.ctex::
@@ -126,34 +126,108 @@ token_bird.png::CompressedTexture2D/CompressedTexture2D::517581098368272446::175
 token_war.png::CompressedTexture2D/CompressedTexture2D::831552723173805097::1756973991::1756973991::1::::<><><>0<>0<>f942b084a5abd88a587264e498035ef0<>res://.godot/imported/token_war.png-913ae31dd304fc3c5a7cbe9332dd9010.ctex::
 token_war_s.png::CompressedTexture2D/CompressedTexture2D::7457210378594622103::1756973991::1756973991::1::::<><><>0<>0<>625e01af18babe2755bcc83fb36ab047<>res://.godot/imported/token_war_s.png-1499f6c0e37cbcf502a68f842a775a4e.ctex::
 รวมUI.png::CompressedTexture2D/CompressedTexture2D::7368544961067426433::1756973991::1756973991::1::::<><><>0<>0<>4665c7a3290a9ec841e01d0d56b95f51<>res://.godot/imported/รวมUI.png-559f433a80a9040870feaa2da42c1586.ctex::
+::res://asset/landmark/::1757518622
+build_hammer.png::CompressedTexture2D/CompressedTexture2D::8083580846539150916::1757518622::1757518622::1::::<><><>0<>0<>6332e0be77ed62dc2e49fbf5fc97ddfa<>res://.godot/imported/build_hammer.png-68945f0c0e0c3e0cb7e31064b1096892.ctex::
+::res://asset/landmark/Emperor Caesar/::1757518805
+::res://asset/landmark/Emperor Caesar/down/::1757518825
+Colosseum.png::CompressedTexture2D/CompressedTexture2D::4115185793896793095::1757518622::1757518805::1::::<><><>0<>0<>952d162858b29b539a4a8d3061aab79b<>res://.godot/imported/Colosseum.png-268d58859cb01df7934766be8e76f8a0.ctex::
+Colosseum_disable.png::CompressedTexture2D/CompressedTexture2D::366694992797822445::1757518622::1757518805::1::::<><><>0<>0<>0584802430c27184cfc2145f014f99ec<>res://.godot/imported/Colosseum_disable.png-00bb1b0464e5c8c641ac6b90d67b93d7.ctex::
+Roman road.png::CompressedTexture2D/CompressedTexture2D::3471852406460022153::1757518622::1757518820::1::::<><><>0<>0<>0f679c7a4e16c251a058672e1182a965<>res://.godot/imported/Roman road.png-131b8b9745ed096a5e8ae43104f23f31.ctex::
+Roman road_disable.png::CompressedTexture2D/CompressedTexture2D::4036374241027095596::1757518622::1757518825::1::::<><><>0<>0<>b85a0f2ac5fb6a84e212fc6955ea2581<>res://.godot/imported/Roman road_disable.png-ea03395b955b147db9fd7ec287ab85b4.ctex::
+::res://asset/landmark/Emperor Caesar/mid/::1757518875
+Aqueduct.png::CompressedTexture2D/CompressedTexture2D::6158886110748354405::1757518622::1757518623::1::::<><><>0<>0<>ec3bb21c3ca16b8f8f75d6d1f736e0a6<>res://.godot/imported/Aqueduct.png-73c3100147fa377ac770aee6420ef706.ctex::
+Aqueduct_disable.png::CompressedTexture2D/CompressedTexture2D::849798838651375560::1757518622::1757518623::1::::<><><>0<>0<>54d674c2444fae5b68b82082ed9a8788<>res://.godot/imported/Aqueduct_disable.png-2aca62b2051e37109d5008951e16c972.ctex::
+Hadrians Wall.png::CompressedTexture2D/CompressedTexture2D::7588999539636517978::1757518622::1757518862::1::::<><><>0<>0<>b8cff0b9a3362b3b3b9ff502beb77d7e<>res://.godot/imported/Hadrians Wall.png-21558dd5bfbdcbbbf51f52d483cd914b.ctex::
+Hadrians Wall_disable.png::CompressedTexture2D/CompressedTexture2D::1721851904671255962::1757518622::1757518867::1::::<><><>0<>0<>495b681b803215fee366af390c5ce367<>res://.godot/imported/Hadrians Wall_disable.png-d36d2eddbeece4a19b421fdcf7cd756c.ctex::
+Legion Camp.png::CompressedTexture2D/CompressedTexture2D::8609622569462960181::1757518622::1757518871::1::::<><><>0<>0<>ead8b1b1b8875bcbc4cb73b4dc384209<>res://.godot/imported/Legion Camp.png-09bd5e6b2c6ac4bdee2ce446ac1b28df.ctex::
+Legion Camp_disable.png::CompressedTexture2D/CompressedTexture2D::4319574951489710874::1757518622::1757518875::1::::<><><>0<>0<>5f1a4d3a2ccdce62ede9623ebb94ae65<>res://.godot/imported/Legion Camp_disable.png-ebb7b00950c772688968dd735fed857a.ctex::
+::res://asset/landmark/Emperor Caesar/up/::1757518989
+Constantine Arch.png::CompressedTexture2D/CompressedTexture2D::4629698340251776788::1757518622::1757518881::1::::<><><>0<>0<>d55e7355e3d485e19ed004855c0131bd<>res://.godot/imported/Constantine Arch.png-10fd06313538228c8a4bb556b5e17196.ctex::
+Constantine Arch_disable.png::CompressedTexture2D/CompressedTexture2D::2118230355223465518::1757518622::1757518980::1::::<><><>0<>0<>961a3aff3a043eec306c6aa2a9018220<>res://.godot/imported/Constantine Arch_disable.png-9efa80cfb2095fb0ef9943a8b9307576.ctex::
+Roman forum.png::CompressedTexture2D/CompressedTexture2D::8570728696896565978::1757518622::1757518984::1::::<><><>0<>0<>3acd3a269844ca968f185c8c2aa729f5<>res://.godot/imported/Roman forum.png-e519d083e0bb0b2ae59e6142ae9d1d29.ctex::
+Roman forum_disable.png::CompressedTexture2D/CompressedTexture2D::7040355610292643424::1757518622::1757518989::1::::<><><>0<>0<>6235668d0d6f0d5054284f853b64448d<>res://.godot/imported/Roman forum_disable.png-c5c376357177b53e7d6f85af776bc552.ctex::
+::res://asset/landmark/King Ashoka/::1757519009
+::res://asset/landmark/King Ashoka/down/::1757519034
+Ashoka Pillar.png::CompressedTexture2D/CompressedTexture2D::5262795904206639897::1757518622::1757519018::1::::<><><>0<>0<>9f44008c9e2981c844ebe078ba786e91<>res://.godot/imported/Ashoka Pillar.png-58e22f9fa40cd37a6e0449afd2b57a49.ctex::
+Ashoka Pillar_disable.png::CompressedTexture2D/CompressedTexture2D::3169730827562047530::1757518622::1757519023::1::::<><><>0<>0<>5a08cbe14914dbd99ca92aa11daa5974<>res://.godot/imported/Ashoka Pillar_disable.png-c1a23592d98f7ac171fd228b25de22f9.ctex::
+Sanchi Stupa.png::CompressedTexture2D/CompressedTexture2D::3386017432804227501::1757518622::1757519027::1::::<><><>0<>0<>4c4501226f926acee467ce8ca0a14723<>res://.godot/imported/Sanchi Stupa.png-906fd2f377e6743651d2763157826701.ctex::
+Sanchi Stupa_disable.png::CompressedTexture2D/CompressedTexture2D::194277354538070255::1757518622::1757519034::1::::<><><>0<>0<>753705bed03e7e146c62d6e9781d6c35<>res://.godot/imported/Sanchi Stupa_disable.png-668dea8a0c7b6414785f617cf248b92a.ctex::
+::res://asset/landmark/King Ashoka/mid/::1757519054
+Ajanta Caves.png::CompressedTexture2D/CompressedTexture2D::8560840488464383656::1757518622::1757519040::1::::<><><>0<>0<>52b072bdfc68a87f02f5875574c7aef9<>res://.godot/imported/Ajanta Caves.png-ddeea1ef1c7c7e119a9ea7ad7da2357d.ctex::
+Ajanta Caves_disable.png::CompressedTexture2D/CompressedTexture2D::3692854502324560008::1757518622::1757519044::1::::<><><>0<>0<>9dfc2ee5488611ddf63b3d9efe4c708f<>res://.godot/imported/Ajanta Caves_disable.png-3b0b818f9274a6760b1655b24d9e6e60.ctex::
+Nalanda.png::CompressedTexture2D/CompressedTexture2D::385744284425263947::1757518622::1757518623::1::::<><><>0<>0<>ccd83b5743492ab67bb9763624e1bb32<>res://.godot/imported/Nalanda.png-869ffcc3d2eedd3eb7112b80ef2aee10.ctex::
+Nalanda_disable.png::CompressedTexture2D/CompressedTexture2D::5554346050393705732::1757518622::1757518623::1::::<><><>0<>0<>8ec988ec4ed721af1a0170417680f8ce<>res://.godot/imported/Nalanda_disable.png-ceec738c43c48c87144ed159557fa8f2.ctex::
+Silk Road.png::CompressedTexture2D/CompressedTexture2D::7695804195540940149::1757518622::1757519050::1::::<><><>0<>0<>d42d4bf4e9ec326ba3e00e7af0c3bc0b<>res://.godot/imported/Silk Road.png-5eb8f9b8173b645612dc6b7f55478dab.ctex::
+Silk Road_disable.png::CompressedTexture2D/CompressedTexture2D::3873346317999376596::1757518622::1757519054::1::::<><><>0<>0<>3bc648ac2790840a9acfb70222c0fc1b<>res://.godot/imported/Silk Road_disable.png-4a8fa9b7564628c5aca95826e632cee9.ctex::
+::res://asset/landmark/King Ashoka/up/::1757519002
+Mahabodhi.png::CompressedTexture2D/CompressedTexture2D::7797365655532715001::1757518622::1757519002::1::::<><><>0<>0<>dce7e26713344e207c78430633f79ef3<>res://.godot/imported/Mahabodhi.png-313d5d5181946b3651a6e1316e27d9c7.ctex::
+Mahabodhi_disable.png::CompressedTexture2D/CompressedTexture2D::757744414832303319::1757518622::1757519002::1::::<><><>0<>0<>b0cf7ab4a341f3dc0458479e2a4c7428<>res://.godot/imported/Mahabodhi_disable.png-4acb99e7fee9fae11661dce887f6f33c.ctex::
+Pataliputra.png::CompressedTexture2D/CompressedTexture2D::3758595195791430088::1757518622::1757519002::1::::<><><>0<>0<>780cd093ad2dd6fb25f5c7f0750a5646<>res://.godot/imported/Pataliputra.png-a3fcf5bbe1b57b5e73d65afba5418bf6.ctex::
+Pataliputra_disable.png::CompressedTexture2D/CompressedTexture2D::1393011260498735772::1757518622::1757519002::1::::<><><>0<>0<>29dc0762c3618077dfff7a43511e4c16<>res://.godot/imported/Pataliputra_disable.png-ac69409e2ba58758dc148929a2829d99.ctex::
+::res://asset/landmark/King Ramesses/::1757519069
+::res://asset/landmark/King Ramesses/down/::1757519080
+Obelisk.png::CompressedTexture2D/CompressedTexture2D::8794431008903885960::1757518622::1757519070::1::::<><><>0<>0<>dec83d5ffd58e4d28465ccc89e3d3756<>res://.godot/imported/Obelisk.png-2295d00022472f57f27b5ef9532b3b4a.ctex::
+Obelisk_disable.png::CompressedTexture2D/CompressedTexture2D::2231953677061797516::1757518622::1757519070::1::::<><><>0<>0<>75b1148a25bd3937e721c77b5d93b59e<>res://.godot/imported/Obelisk_disable.png-cccb24b2560c349326b957f7f7496542.ctex::
+Secret Tomb.png::CompressedTexture2D/CompressedTexture2D::4961025763817708659::1757518622::1757519076::1::::<><><>0<>0<>1ed873fdd0ef6e1f3468e9cb3e57b5c2<>res://.godot/imported/Secret Tomb.png-8954b539eb5790d154a54fe641132bf1.ctex::
+Secret Tomb_disable.png::CompressedTexture2D/CompressedTexture2D::2971285047846783111::1757518622::1757519080::1::::<><><>0<>0<>dc45c6387c8c913d7b0ecfa04e00a50e<>res://.godot/imported/Secret Tomb_disable.png-5c22fd6af82dd039cf965d55941a11a2.ctex::
+::res://asset/landmark/King Ramesses/mid/::1757519109
+Karnak Temple.png::CompressedTexture2D/CompressedTexture2D::8635509430035657519::1757518622::1757519088::1::::<><><>0<>0<>a758502c3b125316f15bdce72ae94e3f<>res://.godot/imported/Karnak Temple.png-66a120c18db4c490593d0afc4b47c0f8.ctex::
+Karnak Temple_disable.png::CompressedTexture2D/CompressedTexture2D::298515553680312991::1757518622::1757519092::1::::<><><>0<>0<>f0975e55d0c61ae93428b432ac41ba4c<>res://.godot/imported/Karnak Temple_disable.png-7b55bb514ddc4c73192a013696420407.ctex::
+Nile Irrigation.png::CompressedTexture2D/CompressedTexture2D::3033449853891248524::1757518622::1757519096::1::::<><><>0<>0<>108f3c5bb79cc840571098a7ff09405d<>res://.godot/imported/Nile Irrigation.png-ee305b6c7299bc0bce18d63521b82b6e.ctex::
+Nile Irrigation_disable.png::CompressedTexture2D/CompressedTexture2D::4862845085306305435::1757518622::1757519100::1::::<><><>0<>0<>03a04462a017d3ca7a09567fcfdac166<>res://.godot/imported/Nile Irrigation_disable.png-8ce22904eb127343047c13457b0587c6.ctex::
+Thebes Market.png::CompressedTexture2D/CompressedTexture2D::1269336167968733655::1757518622::1757519104::1::::<><><>0<>0<>02f04354025310069d474620d92901c6<>res://.godot/imported/Thebes Market.png-58a9a1a2995e14d40f3d2b64d88f67bf.ctex::
+Thebes Market_disable.png::CompressedTexture2D/CompressedTexture2D::3597251595520022220::1757518622::1757519109::1::::<><><>0<>0<>6341824ca1e43307077218ff76aec8b7<>res://.godot/imported/Thebes Market_disable.png-3cf2f6ee96468e26b3d9d0a865058f4c.ctex::
+::res://asset/landmark/King Ramesses/up/::1757519065
+Lighthouse.png::CompressedTexture2D/CompressedTexture2D::4610226315595812587::1757518622::1757519065::1::::<><><>0<>0<>b6aa0edbdf6dd5ff495d538941631c10<>res://.godot/imported/Lighthouse.png-0acb9f03bb78c55ed82609b6645bbfc0.ctex::
+Lighthouse_disable.png::CompressedTexture2D/CompressedTexture2D::6264427579172065294::1757518622::1757519065::1::::<><><>0<>0<>7ebed585bd5620fdc89283b758fa1515<>res://.godot/imported/Lighthouse_disable.png-2fa16a24152733c5e18310967c171929.ctex::
+Pyramids.png::CompressedTexture2D/CompressedTexture2D::2945556182407762188::1757518622::1757519065::1::::<><><>0<>0<>f71916323467628eb0fedca0fb2c6507<>res://.godot/imported/Pyramids.png-6864bd3e91ebd295213f04409e9aaf79.ctex::
+Pyramids_disable.png::CompressedTexture2D/CompressedTexture2D::3859530672995457367::1757518622::1757519065::1::::<><><>0<>0<>40fcdc5b37c3edc12685380b00fbd9b7<>res://.godot/imported/Pyramids_disable.png-45c2c9729b72f41d3819d2153365b5b1.ctex::
+::res://asset/landmark/Qin Shi Huang/::1757519124
+::res://asset/landmark/Qin Shi Huang/down/::1757519134
+great wall.png::CompressedTexture2D/CompressedTexture2D::4239950460990561310::1757518622::1757519130::1::::<><><>0<>0<>de72e0d423efad0c482bed78144b5802<>res://.godot/imported/great wall.png-89d609ae3ec3fed4382b5a397bb3eedd.ctex::
+great wall_disable.png::CompressedTexture2D/CompressedTexture2D::3141659107844443224::1757518622::1757519134::1::::<><><>0<>0<>39c519fd6855dc523893a2162c741c65<>res://.godot/imported/great wall_disable.png-43cc57fb937a9e16deb2f8b14684b2c6.ctex::
+Mausoleum.png::CompressedTexture2D/CompressedTexture2D::5839006187383620781::1757518622::1757519125::1::::<><><>0<>0<>83da60cd576c57523f0b2d5b22f4158c<>res://.godot/imported/Mausoleum.png-41078b85a513538076340c02c98543d8.ctex::
+Mausoleum_disable.png::CompressedTexture2D/CompressedTexture2D::4520469140773746819::1757518622::1757519125::1::::<><><>0<>0<>d35509dcd5acfad9734779147d9e3ae4<>res://.godot/imported/Mausoleum_disable.png-30850545cc1fb64c7bd311ad51376d17.ctex::
+::res://asset/landmark/Qin Shi Huang/mid/::1757519161
+Ahfang Palace.png::CompressedTexture2D/CompressedTexture2D::8881188801917308516::1757518622::1757519140::1::::<><><>0<>0<>88debd7bb18a452ac2273793aaeabb73<>res://.godot/imported/Ahfang Palace.png-b52ed36adcc250f21f75849c143197ce.ctex::
+Ahfang Palace_disable.png::CompressedTexture2D/CompressedTexture2D::6304474368305622964::1757518622::1757519144::1::::<><><>0<>0<>7e4439f17236381b806a75546d2b085e<>res://.godot/imported/Ahfang Palace_disable.png-fa237808e3cc5d48c3b0a39455a200ad.ctex::
+Emperor Road.png::CompressedTexture2D/CompressedTexture2D::8952867566632017010::1757518622::1757519149::1::::<><><>0<>0<>07b331a940abd66e25a9008abd8b0fdd<>res://.godot/imported/Emperor Road.png-89e2a75cc2d0b28cbc5f19dabb19ff93.ctex::
+Emperor Road_disable.png::CompressedTexture2D/CompressedTexture2D::1443438086382181017::1757518622::1757519153::1::::<><><>0<>0<>98f56d80b1dd1778b43caa92e54c2fb6<>res://.godot/imported/Emperor Road_disable.png-ff6b094eaefcbc554d3fa83a11fb724a.ctex::
+Lingchu Canal.png::CompressedTexture2D/CompressedTexture2D::1002987425369109676::1757518622::1757519156::1::::<><><>0<>0<>f90eaa5f38308570a37e094947fd4a17<>res://.godot/imported/Lingchu Canal.png-bbf8afbe79ed52db792dfcb9d62de552.ctex::
+Lingchu Canal_disable.png::CompressedTexture2D/CompressedTexture2D::654027217079110228::1757518622::1757519161::1::::<><><>0<>0<>06e5d175da86d54796af4905b16f47c6<>res://.godot/imported/Lingchu Canal_disable.png-11c14610bfefaeb7d9681b4941b5aaa0.ctex::
+::res://asset/landmark/Qin Shi Huang/up/::1757519178
+Changan Arch.png::CompressedTexture2D/CompressedTexture2D::8907664136913300408::1757518622::1757519165::1::::<><><>0<>0<>37a94b9106f02059198c3e3be46c317c<>res://.godot/imported/Changan Arch.png-4fe12266c15eb4382c524b52eb2b6a7c.ctex::
+Changan Arch_disable.png::CompressedTexture2D/CompressedTexture2D::5276311557146215536::1757518622::1757519169::1::::<><><>0<>0<>c4e7ebcb6842f7ec9b29e00e17f8ace8<>res://.godot/imported/Changan Arch_disable.png-d44547f0220faa42a4823517b44ff02c.ctex::
+Shifang Tower.png::CompressedTexture2D/CompressedTexture2D::3269459119724796599::1757518622::1757519173::1::::<><><>0<>0<>cdbcb3967f81e48f3aa082836b7a6c12<>res://.godot/imported/Shifang Tower.png-74ce6bfa2fc74b410bf0f12be836aeea.ctex::
+Shifang Tower_disable.png::CompressedTexture2D/CompressedTexture2D::3668638626650079551::1757518622::1757519178::1::::<><><>0<>0<>0bcb24011ff643c7034a07bf905c9ce7<>res://.godot/imported/Shifang Tower_disable.png-1f8445af7d4de6b5d5bd9e0b9b8b6151.ctex::
 ::res://data/::1756981355
 card_data.gd::GDScript/GDScript::4509482821179571577::1756973991::0::1::::<>RefCounted<><>0<>0<><>::
 ::res://fonts/::1756981355
 Chonburi.ttf::FontFile/FontFile::1154318430483771923::1756973991::1756973991::1::::<><><>0<>0<>da85060e62a8b66c9389f12d1b2f8a96<>res://.godot/imported/Chonburi.ttf-fe9e08047f434b49289bafb6f67e39a4.fontdata::
 Mitr-Regular.ttf::FontFile/FontFile::4965040132082973951::1756973991::1756973991::1::::<><><>0<>0<>4d852e7b46a6a08bd1cff2adc6fe9ab1<>res://.godot/imported/Mitr-Regular.ttf-20de89e8f1dab16c1d8fee4c2fefda77.fontdata::
 Prompt.ttf::FontFile/FontFile::452719905281031098::1756973991::1756973991::1::::<><><>0<>0<>0b953cdebc49f067040240f2825451d1<>res://.godot/imported/Prompt.ttf-030cb5f5e1963de4468c401a9bb8e837.fontdata::
-::res://Scenes/::1757332874
-auth_page.tscn::PackedScene::8004373832093784704::1757332873::0::1::::<><><>0<>0<><>::uid://bolidia4g5wnh::::res://Scripts/auth_page.gd<>uid://38nnmnlrwal6::::res://asset/paper1.png<>uid://r07vi1pwl2b8::::res://asset/box1-1.png<>uid://0x0ckoaloe4b::::res://asset/18.png<>uid://dh00rx64nnp6h::::res://asset/19.png<>uid://bngubkgq4yvc7::::res://asset/21.png<>uid://dsm4kb1bnef44::::res://asset/19-1.png
-count_deck.tscn::PackedScene::2060895449301349344::1757332874::0::1::::<><><>0<>0<><>::uid://b8f8ie3v3jr4m::::res://asset/tbg.png
-game.tscn::PackedScene::1545403109773383845::1757332873::0::1::::<><><>0<>0<><>::uid://xbwdtpmydgpe::::res://Scripts/game.gd<>uid://b6ojlgatx2v8b::::res://asset/bg_game.png<>uid://ed3ma3v60r3o::::res://asset/dis_slot.png<>uid://hmyqq0hjq8h3::::res://asset/token_bird.png<>uid://bxwue7ugap1i0::::res://asset/Token_back.png
-game_panel.tscn::PackedScene::8051429918552475845::1757332873::0::1::::<><><>0<>0<><>::uid://x6en0385ncxe::::res://asset/land_base.png<>uid://d0t1kgo1wif4g::::res://asset/card_base.png
-golden.tscn::PackedScene::2533754169418581105::1757332874::0::1::::<><><>0<>0<><>::
-land.tscn::PackedScene/PackedScene::801860336951122722::1756973991::0::1::::<><><>0<>0<><>::
-leader_template.tscn::PackedScene::8949787629456437869::1757332873::0::1::::<><><>0<>0<><>::uid://bpjrw6f5t7ax6::::res://asset/leader1.png<>uid://b8f8ie3v3jr4m::::res://asset/tbg.png
-lobby.tscn::PackedScene::4578960355190928032::1757332873::0::1::::<><><>0<>0<><>::uid://dgca2301ab7dm::::res://Scripts/lobby.gd<>uid://38nnmnlrwal6::::res://asset/paper1.png
-log_info.tscn::PackedScene::8898288905933224273::1757332873::0::1::::<><><>0<>0<><>::
-player_template.tscn::PackedScene::8299506743829035805::1757332873::0::1::::<><><>0<>0<><>::uid://cxbo3i5jvx8ml::::res://asset/question_mark.png
-room.tscn::PackedScene::4777614481552019678::1757332873::0::1::::<><><>0<>0<><>::uid://e7igpybpflg5::::res://Scripts/room.gd<>uid://dc8m4g7g822dh::::res://asset/รวมUI.png<>uid://bpjrw6f5t7ax6::::res://asset/leader1.png<>uid://mts4rfpfdphi::::res://asset/leader4.png<>uid://c27uw3xgtj7hf::::res://asset/leader1_dis.png<>uid://r52b278mhahd::::res://asset/leader2.png<>uid://b6ns15cehcvvh::::res://asset/leader2_dis.png<>uid://brl0h4q6i1f5v::::res://asset/leader3.png<>uid://c6pv6r5u2wxfo::::res://asset/leader3_dis.png<>uid://d4hn4bw00ics::::res://asset/leader4_dis.png
+::res://Scenes/::1757522373
+auth_page.tscn::PackedScene/PackedScene::8004373832093784704::1757522281::0::1::::<><><>0<>0<><>::uid://bolidia4g5wnh::::res://Scripts/auth_page.gd<>uid://38nnmnlrwal6::::res://asset/paper1.png<>uid://r07vi1pwl2b8::::res://asset/box1-1.png<>uid://0x0ckoaloe4b::::res://asset/18.png<>uid://dh00rx64nnp6h::::res://asset/19.png<>uid://bngubkgq4yvc7::::res://asset/21.png<>uid://dsm4kb1bnef44::::res://asset/19-1.png
+count_deck.tscn::PackedScene/PackedScene::2060895449301349344::1757522282::0::1::::<><><>0<>0<><>::uid://b8f8ie3v3jr4m::::res://asset/tbg.png
+game.tscn::PackedScene/PackedScene::1545403109773383845::1757522281::0::1::::<><><>0<>0<><>::uid://xbwdtpmydgpe::::res://Scripts/game.gd<>uid://b6ojlgatx2v8b::::res://asset/bg_game.png<>uid://ed3ma3v60r3o::::res://asset/dis_slot.png<>uid://hmyqq0hjq8h3::::res://asset/token_bird.png<>uid://bxwue7ugap1i0::::res://asset/Token_back.png
+game_panel.tscn::PackedScene/PackedScene::8051429918552475845::1757522281::0::1::::<><><>0<>0<><>::uid://x6en0385ncxe::::res://asset/land_base.png<>uid://d0t1kgo1wif4g::::res://asset/card_base.png
+golden.tscn::PackedScene/PackedScene::2533754169418581105::1757522282::0::1::::<><><>0<>0<><>::
+land.tscn::PackedScene/PackedScene::801860336951122722::1757522282::0::1::::<><><>0<>0<><>::
+leader_template.tscn::PackedScene/PackedScene::8949787629456437869::1757522359::0::1::::<><><>0<>0<><>::uid://bpjrw6f5t7ax6::::res://asset/Emperor Caesar.png<>uid://b8f8ie3v3jr4m::::res://asset/tbg.png
+lobby.tscn::PackedScene/PackedScene::4578960355190928032::1757522281::0::1::::<><><>0<>0<><>::uid://dgca2301ab7dm::::res://Scripts/lobby.gd<>uid://38nnmnlrwal6::::res://asset/paper1.png
+log_info.tscn::PackedScene/PackedScene::8898288905933224273::1757522281::0::1::::<><><>0<>0<><>::
+player_template.tscn::PackedScene/PackedScene::8299506743829035805::1757522281::0::1::::<><><>0<>0<><>::uid://cxbo3i5jvx8ml::::res://asset/question_mark.png
+room.tscn::PackedScene::4777614481552019678::1757522373::0::1::::<><><>0<>0<><>::uid://e7igpybpflg5::::res://Scripts/room.gd<>uid://dc8m4g7g822dh::::res://asset/รวมUI.png<>uid://bpjrw6f5t7ax6::::res://asset/Emperor Caesar.png<>uid://mts4rfpfdphi::::res://asset/King Ramesses.png<>uid://c27uw3xgtj7hf::::res://asset/Emperor Caesar_dis.png<>uid://r52b278mhahd::::res://asset/Qin Shi Huang.png<>uid://b6ns15cehcvvh::::res://asset/Qin Shi Huang_dis.png<>uid://brl0h4q6i1f5v::::res://asset/King Ashoka.png<>uid://c6pv6r5u2wxfo::::res://asset/King Ashoka_dis.png<>uid://d4hn4bw00ics::::res://asset/King Ramesses_dis.png
 room_template.tscn::PackedScene/PackedScene::4848471508064467432::1756973991::0::1::::<><><>0<>0<><>::
-::res://Scripts/::1757332873
+::res://Scripts/::1757522332
 auth_page.gd::GDScript/GDScript::3392264164757709833::1756973991::0::1::::<>Node2D<><>0<>0<><>::
 autoclose_popup.gd::GDScript/GDScript::4251532406021883070::1756973991::0::1::::<>PopupPanel<><>0<>0<><>::
 display_mode_button.gd::GDScript/GDScript::849189506998552684::1756973991::0::1::::<>OptionButton<><>0<>0<><>::
-game.gd::GDScript::1617749934344522994::1757332873::0::1::::<>Node2D<><>0<>0<><>::
+game.gd::GDScript/GDScript::1617749934344522994::1757521652::0::1::::<>Node2D<><>0<>0<><>::
 lobby.gd::GDScript/GDScript::7584573595306361082::1756973991::0::1::::<>Node2D<><>0<>0<><>::
 main.gd::GDScript/GDScript::2610992535500437778::1756973991::0::1::::<>Node<><>0<>0<><>::
 music_control.gd::GDScript/GDScript::7271205978655400::1756973991::0::1::::<>HSlider<><>0<>0<><>::
 noauto_popup.gd::GDScript/GDScript::8171720705051405301::1756973991::0::1::::<>PopupPanel<><>0<>0<><>::
-room.gd::GDScript/GDScript::347312738378851534::1756973991::0::1::::<>Node2D<><>0<>0<><>::
+room.gd::GDScript/GDScript::347312738378851534::1757522332::0::1::::<>Node2D<><>0<>0<><>::
 websocket_manager.gd::GDScript/GDScript::6498956849984568434::1756973991::0::1::::<>Node<><>0<>0<><>::
 ws_handle.gd::GDScript/GDScript::8496611379333564222::1756973991::0::1::::<>Node2D<><>0<>0<><>::

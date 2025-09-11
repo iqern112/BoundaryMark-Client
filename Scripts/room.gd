@@ -31,7 +31,7 @@ extends Node2D
 var room_id: String = ""
 var is_ready: bool = false
 var my_uid: String = "" # ตั้งค่าจาก ws_manager หรือ auth
-var leader_options = ["leader1", "leader2", "leader3", "leader4"]
+var leader_options = ["Emperor Caesar", "Qin Shi Huang", "King Ashoka", "King Ramesses"]
 var player_template = preload("res://scenes/player_template.tscn") # PanelContainer กับ UsernameLabel, TitleLabel, StatusLabel, AvatarTextureButton
 var password_visible: bool = false
 var current_password: String = ""
