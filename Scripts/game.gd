@@ -7,7 +7,11 @@ const player_gold_panel_path = "res://Scenes/golden.tscn"
 const leader_template = "res://Scenes/leader_template.tscn"
 const log_info = "res://Scenes/log_info.tscn"
 const count_deck = "res://Scenes/count_deck.tscn"
+const moew_click = "res://Scenes/moew_click.tscn"
 
+
+var moew_can
+var moew_click_cout = 0
 var notdraw = 0
 var no_finit = 0
 var time_count: int = 0
@@ -106,6 +110,14 @@ func _on_ws_message_received(data: Dictionary):
 			print("what: ",all_info_p_card)
 			update(2)
 			update_score_war()
+		"chose_discard":
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			chose_discard()
+		"draw_left_right":
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			draw_left_right()
 
 
 func setup_first(data): 
@@ -176,14 +188,21 @@ func set_leader():
 func setup_decks():
 	var game = get_node("/root/main/scene_holder/game")
 	var count_deck_bg = preload(count_deck)
+	var moew_c = preload(moew_click)
 	center_token["central_token"] = {}
 	create_card_buttons(str(0), central_deck_position,0,0)
 	var new_count_deck_bg = count_deck_bg.instantiate()
+	var new_moew_c = moew_c.instantiate()
+	new_moew_c.name = "moew_click"
 	new_count_deck_bg.name = str("count_"+str(str(0)))
 	game.add_child(new_count_deck_bg)
+	game.add_child(new_moew_c)
 	var new_central_deck_position = central_deck_position
 	new_central_deck_position -= Vector2(25,25)
 	new_count_deck_bg.position = new_central_deck_position
+	new_central_deck_position += Vector2(0,200)
+	new_moew_c.position = new_central_deck_position
+	new_moew_c.pressed.connect(func(): _on_player_moew_pressed())
 	var new_count_deck = new_count_deck_bg.get_node("count")
 	new_count_deck.text = str(int(all_info_p_card["count_cen"]))
 	
@@ -243,6 +262,12 @@ func start_turn():
 	var parent = black_gold.get_parent()
 	parent.move_child(black_gold, parent.get_child_count() - 1)
 	if p_turn == my_player_id:
+		print("moew_can: ",moew_can)
+		var moew_c = get_node("/root/main/scene_holder/game/moew_click")
+		if moew_can == "can":
+			moew_c.visible = true
+		else:
+			moew_c.visible = false
 		black_gold.visible = false
 	time_count = all_info_p_card["time_set"]
 	$Timer.start()
@@ -648,6 +673,7 @@ func update(Stage):
 						card_button = get_node("/root/main/scene_holder/game/cards/"+str(form))
 						player_hand[player_key]["%s"%playerHands_type][card_in_hand_no] = card_button
 						card_button.name = str(str(player_key)+"_"+str(card_in_hand_no))
+						card_button.set_meta("no_card",card_in_hand_no)
 						
 						print("❌❌❌:stage:", Stage)
 						if Stage == 1:
@@ -696,13 +722,33 @@ func update(Stage):
 			new_count_deck.text = str(int(all_info_p_card["players"][player_key]["count_deck"]))
 		if all_info_p_card.has("moew"):
 			var moew
+			var moew_c = get_node("/root/main/scene_holder/game/moew_click")
 			for player in player_orders_new:
 				if all_info_p_card["moew"] == player:
 					moew = get_node("/root/main/scene_holder/game/leader_info/" +str(player)+"/moew")
 					moew.visible = true
+					var card_cen = get_node("/root/main/scene_holder/game/cards/0")
+					print("heyeyeye: ",my_player_id)
+					
+					if card_cen != null: 
+						
+						if player == my_player_id:
+							print("❌❌❌heyeyeye: ",player)
+							moew_can = "can"
+							
+					
 				else:
 					moew = get_node("/root/main/scene_holder/game/leader_info/" +str(player)+"/moew")
 					moew.visible = false
+					moew_c.visible = false
+					var card_cen = get_node("/root/main/scene_holder/game/cards/0")
+					if card_cen != null:
+						var texture_path = card_texture_path + "black_card.png"
+						card_cen.texture_normal = load(texture_path)
+					if player == my_player_id:
+						moew_can = "not"
+				print("❌❌❌❌heyeyeye: ",player)
+				print("❌❌❌❌❌heyeyeye: ",moew_can)
 
 
 func token_status():
@@ -742,6 +788,50 @@ func update_score_war():
 				num.text = str(all_info_p_card["players"][player_key]["player_warScore"])
 
 
+
+
+func chose_discard():
+	var player_key = all_info_p_card
+	var card_cen = get_node("/root/main/scene_holder/game/cards/"+str(0))
+	if card_cen != null:
+			card_cen.disabled = true
+	
+	for no_p in player_orders_new:
+		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
+		if card_cen != null:
+			card_cen.disabled = true
+	if player_key == my_player_id:
+		for type in player_hand[player_key]:
+			for card_no in player_hand[player_key][type]:
+				var card_button = player_hand[player_key][type][card_no]
+				card_button.disabled = false
+				
+func draw_left_right():
+	
+	var card_cen = get_node("/root/main/scene_holder/game/cards/"+str(0))
+	if card_cen != null:
+			card_cen.disabled = true
+	
+	for no_p in player_orders_new:
+		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
+		card_cen.disabled = true
+	for player_key in all_info_p_card["players"]:
+		if player_key == my_player_id:
+			var no = all_info_p_card["players"][player_key]
+			out_hand(player_key,player_key,no)
+			for type in player_hand[player_key]:
+				for card_no in player_hand[player_key][type]:
+					var card_button = player_hand[player_key][type][card_no]
+					card_button.disabled = true
+		var w_index = player_orders_new.find(player_key)
+		var next_player = (w_index + 1) % num_p
+		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(player_key))
+		if card_cen != null:
+			card_cen.disabled = false
+		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(player_orders_new[next_player]))
+		if card_cen != null:
+			card_cen.disabled = false
+		
 func token():
 	var player_key = all_info_p_card.players
 	var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
@@ -1008,12 +1098,20 @@ func _on_tween_finished(card_button,texture_path):
 
 
 func _on_player_deck_pressed(card_button: TextureButton):
+	var moew_c = get_node("/root/main/scene_holder/game/moew_click")
+	moew_c.visible = false
+	moew_click_cout = 0
+	var card_cen = get_node("/root/main/scene_holder/game/cards/0")
+	if card_cen != null:
+		var texture_path = card_texture_path + "black_card.png"
+		card_cen.texture_normal = load(texture_path)
 	var data = {
 	"card_name": card_button.get_meta("card_name",card_button),
 	"owner": card_button.get_meta("owner",card_button),
 	"type_card": card_button.get_meta("type",card_button),
 	"room_id": room_id,
 	"Stage": card_button.get_meta("Stage",card_button),
+	"no_card": card_button.get_meta("no_card",card_button),
 	}
 	ws_manager.send_message("game_state", data)
 	
@@ -1054,11 +1152,18 @@ func _on_player_not_hover(card_button: TextureButton):
 		for child in my_log_panel.get_children():
 				child.queue_free()
 	
-	
-	
-	
-
-
+func _on_player_moew_pressed():
+	var texture_path
+	var card_button = get_node("/root/main/scene_holder/game/cards/0")
+	var card_name = card_button.get_meta("card_name",card_button)
+	if moew_click_cout == 0:
+		texture_path = card_texture_path + card_name + ".png"
+		card_button.texture_normal = load(texture_path)
+		moew_click_cout = 1
+	else:
+		texture_path = card_texture_path + "black_card.png"
+		card_button.texture_normal = load(texture_path)
+		moew_click_cout = 0
 func input():pass
 
 func endturn():pass

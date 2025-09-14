@@ -1,0 +1,8 @@
+[gd_scene load_steps=2 format=3 uid="uid://bvyuh0pwht30a"]
+
+[ext_resource type="Texture2D" uid="uid://b8f8ie3v3jr4m" path="res://asset/tbg.png" id="1_23vtn"]
+
+[node name="moew_click" type="TextureButton"]
+offset_right = 47.0
+offset_bottom = 45.0
+texture_normal = ExtResource("1_23vtn")
