@@ -1,3 +1,5 @@
+AudioStreamPlayer2D
+AnimatedSprite2D
 Button
 HBoxContainer
 BoxContainer
@@ -11,4 +13,3 @@ Node2D
 LineEdit
 PopupPanel
 PanelContainer
-OptionButton

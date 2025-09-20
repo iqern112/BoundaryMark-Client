@@ -366,3 +366,11 @@ func display_chat_message(chat_data: Dictionary):
 	var time = Time.get_time_string_from_unix_time(chat_data.timestamp / 1000)
 	chat_display.append_text("[color=white][%s][/color] [color=blue]%s[/color]: %s\n" % [time, sender, message])
 	chat_display.scroll_to_line(chat_display.get_line_count() - 1)
+
+
+func _on_war_pressed() -> void:
+	$war_animation.visible = true
+	$war_animation.play("war_time")
+	$war_animation/war_music.play()
+	await $war_animation.animation_finished
+	$war_animation.visible = false
