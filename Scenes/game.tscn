@@ -3,8 +3,8 @@
 [ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://Scripts/game.gd" id="1_vihcq"]
 [ext_resource type="Texture2D" uid="uid://b6ojlgatx2v8b" path="res://asset/bg_game.png" id="2_qxrlw"]
 [ext_resource type="Texture2D" uid="uid://ed3ma3v60r3o" path="res://asset/dis_slot.png" id="3_3dryh"]
-[ext_resource type="Texture2D" uid="uid://hmyqq0hjq8h3" path="res://asset/token_bird.png" id="3_wrm1d"]
-[ext_resource type="Texture2D" uid="uid://bxwue7ugap1i0" path="res://asset/Token_back.png" id="4_wowpa"]
+[ext_resource type="Texture2D" uid="uid://bnwutu85qvf05" path="res://asset/token/back_token.png" id="4_wowpa"]
+[ext_resource type="Texture2D" uid="uid://c3b83jspi8a7r" path="res://asset/token/peace.png" id="5_i6g32"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkw88"]
 bg_color = Color(0.6, 0.6, 0.6, 0.415686)
@@ -47,7 +47,7 @@ offset_top = 545.0
 offset_right = 997.0
 offset_bottom = 625.0
 disabled = true
-texture_normal = ExtResource("3_wrm1d")
+texture_normal = ExtResource("5_i6g32")
 
 [node name="token_status2" type="TextureButton" parent="."]
 offset_left = 1007.0
@@ -55,7 +55,7 @@ offset_top = 546.0
 offset_right = 1087.0
 offset_bottom = 626.0
 disabled = true
-texture_normal = ExtResource("3_wrm1d")
+texture_normal = ExtResource("5_i6g32")
 
 [node name="token_status3" type="TextureButton" parent="."]
 offset_left = 1097.0
@@ -63,7 +63,7 @@ offset_top = 545.0
 offset_right = 1177.0
 offset_bottom = 625.0
 disabled = true
-texture_normal = ExtResource("3_wrm1d")
+texture_normal = ExtResource("5_i6g32")
 
 [node name="token_status4" type="TextureButton" parent="."]
 offset_left = 1187.0
@@ -71,7 +71,7 @@ offset_top = 544.0
 offset_right = 1267.0
 offset_bottom = 624.0
 disabled = true
-texture_normal = ExtResource("3_wrm1d")
+texture_normal = ExtResource("5_i6g32")
 
 [node name="Timer" type="Timer" parent="."]
 

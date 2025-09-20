@@ -1,6 +1,6 @@
 extends Node2D
 #game in client
-
+@onready var main_node = get_node("/root/main")
 const player_panel_path = "res://Scenes/game_panel.tscn"
 const player_land_panel_path = "res://Scenes/land.tscn"
 const player_gold_panel_path = "res://Scenes/golden.tscn"
@@ -8,7 +8,7 @@ const leader_template = "res://Scenes/leader_template.tscn"
 const log_info = "res://Scenes/log_info.tscn"
 const count_deck = "res://Scenes/count_deck.tscn"
 const moew_click = "res://Scenes/moew_click.tscn"
-
+const end_game = "res://Scenes/end_game.tscn"
 
 var moew_can
 var moew_click_cout = 0
@@ -74,6 +74,9 @@ func _on_ws_message_received(data: Dictionary):
 			print("❌ Error: %s" % data.error)
 		"game-state":
 			setup_first(data)
+			
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("finish", new_data)
 		"update_game":
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
@@ -94,14 +97,14 @@ func _on_ws_message_received(data: Dictionary):
 		"update_land":
 			all_info_p_card = data.send_card_data
 			update_land()
-			update(0)
+			update(2)
 		"chose_token":
 			all_info_p_card = data.send_card_data
 			token()
 		"update_token":
 			all_info_p_card = data.send_card_data
 			update_token(0)
-			update(0)
+			update(2)
 		"token_status":
 			all_info_p_card = data.send_card_data
 			token_status()
@@ -118,8 +121,63 @@ func _on_ws_message_received(data: Dictionary):
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
 			draw_left_right()
+		"end_game":
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			end_game_show()
+		"result_end_game":
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			result_end_game()
 
+func end_game_show():
+	var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
+	black_gold.visible = true
+	var parent = black_gold.get_parent()
+	parent.move_child(black_gold, parent.get_child_count() - 1)
+	
+	var game = get_node("/root/main/scene_holder/game")
+	
+	var panel = preload(end_game)
+	var new_panel = panel.instantiate()
+	new_panel.z_index = index
+	game.add_child(new_panel)
+	new_panel.position = Vector2(200,100)
+	var back_button = new_panel.get_node("lobby")
+	back_button.pressed.connect(func(): back_looby())
+	
+func result_end_game():
+	var end_game_panel = get_node("/root/main/scene_holder/game/end_game/HBoxContainer")
+	for player_key in all_info_p_card.players:
+		var p = Label.new()
+		var p_socre = VBoxContainer.new()
+		p_socre.name = player_key
+		end_game_panel.add_child(p_socre)
+		p.name = "name"
+		p.text = "Socre:"+str(player_key)
+		p_socre.add_child(p)
+		if !all_info_p_card["players"][player_key].has("p_socre"):
+			all_info_p_card["players"][player_key]["p_socre"] = {"toltal": 0}
+		for what_socre in all_info_p_card["players"][player_key]["p_socre"]:
+			
+			print("type :",what_socre+" :"+str(typeof(all_info_p_card["players"][player_key]["p_socre"][what_socre])))
+			if typeof(all_info_p_card["players"][player_key]["p_socre"][what_socre]) == TYPE_FLOAT:
+				var socre = Label.new()
+				var value = all_info_p_card["players"][player_key]["p_socre"][what_socre]
+				socre.name = what_socre
+				p_socre.add_child(socre)
+				socre.text = str(what_socre) + " = " + str(value)
+			elif typeof(all_info_p_card["players"][player_key]["p_socre"][what_socre]) == TYPE_DICTIONARY:
+				for what_name in all_info_p_card["players"][player_key]["p_socre"][what_socre]:
+					if typeof(all_info_p_card["players"][player_key]["p_socre"][what_socre][what_name]) == TYPE_FLOAT:
+						var socre = Label.new()
+						var value = all_info_p_card["players"][player_key]["p_socre"][what_socre][what_name]
+						socre.name = what_name
+						p_socre.add_child(socre)
+						socre.text = str(what_name) + " = " + str(value)
 
+func back_looby():
+	main_node._load_scene("lobby")
 func setup_first(data): 
 	all_info_p_card = data.send_card_data
 	num_p = all_info_p_card.players.size() 
@@ -174,7 +232,7 @@ func set_leader():
 				new_leader_tem.global_position -= Vector2(0,postion_ld_size.y)
 				new_leader_tem.global_position -= Vector2(postion_ld_size.x,0)
 			else:
-				new_leader_tem.global_position = Vector2(0,postion_ld_size.y)
+				new_leader_tem.global_position -= Vector2(0,postion_ld_size.y)
 		elif w_index == 2:
 			if num_p == 3:
 				new_leader_tem.global_position -= Vector2(postion_ld_size.x,0)
@@ -200,9 +258,11 @@ func setup_decks():
 	var new_central_deck_position = central_deck_position
 	new_central_deck_position -= Vector2(25,25)
 	new_count_deck_bg.position = new_central_deck_position
-	new_central_deck_position += Vector2(0,200)
+	new_central_deck_position += Vector2(0,159)
 	new_moew_c.position = new_central_deck_position
 	new_moew_c.pressed.connect(func(): _on_player_moew_pressed())
+	new_moew_c.visible = true
+	new_moew_c.disabled = true
 	var new_count_deck = new_count_deck_bg.get_node("count")
 	new_count_deck.text = str(int(all_info_p_card["count_cen"]))
 	
@@ -265,9 +325,9 @@ func start_turn():
 		print("moew_can: ",moew_can)
 		var moew_c = get_node("/root/main/scene_holder/game/moew_click")
 		if moew_can == "can":
-			moew_c.visible = true
+			moew_c.disabled = false
 		else:
-			moew_c.visible = false
+			moew_c.disabled = true
 		black_gold.visible = false
 	time_count = all_info_p_card["time_set"]
 	$Timer.start()
@@ -289,9 +349,9 @@ func create_token_buttons(i,staus):
 			center_token["central_token"].erase(4)
 			return
 		token_name = all_info_p_card["show_central_token"][i-1]
-		
-	texture_path = card_texture_path + "Token_back.png"
-	texture_path1 = card_texture_path + token_name + ".png"
+	print("token_name:",token_name)
+	texture_path = card_texture_path + "token/back_token.png"
+	
 	token_button.texture_normal = load(texture_path)
 	#var type = card_database.CARDS[card_name][1]
 	#var value = card_database.CARDS[card_name][0]
@@ -313,9 +373,12 @@ func create_token_buttons(i,staus):
 			token_button = center_token["central_token"][token_no+1]
 			token_button.disabled = true
 	for j in range(center_token["central_token"].size() - 1):
+		
 		var new_position_token = position_token
 		new_position_token += Vector2(100+(100*j),0)
 		token_button = center_token["central_token"][j+1]
+		token_name = token_button.get_meta("card_name",token_button)
+		texture_path1 = card_texture_path + "token/" + token_name + ".png"
 		var tween = create_tween()
 		tween.tween_property(token_button, "global_position", new_position_token, 0.5)
 		var tween2 = create_tween()
@@ -518,17 +581,21 @@ func update_land():
 	
 	
 	var card_button
+	var postion_ld_size = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).size
 	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
 	if player_key == my_player_id:
 		card_button = get_node("/root/main/scene_holder/game/" +str(player_key)+"/land/ScrollContainer/land/"+str(foor)+"/"+str(player_key)+"_land_"+str(card_name))
+		var spawn_posi = card_button.global_position
 		card_button.get_parent().remove_child(card_button)
 		$cards.add_child(card_button)
+		card_button.position = spawn_posi
 		var cname = card_button.get_meta("card_name",card_button)
 		var land_new = get_node("/root/main/scene_holder/game/" +str(player_key)+"/land")
 		player_land[player_key][player_land[player_key].size() + 1] = card_button
 		var w_index = player_orders_new.find(player_key)
 		var deck_posi
-		
+		posi -= Vector2(0,10)
+		posi -= Vector2(10,0) 
 		var O_index = player_orders_new.find(player_key)
 		deck_posi = player_deck_position[O_index]
 			
@@ -548,10 +615,27 @@ func update_land():
 		player_turn_num += 1
 		no_finit = 1
 	else:
+		
 		var w_index = player_orders_new.find(player_key)
+		
+		if w_index == 1:
+			if num_p == 2:
+				posi -= Vector2(0,postion_ld_size.y - 10)
+				posi -= Vector2(postion_ld_size.x -10,0)
+			else:
+				posi -= Vector2(0,postion_ld_size.y -10)
+		elif w_index == 2:
+			if num_p == 3:
+				posi -= Vector2(postion_ld_size.x -10,0)
+			elif num_p == 4:
+				posi -= Vector2(0,postion_ld_size.y -10)
+				posi -= Vector2(postion_ld_size.x -10,0)
+		elif w_index == 3:
+			posi -= Vector2(postion_ld_size.x -10,0)
+			
 		count_glod = 0
 		hight_gold_count = 0
-		create_card_buttons_land_mark(player_key,card_name,posi,penal_rotation[w_index],foor,"can",leader,)
+		create_card_buttons_land_mark(player_key,card_name,posi,0,foor,"can",leader,)
 		card_button = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+"_land_"+str(card_name))
 		card_button.disabled = true
 		player_land[player_key][player_land[player_key].size() + 1] = card_button
@@ -577,6 +661,7 @@ func update_gold():
 	parent.move_child(black_gold, parent.get_child_count() - 1)
 	
 	for player_key in all_info_p_card.players:
+		
 		if all_info_p_card["players"][player_key].has("player_hand"):
 			for playerHands_type in all_info_p_card["players"][player_key]["player_hand"]:
 				var playerHands_type_key = all_info_p_card["players"][player_key]["player_hand"][playerHands_type] #ใหม่
@@ -590,7 +675,7 @@ func update_gold():
 						var posi_gold_new = get_node("/root/main/scene_holder/game/" +str(player_key)+"/gold").global_position
 						var gold_new = get_node("/root/main/scene_holder/game/" +str(player_key)+"/gold")
 						card_button = get_node("/root/main/scene_holder/game/cards/"+str(form))
-						
+						posi -= Vector2(0,100)
 						var tween = create_tween()
 						tween.tween_property(card_button, "global_position", posi, 0.5)  # 0.5 วินาที
 						var gold_panel = get_node("/root/main/scene_holder/game/" +str(player_key))
@@ -626,6 +711,38 @@ func update_gold():
 							card_button.disabled = true
 						card_button.rotation_degrees = penal_rotation[w_index]
 						card_button.z_index = index
+						
+						
+						
+						if form == str(0):
+							if not all_info_p_card.has("show_central_deck"):
+								pass
+							else:
+								if typeof(all_info_p_card["show_central_deck"]) == TYPE_STRING:
+									create_card_buttons(form, central_deck_position,0,0)
+								else:
+									if all_info_p_card["show_central_deck"] == []:
+										create_card_buttons(form, central_deck_position,1,0)
+									else:
+										create_card_buttons(form, central_deck_position,0,0)
+						else:
+							
+							var deck_posi
+							
+							var O_index = player_orders_new.find(form)
+							deck_posi = player_deck_position[O_index]
+							if not all_info_p_card["players"][form].has("deck"):
+								pass
+							else:
+								if typeof(all_info_p_card["players"][form]["deck"]) == TYPE_STRING:
+									create_card_buttons(form, deck_posi,0,0)
+								else:
+									if all_info_p_card["players"][form]["deck"] == []:
+										create_card_buttons(form, deck_posi,1,0)
+									else:
+										create_card_buttons(form, deck_posi,0,0)
+											
+											
 
 
 func update(Stage):
@@ -634,6 +751,10 @@ func update(Stage):
 	var deck_posi
 	var card_button
 	for player_key in all_info_p_card.players:
+		if Stage == 2:
+			if player_key != str(0):
+				if not all_info_p_card["players"][player_key].has("player_hand"):
+					all_info_p_card["players"][player_key]["player_hand"] = {}
 		if all_info_p_card["players"][player_key].has("player_hand"):
 			for playerHands_type in player_hand[player_key]:
 				var playerHands_type_key
@@ -671,10 +792,21 @@ func update(Stage):
 					
 					if card_in_hand_no not in player_hand_key.keys():
 						card_button = get_node("/root/main/scene_holder/game/cards/"+str(form))
+						if card_button == null:
+							card_button = TextureButton.new()
+							var type = card_database.CARDS[card_in_hand[0]][1]
+							
+							card_button.set_meta("card_name",card_in_hand[0])
+							card_button.set_meta("owner",form)
+							card_button.set_meta("type",type)
+							await $cards.add_child(card_button)
+							var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel3").global_position
+							posi -= Vector2(0,200)
+							card_button.position = posi
 						player_hand[player_key]["%s"%playerHands_type][card_in_hand_no] = card_button
 						card_button.name = str(str(player_key)+"_"+str(card_in_hand_no))
 						card_button.set_meta("no_card",card_in_hand_no)
-						
+						print("❌", player_hand[player_key])
 						print("❌❌❌:stage:", Stage)
 						if Stage == 1:
 							if player_key == my_player_id:
@@ -694,7 +826,7 @@ func update(Stage):
 						update_hand(player_key,form,card_button)
 						O_index = player_orders_new.find(form)
 						deck_posi = player_deck_position[O_index]
-						if (Stage != 2):
+						if (Stage != 2 and Stage != 1):
 							if form == str(0):
 								if typeof(all_info_p_card["show_central_deck"]) == TYPE_STRING:
 									create_card_buttons(form, central_deck_position,0,0)
@@ -760,7 +892,7 @@ func token_status():
 			token_status = get_node("/root/main/scene_holder/game/token_status"+str(token_status_num))
 			if token_status.get_meta("status",token_status) == "bird":
 				var tween2 = create_tween()
-				texture_path = card_texture_path + "token_war" + ".png"
+				texture_path = card_texture_path + "token/war" + ".png"
 				tween2.tween_property(token_status, "scale", Vector2(0,1), 0.1)
 				tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_status,texture_path))
 				token_status.set_meta("status","war")
@@ -769,7 +901,7 @@ func token_status():
 		for token_no in range(token_num	):
 			var tween3 = create_tween()
 			token_status = get_node("/root/main/scene_holder/game/token_status"+str(token_no + 1))
-			texture_path = card_texture_path + "token_bird" + ".png"
+			texture_path = card_texture_path + "token/peace" + ".png"
 			tween3.tween_property(token_status, "scale", Vector2(0,1), 0.1)
 			tween3.connect("finished", Callable(self, "_on_tween_finished").bind(token_status,texture_path))
 			token_status.set_meta("status","bird")
@@ -856,13 +988,13 @@ func landmark():
 	var texture_path
 	var wird = 100
 	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
-
+	posi += Vector2(20,20)
 	if player_key == my_player_id:
 		var card_button = TextureButton.new()
 		$cards.add_child(card_button)
 		card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
 		index = index + 1
-		texture_path = card_texture_path + "plus" + ".png"
+		texture_path = card_texture_path + "landmark/build_hammer" + ".png"
 		card_button.texture_normal = load(texture_path)
 		card_button.set_meta("card_name","plus")
 		card_button.set_meta("owner",player_key)
@@ -926,9 +1058,11 @@ func update_hand(peer_id,O_id,card_button):
 			posi_O += Vector2(-5,0)
 			posi_O -= Vector2(0,-5)
 		var tween = create_tween()
+		index = index+1
+		player_hand[peer_id]["%s"%type][j].z_index = index
 		player_hand[peer_id]["%s"%type][j].rotation_degrees = penal_rotation[w_index]
 		tween.tween_property(player_hand[peer_id]["%s"%type][j], "global_position", posi_O, 0.5)  # 0.5 วินาที
-		index = index+1
+		
 		
 	
 	if O_id == str(0):
@@ -1013,8 +1147,10 @@ func update_token(state):
 		var tween = create_tween()
 		tween.tween_property(player_token[player_key][j], "global_position", posi_O, 0.5)  # 0.5 วินาที
 		if no == 4:
+			token_name = token_button.get_meta("card_name",token_button)
+			
 			var tween2 = create_tween()
-			var texture_path = card_texture_path + token_name + ".png"
+			var texture_path = card_texture_path + "token/" + token_name + ".png"
 			tween2.tween_property(token_button, "scale", Vector2(0,1), 0.1)
 			tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path))
 		index = index+1
@@ -1026,14 +1162,15 @@ func update_token(state):
 	else:
 		var position_token = get_node("/root/main/scene_holder/game/token_location").global_position
 		if center_token["central_token"].has(4):
-			token_button = center_token["central_token"][4]
-			token_name = token_button.get_meta("card_name",token_button)
-			center_token["central_token"][no] = token_button
-			token_button.name = str(no)
-			token_button.set_meta("Stage",no)
+			for no_token in range(4 - no):
+				token_button = center_token["central_token"][no_token + no + 1]
+				token_name = token_button.get_meta("card_name",token_button)
+				center_token["central_token"][no_token + no] = token_button
+				token_button.name = str(no_token + no)
+				token_button.set_meta("Stage",no_token + no)
 			
 			var tween2 = create_tween()
-			var texture_path = card_texture_path + token_name + ".png"
+			var texture_path = card_texture_path + "token/" + token_name + ".png"
 			tween2.tween_property(token_button, "scale", Vector2(0,1), 0.1)
 			tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path))
 			for j in range(center_token["central_token"].size() - 1):

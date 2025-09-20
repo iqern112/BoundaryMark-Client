@@ -1,3 +1,6 @@
+Button
+HBoxContainer
+BoxContainer
 TextureButton
 TextureRect
 Panel
@@ -5,10 +8,7 @@ VBoxContainer
 Label
 Control
 Node2D
-Button
 LineEdit
-HBoxContainer
 PopupPanel
 PanelContainer
 OptionButton
-TabBar

@@ -1,8 +1,7 @@
-[gd_scene load_steps=19 format=3 uid="uid://cm7hx0jbehigg"]
+[gd_scene load_steps=18 format=3 uid="uid://cm7hx0jbehigg"]
 
 [ext_resource type="Script" uid="uid://bdg1wvokojl1k" path="res://Scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dtb27h7bs645w" path="res://Scripts/ws_handle.gd" id="2_0xm2m"]
-[ext_resource type="AudioStream" uid="uid://b3v6rtnm47lga" path="res://asset/post-apocalyptic_morning_bpm80.mp3" id="3_5vw27"]
 [ext_resource type="Texture2D" uid="uid://cylrsyy3nobuy" path="res://asset/14.png" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://du6iy26qbkofs" path="res://asset/setting_window.png" id="4_1bvp3"]
 [ext_resource type="Texture2D" uid="uid://xbqj2l2ifsvi" path="res://asset/16.png" id="4_272bh"]
@@ -82,7 +81,6 @@ script = ExtResource("1_ig7tw")
 script = ExtResource("2_0xm2m")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="."]
-stream = ExtResource("3_5vw27")
 autoplay = true
 bus = &"music"
 

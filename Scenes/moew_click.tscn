@@ -1,8 +1,10 @@
-[gd_scene load_steps=2 format=3 uid="uid://bvyuh0pwht30a"]
+[gd_scene load_steps=3 format=3 uid="uid://bvyuh0pwht30a"]
 
-[ext_resource type="Texture2D" uid="uid://b8f8ie3v3jr4m" path="res://asset/tbg.png" id="1_23vtn"]
+[ext_resource type="Texture2D" uid="uid://dmhtloxm2hkw5" path="res://asset/tab/5.png" id="1_r7npd"]
+[ext_resource type="Texture2D" uid="uid://c0my3ogp54kgc" path="res://asset/tab/4.png" id="2_7cmdo"]
 
 [node name="moew_click" type="TextureButton"]
 offset_right = 47.0
 offset_bottom = 45.0
-texture_normal = ExtResource("1_23vtn")
+texture_normal = ExtResource("1_r7npd")
+texture_disabled = ExtResource("2_7cmdo")

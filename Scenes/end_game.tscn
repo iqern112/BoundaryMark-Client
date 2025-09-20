@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d0fsotibdhogp"]
+
+[node name="end_game" type="Panel"]
+custom_minimum_size = Vector2(0, 50)
+offset_right = 548.0
+offset_bottom = 487.0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 545.0
+offset_bottom = 485.0
+
+[node name="lobby" type="Button" parent="."]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 383.0
+offset_right = 340.0
+offset_bottom = 442.0
+text = "looby จ้า"

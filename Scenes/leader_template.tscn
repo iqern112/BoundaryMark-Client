@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://d0rlxvbtvosrd"]
+[gd_scene load_steps=5 format=3 uid="uid://d0rlxvbtvosrd"]
 
 [ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/Emperor Caesar.png" id="1_5b72f"]
 [ext_resource type="Texture2D" uid="uid://b8f8ie3v3jr4m" path="res://asset/tbg.png" id="2_cec2g"]
+[ext_resource type="Texture2D" uid="uid://bau6sv1618aan" path="res://asset/tab/7.png" id="3_usn30"]
+[ext_resource type="Texture2D" uid="uid://d4mo8f65yoipn" path="res://asset/tab/6.png" id="4_3o1rb"]
 
 [node name="leader_template" type="Control"]
 layout_mode = 3
@@ -41,12 +43,12 @@ offset_left = -10.0
 offset_top = -11.0
 offset_right = 30.0
 offset_bottom = 29.0
-texture = ExtResource("2_cec2g")
+texture = ExtResource("3_usn30")
 
-[node name="timer" type="Label" parent="moew"]
+[node name="moew2" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 14.0
-offset_top = 7.0
-offset_right = 26.0
-offset_bottom = 33.0
-text = "0"
+offset_left = 80.0
+offset_top = 82.0
+offset_right = 120.0
+offset_bottom = 122.0
+texture = ExtResource("4_3o1rb")
