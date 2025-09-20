@@ -1,8 +1,9 @@
-res://Scenes/room.tscn
-res://Scripts/room.gd
+res://Scenes/end_game.tscn
+res://Scripts/game.gd
 res://main.tscn
 res://Scenes/auth_page.tscn
 res://Scenes/lobby.tscn
+res://Scenes/room.tscn
 res://Scenes/game.tscn
 res://Scenes/game_panel.tscn
 res://Scenes/leader_template.tscn
@@ -12,4 +13,4 @@ res://Scenes/golden.tscn
 res://Scenes/count_deck.tscn
 res://Scenes/land.tscn
 res://Scenes/moew_click.tscn
-res://Scenes/end_game.tscn
+res://Scenes/player_board.tscn

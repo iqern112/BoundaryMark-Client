@@ -19,6 +19,21 @@ offset_right = 106.0
 offset_bottom = 105.0
 texture = ExtResource("1_5b72f")
 
+[node name="name" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 84.0
+offset_right = 98.0
+offset_bottom = 108.0
+
+[node name="Label" type="Label" parent="name"]
+layout_mode = 0
+offset_left = 6.0
+offset_top = -3.0
+offset_right = 55.0
+offset_bottom = 23.0
+text = "name"
+
 [node name="tbg" type="TextureRect" parent="."]
 visible = false
 layout_mode = 0
