@@ -9,8 +9,8 @@ texture = ExtResource("2_wx8tw")
 
 [node name="count" type="Label" parent="."]
 layout_mode = 0
-offset_left = 18.0
+offset_left = 15.0
 offset_top = 10.0
-offset_right = 30.0
+offset_right = 27.0
 offset_bottom = 36.0
 text = "0"

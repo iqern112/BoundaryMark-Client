@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://blqqa04ghyeu4"]
+
+[ext_resource type="Texture2D" uid="uid://byvorkfpqc104" path="res://asset/landmark/Emperor Caesar/down/Colosseum.png" id="1_hpic7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qqmn"]
+bg_color = Color(1, 0.285786, 0.556523, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="card_land" type="TextureButton"]
+z_as_relative = false
+y_sort_enabled = true
+offset_right = 100.0
+offset_bottom = 100.0
+texture_normal = ExtResource("1_hpic7")
+
+[node name="highlight" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 103.0
+offset_bottom = 103.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")

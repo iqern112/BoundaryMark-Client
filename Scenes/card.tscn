@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://bxr2kl863b4jx"]
+
+[ext_resource type="Texture2D" uid="uid://b6cthhmvovwy2" path="res://asset/black_card.png" id="1_0qqmn"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qqmn"]
+bg_color = Color(1, 0.285786, 0.556523, 1)
+corner_radius_top_left = 5
+corner_radius_top_right = 5
+corner_radius_bottom_right = 5
+corner_radius_bottom_left = 5
+
+[node name="card" type="TextureButton"]
+z_as_relative = false
+y_sort_enabled = true
+offset_right = 100.0
+offset_bottom = 159.0
+texture_normal = ExtResource("1_0qqmn")
+
+[node name="highlight" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 103.0
+offset_bottom = 162.0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")

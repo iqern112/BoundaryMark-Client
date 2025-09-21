@@ -10,6 +10,8 @@ const count_deck = "res://Scenes/count_deck.tscn"
 const moew_click = "res://Scenes/moew_click.tscn"
 const end_game = "res://Scenes/end_game.tscn"
 const player_board = "res://Scenes/player_board.tscn"
+const card_scenes = "res://Scenes/card.tscn"
+const card_token = "res://Scenes/card_token.tscn"
 
 var moew_can
 var moew_click_cout = 0
@@ -58,7 +60,7 @@ func _ready():
 	ws_manager.ws_message_received.connect(_on_ws_message_received)
 	room_id = get_meta("params").room_id if has_meta("params") else ""
 
-func _on_ws_message_received(data: Dictionary):
+func _on_ws_message_received(data: Dictionary):### สร้างใหม่ update ปิดหมด
 	print("📥 Received message: %s" % data)
 	match data.type:
 		"set_time":
@@ -130,28 +132,34 @@ func _on_ws_message_received(data: Dictionary):
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
 			result_end_game()
+		"open_deck":
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			open_deck()
 
 func end_game_show():
-	#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
-	#black_gold.visible = true
-	#var parent = black_gold.get_parent()
-	#parent.move_child(black_gold, parent.get_child_count() - 1)
+	var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
+	black_gold.visible = true
+	var parent = black_gold.get_parent()
+	parent.move_child(black_gold, parent.get_child_count() - 1)
 	
 	var game = get_node("/root/main/scene_holder/game")
 	
 	var panel = preload(end_game)
 	var new_panel = panel.instantiate()
-	#new_panel.z_index = index
+	new_panel.z_index = index
 	game.add_child(new_panel)
-	#new_panel.position = Vector2(250,200)
+	new_panel.position = Vector2(250,200)
 	var back_button = new_panel.get_node("lobby")
 	back_button.pressed.connect(func(): back_looby())
 	
-func result_end_game():#ใส่ข้อมูล
+func result_end_game():
 	var end_game_panel = get_node("/root/main/scene_holder/game/end_game/VBoxContainer")
 	for order in all_info_p_card["order"]:
 		for player_key_no in range(all_info_p_card["order"][order].size()):
 			var player_key = all_info_p_card["order"][order][player_key_no]
+			
+			
 			var panel_player_board = preload(player_board)
 			var new_panel_player_board = panel_player_board.instantiate()
 			var p_socre = VBoxContainer.new()
@@ -171,15 +179,15 @@ func result_end_game():#ใส่ข้อมูล
 				
 				
 			user_name.text = "Player:"+str(player_key).left(4)
-			#order_game.text = "Place:"+str(order)
+			order_game.text = "Place:"+str(order)
 			title.text = "Title:"+str(all_info_p_card["players"][player_key]["code"])
 			toltal.text = "Toltal:"+str(all_info_p_card["players"][player_key]["p_socre"]["toltal"])
 			order_nation.text = "SUM:"+str(all_info_p_card["players"][player_key]["score"])
 			
 			var texture_path = card_texture_path + str(all_info_p_card["players"][player_key]["leader"])+".png"
 			avatar.texture_normal = load(texture_path)
-
-
+			
+						
 func super_result_end_game():
 	var end_game_panel = get_node("/root/main/scene_holder/game/end_game/HBoxContainer")
 	for player_key in all_info_p_card.players:
@@ -214,8 +222,6 @@ func super_result_end_game():
 
 func back_looby():
 	main_node._load_scene("lobby")
-
-
 func setup_first(data): 
 	all_info_p_card = data.send_card_data
 	num_p = all_info_p_card.players.size() 
@@ -380,7 +386,12 @@ func create_token_buttons(i,staus):
 	var O_index
 	var token_name
 	var position_token
-	var token_button = TextureButton.new()
+	#var token_button = TextureButton.new()
+	var token = preload(card_token)
+	#var card_button = TextureButton.new()
+	
+	
+	var token_button = token.instantiate()
 	position_token = get_node("/root/main/scene_holder/game/token_location").global_position
 	if staus == 0:
 		token_name = all_info_p_card["show_central_token"][i-1]
@@ -495,9 +506,16 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	var texture_path
 	var O_index
 	var card_name
+	
+	
 	if status == 1:
 		return
-	var card_button = TextureButton.new()
+	var card = preload(card_scenes)
+	#var card_button = TextureButton.new()
+	
+	
+	var card_button = card.instantiate()
+		
 	if status == 2:
 		if int(p_id) == 0:
 			card_name = all_info_p_card["old_central_deck"]
@@ -544,6 +562,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	card_button.position = position_card
 	card_button.rotation_degrees = rotation_i
+	card_button.disabled = true
 	
 	
 	$cards.add_child(card_button)
@@ -573,7 +592,7 @@ func update_plus():
 	var parent = black_gold.get_parent()
 	parent.move_child(black_gold, parent.get_child_count() - 1)
 	
-	#var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
+	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
 	var posi_land_new = get_node("/root/main/scene_holder/game/" +str(player_key)+"/gold").global_position
 	var land_new = get_node("/root/main/scene_holder/game/" +str(player_key))
 	
@@ -803,7 +822,8 @@ func update_gold():
 										await create_card_buttons(form, deck_posi,1,0)
 									else:
 										await create_card_buttons(form, deck_posi,0,0)
-
+											
+											
 
 
 func update(Stage):
@@ -885,7 +905,8 @@ func update(Stage):
 							black_gold.visible = false
 							card_button.set_meta("card_name",card_in_hand[0])
 							
-							
+						var high = card_button.get_node("highlight")
+						high.visible = false
 						var name_card_old = card_button.get_meta("card_name")
 						card_button.set_meta("left",all_info_p_card["players"][player_key]["player_hand"][playerHands_type][card_in_hand_no][name_card_old][1])
 						update_hand(player_key,form,card_button)
@@ -946,7 +967,40 @@ func update(Stage):
 						moew_can = "not"
 				print("❌❌❌❌heyeyeye: ",player)
 				print("❌❌❌❌❌heyeyeye: ",moew_can)
+				
+	var card_cen = get_node("/root/main/scene_holder/game/cards/"+str(0))
+	if card_cen != null:
+		var highlight = card_cen.get_node("highlight")
+		card_cen.disabled = true
+		highlight.visible = false
+	
+	for no_p in player_orders_new:
+		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
+		
+		if card_cen != null:
+			var highlight = card_cen.get_node("highlight")
+			card_cen.disabled = true
+			highlight.visible = false
 
+func open_deck():
+	var player_key = all_info_p_card["players"]
+	print("❌❌❌❌p:",player_key)
+	if player_key == my_player_id:
+		var card_cen = get_node("/root/main/scene_holder/game/cards/"+str(0))
+		print("❌❌❌❌key")
+		if card_cen != null:
+			print("❌❌❌❌open")
+			var highlight = card_cen.get_node("highlight")
+			card_cen.disabled = false
+			highlight.visible = true
+		
+		for no_p in player_orders_new:
+			card_cen = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
+			
+			if card_cen != null:
+				var highlight = card_cen.get_node("highlight")
+				card_cen.disabled = false
+				highlight.visible = true
 
 func token_status():
 	var token_status
@@ -1001,6 +1055,8 @@ func chose_discard():
 		for type in player_hand[player_key]:
 			for card_no in player_hand[player_key][type]:
 				var card_button = player_hand[player_key][type][card_no]
+				var high = card_button.get_node("highlight")
+				high.visible = true
 				card_button.disabled = false
 				
 func draw_left_right():
@@ -1011,7 +1067,8 @@ func draw_left_right():
 	
 	for no_p in player_orders_new:
 		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
-		card_cen.disabled = true
+		if card_cen != null:
+			card_cen.disabled = true
 	for player_key in all_info_p_card["players"]:
 		if player_key == my_player_id:
 			var no = all_info_p_card["players"][player_key]
@@ -1019,14 +1076,20 @@ func draw_left_right():
 			for type in player_hand[player_key]:
 				for card_no in player_hand[player_key][type]:
 					var card_button = player_hand[player_key][type][card_no]
+					var high = card_button.get_node("highlight")
+					high.visible = false
 					card_button.disabled = true
 		var w_index = player_orders_new.find(player_key)
 		var next_player = (w_index + 1) % num_p
 		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(player_key))
 		if card_cen != null:
+			var high = card_cen.get_node("highlight")
+			high.visible = true
 			card_cen.disabled = false
 		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(player_orders_new[next_player]))
 		if card_cen != null:
+			var high = card_cen.get_node("highlight")
+			high.visible = true
 			card_cen.disabled = false
 		
 func token():
@@ -1038,9 +1101,11 @@ func token():
 	if player_key == my_player_id:
 		for i in center_token["central_token"]:
 			var token_button = get_node("/root/main/scene_holder/game/cards/"+str(i))
+			var high = token_button.get_node("highlight")
 			var parent2 = token_button.get_parent()
 			parent2.move_child(token_button, parent2.get_child_count() - 1)
 			token_button.disabled = false
+			high.visible = true
 		no_finit = 3
 
 
@@ -1220,7 +1285,9 @@ func update_token(state):
 			tween2.tween_property(token_button, "scale", Vector2(0,1), 0.1)
 			tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path))
 		index = index+1
+	var high = token_button.get_node("highlight")
 	token_button.disabled = true
+	high.visible = false
 	if state == 1:
 		for token_no in center_token["central_token"]:
 			token_button = center_token["central_token"][token_no]
@@ -1230,10 +1297,12 @@ func update_token(state):
 		if center_token["central_token"].has(4):
 			for no_token in range(4 - no):
 				token_button = center_token["central_token"][no_token + no + 1]
+				
 				token_name = token_button.get_meta("card_name",token_button)
 				center_token["central_token"][no_token + no] = token_button
 				token_button.name = str(no_token + no)
 				token_button.set_meta("Stage",no_token + no)
+				
 			
 			var tween2 = create_tween()
 			var texture_path = card_texture_path + "token/" + token_name + ".png"
@@ -1250,6 +1319,11 @@ func update_token(state):
 			create_token_buttons(4,1)
 		else:
 			create_token_buttons(no,1)
+		for j in range(center_token["central_token"].size()):
+			token_button = center_token["central_token"][j+1]
+			high = token_button.get_node("highlight")
+			token_button.disabled = true
+			high.visible = false
 		
 	player_turn_num += 1
 	no_finit = 1
@@ -1268,7 +1342,9 @@ func out_hand(peer_id,O_id,no):
 	var discard_slot
 	var card_button
 	card_button = get_node("/root/main/scene_holder/game/cards/"+str(peer_id)+"_"+str(no))
-	
+	var high = card_button.get_node("highlight")
+	high.visible = false
+	card_button.disabled = true
 	old_discard.append(card_button)
 	var type = card_button.get_meta("type")
 	var posi = get_node("/root/main/scene_holder/game/" +str(peer_id)+"/HBoxContainer2/"+str(type)).global_position
@@ -1282,8 +1358,8 @@ func out_hand(peer_id,O_id,no):
 	card_button.z_index = index
 	player_hand[peer_id]["%s"%type].erase(no)
 	update_hand(peer_id,O_id,card_button)
-	
-	
+	card_button.mouse_entered.disconnect(func(): _on_player_hover(card_button))
+	card_button.mouse_exited.disconnect(func(): _on_player_not_hover(card_button))
 	#player_discard[peer_id][no] = {
 		#"card_name": card_button.get_meta("card_name",card_button),
 		#"owner": card_button.get_meta("owner",card_button),
