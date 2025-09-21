@@ -573,7 +573,7 @@ func update_plus():
 	var parent = black_gold.get_parent()
 	parent.move_child(black_gold, parent.get_child_count() - 1)
 	
-	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
+	#var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
 	var posi_land_new = get_node("/root/main/scene_holder/game/" +str(player_key)+"/gold").global_position
 	var land_new = get_node("/root/main/scene_holder/game/" +str(player_key))
 	

@@ -7,7 +7,7 @@ corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
 [node name="end_game" type="Panel"]
-z_index = 999
+z_index = 1500
 custom_minimum_size = Vector2(1920, 1080)
 offset_right = 1920.0
 offset_bottom = 1080.0
