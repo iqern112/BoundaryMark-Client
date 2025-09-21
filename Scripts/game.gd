@@ -132,28 +132,26 @@ func _on_ws_message_received(data: Dictionary):
 			result_end_game()
 
 func end_game_show():
-	var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
-	black_gold.visible = true
-	var parent = black_gold.get_parent()
-	parent.move_child(black_gold, parent.get_child_count() - 1)
+	#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
+	#black_gold.visible = true
+	#var parent = black_gold.get_parent()
+	#parent.move_child(black_gold, parent.get_child_count() - 1)
 	
 	var game = get_node("/root/main/scene_holder/game")
 	
 	var panel = preload(end_game)
 	var new_panel = panel.instantiate()
-	new_panel.z_index = index
+	#new_panel.z_index = index
 	game.add_child(new_panel)
-	new_panel.position = Vector2(250,200)
+	#new_panel.position = Vector2(250,200)
 	var back_button = new_panel.get_node("lobby")
 	back_button.pressed.connect(func(): back_looby())
 	
-func result_end_game():
+func result_end_game():#ใส่ข้อมูล
 	var end_game_panel = get_node("/root/main/scene_holder/game/end_game/VBoxContainer")
 	for order in all_info_p_card["order"]:
 		for player_key_no in range(all_info_p_card["order"][order].size()):
 			var player_key = all_info_p_card["order"][order][player_key_no]
-			
-			
 			var panel_player_board = preload(player_board)
 			var new_panel_player_board = panel_player_board.instantiate()
 			var p_socre = VBoxContainer.new()
@@ -173,15 +171,15 @@ func result_end_game():
 				
 				
 			user_name.text = "Player:"+str(player_key).left(4)
-			order_game.text = "Place:"+str(order)
+			#order_game.text = "Place:"+str(order)
 			title.text = "Title:"+str(all_info_p_card["players"][player_key]["code"])
 			toltal.text = "Toltal:"+str(all_info_p_card["players"][player_key]["p_socre"]["toltal"])
 			order_nation.text = "SUM:"+str(all_info_p_card["players"][player_key]["score"])
 			
 			var texture_path = card_texture_path + str(all_info_p_card["players"][player_key]["leader"])+".png"
 			avatar.texture_normal = load(texture_path)
-			
-						
+
+
 func super_result_end_game():
 	var end_game_panel = get_node("/root/main/scene_holder/game/end_game/HBoxContainer")
 	for player_key in all_info_p_card.players:
@@ -216,6 +214,8 @@ func super_result_end_game():
 
 func back_looby():
 	main_node._load_scene("lobby")
+
+
 func setup_first(data): 
 	all_info_p_card = data.send_card_data
 	num_p = all_info_p_card.players.size() 
@@ -803,8 +803,7 @@ func update_gold():
 										await create_card_buttons(form, deck_posi,1,0)
 									else:
 										await create_card_buttons(form, deck_posi,0,0)
-											
-											
+
 
 
 func update(Stage):

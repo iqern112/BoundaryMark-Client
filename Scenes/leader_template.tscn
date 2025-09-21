@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://d0rlxvbtvosrd"]
+[gd_scene load_steps=6 format=3 uid="uid://d0rlxvbtvosrd"]
 
 [ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/Emperor Caesar.png" id="1_5b72f"]
+[ext_resource type="Texture2D" uid="uid://eoxgc3isu4dn" path="res://asset/name_label.png" id="2_3o1rb"]
 [ext_resource type="Texture2D" uid="uid://b8f8ie3v3jr4m" path="res://asset/tbg.png" id="2_cec2g"]
 [ext_resource type="Texture2D" uid="uid://bau6sv1618aan" path="res://asset/tab/7.png" id="3_usn30"]
 [ext_resource type="Texture2D" uid="uid://d4mo8f65yoipn" path="res://asset/tab/6.png" id="4_3o1rb"]
@@ -19,19 +20,23 @@ offset_right = 106.0
 offset_bottom = 105.0
 texture = ExtResource("1_5b72f")
 
-[node name="name" type="Panel" parent="."]
+[node name="name" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 5.0
-offset_top = 84.0
-offset_right = 98.0
-offset_bottom = 108.0
+offset_left = 2.0
+offset_top = 82.0
+offset_right = 122.0
+offset_bottom = 122.0
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("2_3o1rb")
 
 [node name="Label" type="Label" parent="name"]
+z_index = 2
 layout_mode = 0
-offset_left = 6.0
-offset_top = -3.0
-offset_right = 55.0
-offset_bottom = 23.0
+offset_left = 8.88889
+offset_top = 5.55555
+offset_right = 57.8889
+offset_bottom = 31.5556
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 text = "name"
 
 [node name="tbg" type="TextureRect" parent="."]
@@ -60,10 +65,10 @@ offset_right = 30.0
 offset_bottom = 29.0
 texture = ExtResource("3_usn30")
 
-[node name="moew2" type="TextureRect" parent="."]
+[node name="ability" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 80.0
+offset_left = 84.0
 offset_top = 82.0
-offset_right = 120.0
+offset_right = 124.0
 offset_bottom = 122.0
 texture = ExtResource("4_3o1rb")
