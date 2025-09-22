@@ -1201,22 +1201,22 @@ func update_hand(peer_id,O_id,card_button):
 		tween2.tween_property(card_button, "scale", Vector2(0,1), 0.1)
 		tween2.connect("finished", Callable(self, "_on_tween_finished").bind(card_button,texture_path))
 		
-	#print("❌❌❌:dis:", old_discard.size())
-	#if old_discard.size() > 0:
-		#var new_old_discard = old_discard.duplicate()
-		#
-		#if new_old_discard.size() == 1:
-			#new_old_discard[0].mouse_entered.disconnect(func(): _on_player_hover(new_old_discard[0]))
-			#new_old_discard[0].mouse_exited.disconnect(func(): _on_player_not_hover(new_old_discard[0]))
-		#for card in range(new_old_discard.size()-1):
-			#print("❌❌❌:new_old_discard:", new_old_discard)
-			#new_old_discard[card+1].mouse_entered.disconnect(func(): _on_player_hover(new_old_discard[card+1]))
-			#new_old_discard[card+1].mouse_exited.disconnect(func(): _on_player_not_hover(new_old_discard[card+1]))
-			#old_discard.erase(new_old_discard[card])
-			#new_old_discard[card].queue_free()
-	#else:
-	card_button.mouse_entered.connect(func(): _on_player_hover(card_button))
-	card_button.mouse_exited.connect(func(): _on_player_not_hover(card_button))
+	print("❌❌❌:dis:", old_discard.size())
+	if old_discard.size() > 0:
+		var new_old_discard = old_discard.duplicate()
+		
+		if new_old_discard.size() == 1:
+			new_old_discard[0].mouse_entered.disconnect(_on_player_hover)
+			new_old_discard[0].mouse_exited.disconnect(_on_player_not_hover)
+		for card in range(new_old_discard.size()-1):
+			print("❌❌❌:new_old_discard:", new_old_discard)
+			new_old_discard[card+1].mouse_entered.disconnect(_on_player_hover)
+			new_old_discard[card+1].mouse_exited.disconnect(_on_player_not_hover)
+			old_discard.erase(new_old_discard[card])
+			new_old_discard[card].queue_free()
+	if card_button not in old_discard:
+		card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
+		card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 	print("❌❌❌:disf:", old_discard)
 
 
@@ -1354,12 +1354,15 @@ func out_hand(peer_id,O_id,no):
 	card_button.rotation_degrees = 0
 	tween.tween_property(card_button, "global_position", discard_slot, 0.5)  # 0.5 วินาที
 	
-	print("aaaa:",card_button.rotation)
+	print("aaaa:",card_button)
 	card_button.z_index = index
 	player_hand[peer_id]["%s"%type].erase(no)
 	update_hand(peer_id,O_id,card_button)
-	card_button.mouse_entered.disconnect(func(): _on_player_hover(card_button))
-	card_button.mouse_exited.disconnect(func(): _on_player_not_hover(card_button))
+	card_button = get_node("/root/main/scene_holder/game/cards/"+str(peer_id)+"_"+str(no))
+	var name = card_button.get_meta("card_name",card_button)
+	print("aaaa:",card_button)
+	#card_button.mouse_entered.disconnect(_on_player_hover)
+	#card_button.mouse_exited.disconnect(_on_player_not_hover)
 	#player_discard[peer_id][no] = {
 		#"card_name": card_button.get_meta("card_name",card_button),
 		#"owner": card_button.get_meta("owner",card_button),

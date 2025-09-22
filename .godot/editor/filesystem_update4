@@ -13,7 +13,6 @@ res://Scenes/land.tscn
 res://Scenes/moew_click.tscn
 res://Scenes/end_game.tscn
 res://Scenes/player_board.tscn
-res://Scenes/theme.tscn
 res://Scenes/card.tscn
-res://Scenes/card_token.tscn
 res://Scenes/card_land.tscn
+res://Scenes/card_token.tscn
