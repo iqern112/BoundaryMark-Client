@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cqhulkdav0eum"
-path="res://.godot/imported/grand_design2.png-1f76857bf1836feb076509988388f34f.ctex"
+uid="uid://cpl4265cuxej0"
+path="res://.godot/imported/grand_design.png-8cb6bf4a18ede3ca1d0597bb98a44ea3.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/token/grand_design2.png"
-dest_files=["res://.godot/imported/grand_design2.png-1f76857bf1836feb076509988388f34f.ctex"]
+source_file="res://asset/token/grand_design.png"
+dest_files=["res://.godot/imported/grand_design.png-8cb6bf4a18ede3ca1d0597bb98a44ea3.ctex"]
 
 [params]
 

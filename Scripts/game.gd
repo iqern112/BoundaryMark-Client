@@ -52,6 +52,9 @@ var ws_manager
 
 @export var card_texture_path = "res://asset/"  # ตำแหน่งไฟล์รูปการ์ด
 @onready var card_database = preload("res://data/card_data.gd")
+@onready var land_database = preload("res://data/land_data.gd")
+@onready var leader_database = preload("res://data/leader_data.gd")
+@onready var token_database = preload("res://data/token_data.gd")
 
 func _ready():
 	ws_manager = get_node("/root/main/ws_manager")
@@ -269,10 +272,16 @@ func set_leader():
 		var texture_path = card_texture_path + all_info_p_card["players"][i]["leader"] + ".png"
 		new_leader_tem.global_position = postion_ld
 		var leader_image = get_node("/root/main/scene_holder/game/leader_info/" +str(i)+"/leader_image")
-		leader_image.texture = load(texture_path)
+		leader_image.texture_normal = load(texture_path)
 		var name_tag = new_leader_tem.get_node("name/Label")
 		name_tag.text = str(i).left(4)
 		var w_index = player_orders_new.find(i)
+		
+		
+		leader_image.set_meta("card_name",all_info_p_card["players"][i]["leader"])
+		leader_image.set_meta("type","leader")
+		leader_image.mouse_entered.connect(_on_player_hover.bind(leader_image))
+		leader_image.mouse_exited.connect(_on_player_not_hover.bind(leader_image))
 		if w_index == 1:
 			if num_p == 2:
 				new_leader_tem.global_position -= Vector2(0,postion_ld_size.y)
@@ -367,14 +376,17 @@ func start_turn():
 	black_gold.visible = true#แผ่นใส
 	var parent = black_gold.get_parent()
 	parent.move_child(black_gold, parent.get_child_count() - 1)
+	var moew_c = get_node("/root/main/scene_holder/game/moew_click")
 	if p_turn == my_player_id:
 		print("moew_can: ",moew_can)
-		var moew_c = get_node("/root/main/scene_holder/game/moew_click")
+		
 		if moew_can == "can":
 			moew_c.disabled = false
 		else:
 			moew_c.disabled = true
 		black_gold.visible = false
+	else:
+		moew_c.disabled = true
 	time_count = all_info_p_card["time_set"]
 	$Timer.start()
 
@@ -435,6 +447,9 @@ func create_token_buttons(i,staus):
 		var tween2 = create_tween()
 		tween2.tween_property(token_button, "scale", Vector2(0,1), 0.2)
 		tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path1))
+		token_button.mouse_entered.connect(_on_player_hover.bind(token_button))
+		token_button.mouse_exited.connect(_on_player_not_hover.bind(token_button))
+		
 
 
 func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,status,leader):
@@ -448,6 +463,8 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 	card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
 	if status == "can":
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
+		card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
+		card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 	else:
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + "_disable.png"
 		card_button.disabled = true
@@ -683,7 +700,7 @@ func update_land():
 				posi -= Vector2(postion_ld_size.x - 5,0)
 			else:
 				posi -= Vector2(0,postion_ld_size.y - 5)
-				posi += Vector2(0,5)
+				posi += Vector2(5,0)
 		elif w_index == 2:
 			if num_p == 3:
 				posi -= Vector2(postion_ld_size.x - 5,0)
@@ -712,6 +729,8 @@ func update_land():
 		black_gold.visible = false
 		player_turn_num += 1
 		no_finit = 1
+	card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
+	card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 	update(0)
 
 
@@ -756,7 +775,7 @@ func update_gold():
 								
 						elif w_index == 3:
 							posi += Vector2(0,300)
-							posi += Vector2(0,300)
+							posi += Vector2(300,0)
 						var tween = create_tween()
 						tween.tween_property(card_button, "global_position", posi, 0.5)  # 0.5 วินาที
 						var gold_panel = get_node("/root/main/scene_holder/game/" +str(player_key))
@@ -993,14 +1012,21 @@ func open_deck():
 			var highlight = card_cen.get_node("highlight")
 			card_cen.disabled = false
 			highlight.visible = true
+		var w_index = player_orders_new.find(player_key)
+		var next_player = (w_index + 1) % num_p
 		
-		for no_p in player_orders_new:
-			card_cen = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
-			
-			if card_cen != null:
-				var highlight = card_cen.get_node("highlight")
-				card_cen.disabled = false
-				highlight.visible = true
+		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(player_key))
+		
+		if card_cen != null:
+			var highlight = card_cen.get_node("highlight")
+			card_cen.disabled = false
+			highlight.visible = true
+		card_cen = get_node("/root/main/scene_holder/game/cards/"+str(player_orders_new[next_player]))
+		
+		if card_cen != null:
+			var highlight = card_cen.get_node("highlight")
+			card_cen.disabled = false
+			highlight.visible = true
 
 func token_status():
 	var token_status
@@ -1399,32 +1425,58 @@ func _on_player_deck_pressed(card_button: TextureButton):
 	
 	
 func _on_player_hover(card_button: TextureButton):
-	
-	var card_name = card_button.get_meta("card_name",card_button)
-	var left = card_button.get_meta("left",card_button)
-	var value = card_database.CARDS[card_name][0]
-	var posi = card_button.global_position
-	var size = card_button.size
-	posi += Vector2(size.x,0)
-	
+	var size
 	var log_info_panel = preload(log_info)
 	var new_log_info_panel = log_info_panel.instantiate()
 	var log = get_node("/root/main/scene_holder/game/log")
+	var type = card_button.get_meta("type",card_button)
+	var posi = card_button.global_position
 	log.add_child(new_log_info_panel)
 	new_log_info_panel.z_index = index
+	print("❌❌❌❌❌❌❌❌❌❌hover", card_button.get_meta("card_name",card_button))
+	if type == "land":
+		var card_name = card_button.get_meta("card_name",card_button)
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var log_text = new_log_info_panel.get_node("VBoxContainer/value")
+		log_name.text = str(card_name)
+		
+		var text = land_database.land[card_name]
+		size = card_button.size
+		log_text.text = str(text)
+	elif type == "token":
+		var card_name = card_button.get_meta("card_name",card_button)
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var log_text = new_log_info_panel.get_node("VBoxContainer/value")
+		log_name.text = str(card_name)
+		
+		var text = token_database.token[card_name]
+		size = card_button.size
+		log_text.text = str(text)
+	elif type == "leader":
+		var card_name = card_button.get_meta("card_name",card_button)
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var log_text = new_log_info_panel.get_node("VBoxContainer/value")
+		log_name.text = str(card_name)
+		
+		var text = leader_database.leader[card_name]
+		size = card_button.size
+		log_text.text = str(text)
+	else:
+		var card_name = card_button.get_meta("card_name",card_button)
+		var left = card_button.get_meta("left",card_button)
+		var value = card_database.CARDS[card_name][0]
+		size = card_button.size
+		
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var log_value = new_log_info_panel.get_node("VBoxContainer/value")
+		var log_left = new_log_info_panel.get_node("VBoxContainer/left")
+
+		log_name.text = str(card_name)
+		log_value.text = str(value)
+		log_left.text = str("ใช้ได้: "+str(left))
+		
+	posi += Vector2(size.x,0)
 	new_log_info_panel.position = posi
-	
-	
-	
-	var log_name = new_log_info_panel.get_node("VBoxContainer/name")
-	var log_value = new_log_info_panel.get_node("VBoxContainer/value")
-	var log_left = new_log_info_panel.get_node("VBoxContainer/left")
-	
-	
-	
-	log_name.text = str(card_name)
-	log_value.text = str(value)
-	log_left.text = str("ใช้ได้: "+str(left))
 
 
 func _on_player_not_hover(card_button: TextureButton):

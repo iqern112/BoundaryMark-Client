@@ -2,8 +2,8 @@
 
 [node name="log_info" type="Panel"]
 custom_minimum_size = Vector2(0, 50)
-offset_right = 154.0
-offset_bottom = 203.0
+offset_right = 974.0
+offset_bottom = 188.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 0

@@ -16,3 +16,6 @@ res://Scenes/player_board.tscn
 res://Scenes/card.tscn
 res://Scenes/card_land.tscn
 res://Scenes/card_token.tscn
+res://data/land_data.gd
+res://data/leader_data.gd
+res://data/token_data.gd

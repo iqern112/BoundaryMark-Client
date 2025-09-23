@@ -10,14 +10,15 @@ layout_mode = 3
 anchors_preset = 0
 offset_right = 111.0
 offset_bottom = 110.0
+mouse_filter = 2
 
-[node name="leader_image" type="TextureRect" parent="."]
+[node name="leader_image" type="TextureButton" parent="."]
 layout_mode = 0
 offset_left = 6.0
 offset_top = 5.0
 offset_right = 106.0
 offset_bottom = 105.0
-texture = ExtResource("1_5b72f")
+texture_normal = ExtResource("1_5b72f")
 
 [node name="name" type="Panel" parent="."]
 layout_mode = 0
@@ -25,6 +26,7 @@ offset_left = 5.0
 offset_top = 84.0
 offset_right = 98.0
 offset_bottom = 108.0
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="name"]
 layout_mode = 0
@@ -41,6 +43,7 @@ offset_left = 82.0
 offset_top = -10.0
 offset_right = 122.0
 offset_bottom = 30.0
+mouse_filter = 2
 texture = ExtResource("2_cec2g")
 
 [node name="timer" type="Label" parent="tbg"]
@@ -58,6 +61,7 @@ offset_left = -10.0
 offset_top = -11.0
 offset_right = 30.0
 offset_bottom = 29.0
+mouse_filter = 2
 texture = ExtResource("3_usn30")
 
 [node name="moew2" type="TextureRect" parent="."]
@@ -66,4 +70,5 @@ offset_left = 80.0
 offset_top = 82.0
 offset_right = 120.0
 offset_bottom = 122.0
+mouse_filter = 2
 texture = ExtResource("4_3o1rb")
