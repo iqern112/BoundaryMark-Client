@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cbedsxi6wcnim" path="res://asset/token/victory.png" id="3_66vi1"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy05s"]
-bg_color = Color(0.862745, 0.862745, 0.862745, 0.486275)
+bg_color = Color(0.779045, 0.781861, 0.806796, 0.341176)
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2

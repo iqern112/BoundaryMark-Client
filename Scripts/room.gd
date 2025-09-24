@@ -226,7 +226,9 @@ func update_room_ui(room_state: Dictionary):
 
 		var avatar_path = "res://asset/" + player["leader_avatar"] + ".png" if player["leader_avatar"] != "" else "res://asset/question_mark.png"
 		player_instance.get_node("HBoxContainer/AvatarTextureButton").texture_normal = load(avatar_path)
-
+		if player["leader_avatar"] != "":
+			if player["uid"] == my_uid:
+				my_leader_avatar = player["leader_avatar"]
 		#if player["uid"] == my_uid and room_state["mode"] != "Random leader":
 			#player_instance.get_node("HBoxContainer/AvatarTextureButton").connect("pressed", _on_avatar_pressed.bind(room_state["mode"], players_array))
 		var btn = player_instance.get_node("HBoxContainer/AvatarTextureButton")

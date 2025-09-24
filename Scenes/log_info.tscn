@@ -2,24 +2,41 @@
 
 [node name="log_info" type="Panel"]
 custom_minimum_size = Vector2(0, 50)
-offset_right = 974.0
-offset_bottom = 188.0
+offset_right = 267.0
+offset_bottom = 304.0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 10.0
 offset_top = 10.0
-offset_right = 50.0
-offset_bottom = 96.0
+offset_right = 259.0
+offset_bottom = 238.0
 
 [node name="name" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "asss1"
+theme_override_font_sizes/font_size = 21
+text = "Ashoka Pillars"
 
-[node name="value" type="Label" parent="VBoxContainer"]
+[node name="ability" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "1/2"
+theme_override_colors/font_color = Color(2.88785e-06, 0.665348, 0.984286, 1)
+theme_override_font_sizes/font_size = 20
+text = "Ability"
 
-[node name="left" type="Label" parent="VBoxContainer"]
+[node name="ability_text" type="Label" parent="VBoxContainer"]
 layout_mode = 2
-text = "ใช้ได้"
+theme_override_font_sizes/font_size = 10
+text = "Draw 2 cards from the center deck."
+autowrap_mode = 2
+
+[node name="description" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(2.88785e-06, 0.665348, 0.984286, 1)
+theme_override_font_sizes/font_size = 20
+text = "Description"
+
+[node name="description_text" type="Label" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 10
+text = "Nalanda University Founded in the 5th century CE in Bihar, India, Nalanda was a renowned Buddhist learning center attracting scholars worldwide until its destruction in the 12th century."
+autowrap_mode = 2
