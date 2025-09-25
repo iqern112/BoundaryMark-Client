@@ -16,5 +16,5 @@ res://Scenes/player_board.tscn
 res://Scenes/card.tscn
 res://Scenes/card_land.tscn
 res://Scenes/card_token.tscn
-res://data/all_in_box.gd
-res://Scripts/room.gd
+res://Scenes/golden.tscn
+res://Scenes/land2.tscn

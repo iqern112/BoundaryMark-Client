@@ -1,14 +1,13 @@
-[gd_scene format=3 uid="uid://loor1eejsp3o"]
+[gd_scene format=3 uid="uid://c1gnctjc02qfd"]
 
 [node name="land" type="Panel"]
-offset_left = 1.0
-offset_top = -289.0
-offset_right = 597.0
-offset_bottom = -12.0
+offset_left = 5.89691
+offset_top = -272.03
+offset_right = 601.897
+offset_bottom = 4.97003
 mouse_filter = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
-layout_mode = 0
 offset_right = 595.0
 offset_bottom = 276.0
 

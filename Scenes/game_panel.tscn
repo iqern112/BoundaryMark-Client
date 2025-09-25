@@ -148,9 +148,14 @@ text = "0"
 
 [node name="gold" type="Panel" parent="."]
 visible = false
-layout_mode = 0
-offset_left = 36.0
-offset_top = -198.0
-offset_right = 567.0
-offset_bottom = -64.0
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.515
+anchor_top = -0.556
+anchor_right = 0.515
+anchor_bottom = -0.556
+offset_left = -265.75
+offset_top = -67.04
+offset_right = 265.25
+offset_bottom = 66.96
 mouse_filter = 2
