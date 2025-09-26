@@ -370,6 +370,13 @@ z_index = 4096
 layout_mode = 3
 anchors_preset = 0
 
+[node name="leave" type="Button" parent="."]
+offset_left = 1751.0
+offset_top = 112.0
+offset_right = 1831.0
+offset_bottom = 192.0
+text = "leave"
+
 [node name="war_animation" type="AnimatedSprite2D" parent="."]
 visible = false
 position = Vector2(960, 540)
@@ -380,3 +387,4 @@ animation = &"war_time"
 stream = ExtResource("75_swulj")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="leave" to="." method="_on_leave_pressed"]

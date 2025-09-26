@@ -1595,3 +1595,13 @@ func _on_timer_timeout() -> void:
 	else:
 		tbg_path.visible = false
 		$Timer.stop()
+
+
+func _on_leave_pressed() -> void:
+	var data = {
+	
+	"room_id": room_id
+	
+	}
+	ws_manager.send_message("leave_room", data)
+	main_node._load_scene("lobby")

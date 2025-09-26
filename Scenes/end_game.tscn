@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://d0fsotibdhogp"]
 
 [node name="end_game" type="Panel"]
+z_index = 4096
 custom_minimum_size = Vector2(0, 50)
 offset_left = 391.0
 offset_top = 177.0

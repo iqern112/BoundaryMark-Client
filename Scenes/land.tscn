@@ -8,6 +8,7 @@ offset_bottom = 4.97003
 mouse_filter = 1
 
 [node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 0
 offset_right = 595.0
 offset_bottom = 276.0
 
