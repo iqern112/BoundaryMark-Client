@@ -1,8 +1,11 @@
-[gd_scene load_steps=5 format=3 uid="uid://dmyf4y3ugp2wv"]
+[gd_scene load_steps=8 format=3 uid="uid://dmyf4y3ugp2wv"]
 
-[ext_resource type="Texture2D" uid="uid://x6en0385ncxe" path="res://asset/land_base.png" id="1_27fjd"]
+[ext_resource type="Texture2D" uid="uid://cd0knxkrsmekw" path="res://asset/ground.png" id="1_540i4"]
 [ext_resource type="Texture2D" uid="uid://d0t1kgo1wif4g" path="res://asset/card_base.png" id="2_3e6qy"]
+[ext_resource type="Texture2D" uid="uid://cdm1na7wj8hte" path="res://asset/panel_rigth.png" id="2_eyt5o"]
 [ext_resource type="Texture2D" uid="uid://cbedsxi6wcnim" path="res://asset/token/victory.png" id="3_66vi1"]
+[ext_resource type="Texture2D" uid="uid://kfeblf8q12r4" path="res://asset/box.png" id="3_pa4rp"]
+[ext_resource type="Texture2D" uid="uid://6csu38b4tliq" path="res://asset/open_box.png" id="4_lorr5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy05s"]
 bg_color = Color(0.779045, 0.781861, 0.806796, 0.341176)
@@ -36,8 +39,8 @@ custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
 offset_left = 10.0
 offset_top = 10.0
-offset_right = 590.0
-offset_bottom = 110.0
+offset_right = 640.0
+offset_bottom = 120.0
 mouse_filter = 2
 theme_override_constants/separation = 20
 
@@ -45,31 +48,36 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_27fjd")
+texture = ExtResource("1_540i4")
+expand_mode = 2
 
 [node name="Panel2" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_27fjd")
+texture = ExtResource("1_540i4")
+expand_mode = 2
 
 [node name="Panel3" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_27fjd")
+texture = ExtResource("1_540i4")
+expand_mode = 2
 
 [node name="Panel4" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_27fjd")
+texture = ExtResource("1_540i4")
+expand_mode = 2
 
 [node name="Panel5" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_27fjd")
+texture = ExtResource("1_540i4")
+expand_mode = 2
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="."]
 layout_mode = 2
@@ -108,14 +116,25 @@ texture = ExtResource("2_3e6qy")
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_3e6qy")
+texture = ExtResource("2_eyt5o")
+
+[node name="box" type="TextureButton" parent="HBoxContainer2/Panel5"]
+layout_mode = 0
+offset_left = -6.00001
+offset_top = -1.99997
+offset_right = 294.0
+offset_bottom = 298.0
+scale = Vector2(0.405, 0.405)
+toggle_mode = true
+texture_normal = ExtResource("3_pa4rp")
+texture_pressed = ExtResource("4_lorr5")
 
 [node name="token" type="TextureButton" parent="HBoxContainer2/Panel5"]
 layout_mode = 0
-offset_left = 16.0
-offset_top = 17.0
-offset_right = 96.0
-offset_bottom = 97.0
+offset_left = 15.0
+offset_top = 109.0
+offset_right = 95.0
+offset_bottom = 189.0
 mouse_filter = 2
 disabled = true
 

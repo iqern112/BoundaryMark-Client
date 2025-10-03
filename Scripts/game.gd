@@ -12,7 +12,9 @@ const end_game = "res://Scenes/end_game.tscn"
 const player_board = "res://Scenes/player_board.tscn"
 const card_scenes = "res://Scenes/card.tscn"
 const card_token = "res://Scenes/card_token.tscn"
+const box_scenes = "res://Scenes/box.tscn"
 
+var ignore_toggle = true
 var moew_can
 var moew_click_cout = 0
 var notdraw = 0
@@ -638,6 +640,8 @@ func create_p_panel(next_player_id,penal_position,rotation_i):
 	new_panel.rotation_degrees = rotation_i
 	new_panel.set_meta("owner",next_player_id)
 	new_panel.name = str(next_player_id)
+	var box = new_panel.get_node("HBoxContainer2/Panel5/box")
+	box.toggled.connect(_on_player_pressed_box.bind(next_player_id))
 	add_child(new_panel)
 
 
@@ -1109,7 +1113,7 @@ func update_score_war():
 		if all_info_p_card["players"][player_key].has("player_warScore"):
 			var score = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/score")
 			var num = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/score/num")
-			score.visible = true
+			#score.visible = true
 			num.visible = true
 			
 			num = num.get_node("Label")
@@ -1367,6 +1371,7 @@ func update_token(state):
 	var high = token_button.get_node("highlight")
 	token_button.disabled = true
 	high.visible = false
+	token_button.visible = false
 	if state == 1:
 		for token_no in center_token["central_token"]:
 			token_button = center_token["central_token"][token_no]
@@ -1576,7 +1581,60 @@ func input():pass
 
 func endturn():pass
 
-
+func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
+	print("❌❌❌_on_player_pressed_box:",player_key)
+	if !ignore_toggle:
+		return
+	var box = get_node("/root/main/scene_holder/game/box")
+	if box != null:
+			for child in box.get_children():
+					child.queue_free()
+					
+	ignore_toggle = false
+	for p in player_orders_new:
+		if p != player_key:
+			print("❌❌❌p:",p)
+			print("❌❌❌player_key:",player_key)
+			var button = get_node("/root/main/scene_holder/game/" +str(p)+"/HBoxContainer2/Panel5/box")
+			
+			button.button_pressed = false
+			
+			
+	
+	if toggled_on:
+		var box_s = preload(box_scenes)
+		var new_box_s = box_s.instantiate()
+		box.add_child(new_box_s)
+		var count = 0
+		var vbox = new_box_s.get_node("VBoxContainer")
+		var h_con = vbox.get_node("row1")
+		if player_token.has(player_key):
+			for token in player_token[player_key]:
+				if count == 4:
+					h_con = HBoxContainer.new()
+					vbox.add_child(h_con)
+				var token_button = token.duplicate()
+				token_button.visible = true
+				h_con.add_child(token_button)
+				count = (count + 1)%5
+		var score = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/score")
+		var score_war = score.duplicate()
+		if count == 4:
+			h_con = HBoxContainer.new()
+			vbox.add_child(h_con)
+		h_con.add_child(score_war)
+		score_war.visible = true
+		count = (count + 1)%5
+		ignore_toggle = true
+	else:
+		print("❌❌❌❌❌❌❌❌_on_player_notpressed_box:")
+		if box != null:
+			for child in box.get_children():
+					child.queue_free()
+	
+	
+	
+			
 func _on_endturn_pressed():
 	var id_room = $"../lobby".my_room
 	rpc_id(1,"endturn",id_room)
