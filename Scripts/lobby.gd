@@ -1,33 +1,41 @@
 #lobby latest
-extends Node2D
+extends Control
 
-@onready var max_players_option: OptionButton = $create_room/VBoxContainer/max_playeropp
-@onready var mode_option: OptionButton = $create_room/VBoxContainer/Mode_opp
-@onready var status_option: OptionButton = $create_room/VBoxContainer/Statusopp
-@onready var password_label: Label = $create_room/VBoxContainer/PasswordLabel
-@onready var password_input: LineEdit = $create_room/VBoxContainer/PasswordInput
+@onready var max_players_option: OptionButton = $create_room/Control/VBoxContainer/max_playeropp
+@onready var mode_option: OptionButton = $create_room/Control/VBoxContainer/Mode_opp
+@onready var status_option: OptionButton = $create_room/Control/VBoxContainer/Statusopp
+@onready var password_label: Label = $create_room/Control/VBoxContainer/PasswordLabel
+@onready var password_input: LineEdit = $create_room/Control/VBoxContainer/PasswordInput
 @onready var room_list_container: VBoxContainer = $room_list/ScrollContainer/VBoxContainer
 @onready var join_password_popup: PopupPanel = $JoinPasswordPopup
-@onready var join_password_input: LineEdit = $JoinPasswordPopup/VBoxContainer/PasswordInput
+@onready var join_password_input: LineEdit = $JoinPasswordPopup/Control/VBoxContainer/PasswordInput
 @onready var room_range_dropdown: OptionButton = $room_list/RoomRangeDropdown
 @onready var error_popup = get_node("/root/main/noautoclose_popup")
 @onready var ws_manager = get_node("/root/main/ws_manager")
-@onready var profile_panel: PanelContainer = $ProfilePanel
+@onready var profile_panel: TextureRect = $ProfilePanel
 @onready var username_label: Label = $ProfilePanel/VBoxContainer/UsernameLabel
 @onready var title_label: Label = $ProfilePanel/VBoxContainer/TitleLabel
 @onready var win_rate_label: Label = $ProfilePanel/VBoxContainer/WinRateLabel
 @onready var total_games_label: Label = $ProfilePanel/VBoxContainer/TotalGamesLabel
-@onready var change_username_button: Button = $ProfilePanel/VBoxContainer/ChangeUsernameButton
-@onready var leaderboard_label: RichTextLabel = $LeaderboardPanel/VBoxContainer/LeaderboardLabel
+@onready var score_label: Label = $ProfilePanel/VBoxContainer/score
+@onready var raking: TextureRect = $ranking
+@onready var change_username_button: TextureButton = $ProfilePanel/ChangeUsernameButton
+@onready var leaderboard_Container: VBoxContainer = $LeaderboardPanel/VBoxContainer
 @onready var change_username_popup: PopupPanel = $ChangeUsernamePopup
 @onready var username_input: LineEdit = $ChangeUsernamePopup/VBoxContainer/UsernameInput
 @onready var confirm_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/ConfirmButton
 @onready var cancel_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/CancelButton
-const ROOM_TEMPLATE = preload("res://Scenes/room_template.tscn")
+const ROOM_TEMPLATE = preload("res://scenes/room_template.tscn")
+const LEADER_TEMPLATE = preload("res://scenes/leaderboard_lobby.tscn")
+const ICON_SOLDIER   = preload("res://asset/lobby_page/ranking1.png")
+const ICON_WARRIOR   = preload("res://asset/lobby_page/ranking2.png")
+const ICON_COMMANDER = preload("res://asset/lobby_page/ranking3.png")
+const ICON_GENERAL   = preload("res://asset/lobby_page/ranking4.png")
+const ICON_MARSHAL   = preload("res://asset/lobby_page/ranking5.png")
 @onready var main_node = get_node("/root/main")
 
 var max_player_in_room: int = 2
-var selected_mode: String = "Repeatable leaders"
+var selected_mode: String = "Repeatable"
 var selected_status: String = "Public"
 var my_room_id: String = ""
 var my_uid: String = ""
@@ -48,7 +56,7 @@ func _ready() -> void:
 		[win_rate_label, "win_rate_label"],
 		[total_games_label, "total_games_label"],
 		[change_username_button, "change_username_button"],
-		[leaderboard_label, "leaderboard_label"],
+		[leaderboard_Container, "leaderboard_Container"],
 		[change_username_popup, "change_username_popup"],
 		[username_input, "username_input"],
 		[confirm_username_button, "confirm_username_button"],
@@ -74,16 +82,15 @@ func _ready() -> void:
 	max_players_option.add_item("max 4 player", 4)
 	max_players_option.select(0)
 	
-	mode_option.add_item("Repeatable leaders", 0)
-	mode_option.add_item("Random leader", 1)
-	mode_option.add_item("Unique leader", 2)
+	mode_option.add_item("Repeatable", 0)
+	mode_option.add_item("Random", 1)
+	mode_option.add_item("Unique", 2)
 	mode_option.select(0)
 	
 	status_option.add_item("Public", 0)
 	status_option.add_item("Private", 1)
 	status_option.select(0)
 	
-	room_range_dropdown.add_item("Rooms 1-20", 0)
 	room_range_dropdown.add_item("Rooms 21-40", 1)
 	room_range_dropdown.add_item("Rooms 41-60", 2)
 	room_range_dropdown.add_item("Rooms 61-80", 3)
@@ -101,8 +108,6 @@ func _ready() -> void:
 	mode_option.item_selected.connect(_on_mode_selected)
 	status_option.item_selected.connect(_on_status_selected)
 	room_range_dropdown.item_selected.connect(_on_room_range_selected)
-	join_password_popup.get_node("VBoxContainer/Join").pressed.connect(_on_confirm_join_pressed)#อาจต้องแก้
-	join_password_popup.get_node("VBoxContainer/Cancel").pressed.connect(_on_cancel_join_pressed)#อาจต้องแก้
 	change_username_button.pressed.connect(_on_change_username_button_pressed)
 	confirm_username_button.pressed.connect(_on_confirm_username_pressed)
 	cancel_username_button.pressed.connect(_on_cancel_username_pressed)
@@ -111,20 +116,13 @@ func _ready() -> void:
 	ws_manager.send_message("request-profile", {})
 	ws_manager.send_message("request-leaderboard", {})
 	ws_manager.send_message("request-lobby-state", {"range": "1-20"})
-	
-	# ตรวจสอบ visibility และการตั้งค่า BBCode ของ Leaderboard
-	if not leaderboard_label.visible:
-		print("⚠️ Warning: leaderboard_label is not visible")
-		leaderboard_label.visible = true
-	if not leaderboard_label.bbcode_enabled:
-		print("⚠️ Warning: leaderboard_label.bbcode_enabled is false")
-		leaderboard_label.bbcode_enabled = true
+
 
 func _on_max_players_selected(index: int) -> void:
 	max_player_in_room = [2, 3, 4][index]
 
 func _on_mode_selected(index: int) -> void:
-	selected_mode = ["Repeatable leaders", "Random leader", "Unique leader"][index]
+	selected_mode = ["Repeatable", "Random", "Unique"][index]
 
 func _on_status_selected(index: int) -> void:
 	selected_status = ["Public", "Private"][index]
@@ -182,7 +180,7 @@ func _on_ws_message_received(data: Dictionary) -> void:
 		"leaderboard":
 			update_leaderboard(data.entries)
 		"set-username-success":
-			username_label.text = "ผู้เล่น: %s" % data.username
+			username_label.text = "Name: %s" % data.username
 			if error_popup:
 				error_popup.show_error("✅ Username changed to %s" % data.username)
 			else:
@@ -200,35 +198,67 @@ func update_profile(profile: Dictionary) -> void:
 			print("❌ Error: Profile labels are null")
 		return
 	
-	username_label.text = "ผู้เล่น: %s" % profile.username
-	title_label.text = "ฉายา: %s (%d)" % [profile.title, profile.score]
+	username_label.text = "Name: %s" % profile.username
+	title_label.text = "Title: %s" % profile.title
 	var win_rate = (float(profile.wins) / profile.total_games * 100.0) if profile.total_games > 0 else 0.0
-	win_rate_label.text = "อัตราชนะ: %.0f%%" % win_rate
-	total_games_label.text = "เล่นทั้งหมด: %d" % profile.total_games
+	win_rate_label.text = "Win: %.0f%%" % win_rate
+	total_games_label.text = "Total: %d" % profile.total_games
+	score_label.text = "score: %d" % profile.score
+	match profile.title:
+			"soldier":
+				raking.texture = ICON_SOLDIER
+			"warrior":
+				raking.texture = ICON_WARRIOR
+			"commander":
+				raking.texture = ICON_COMMANDER
+			"general":
+				raking.texture = ICON_GENERAL
+			"marshal":
+				raking.texture = ICON_MARSHAL
+			_:
+				raking.texture = ICON_SOLDIER  # default กรณีไม่ตรง
+
 
 func update_leaderboard(entries: Array) -> void:
-	if not is_instance_valid(leaderboard_label):
-		if error_popup:
-			error_popup.show_error("❌ Error: leaderboard_label is null")
-		else:
-			print("❌ Error: leaderboard_label is null")
-		return
+	# เคลียร์ของเก่าก่อน
+	for child in leaderboard_Container.get_children():
+		child.queue_free()
 	
-	var text = "[center][b]🏆 Leaderboard 🏆[/b][/center]\n"
+	# จำกัดจำนวนสูงสุด 5 อันดับ
 	for i in range(min(entries.size(), 5)):
 		var entry = entries[i]
-		var color = "#000000" # ดำ
-		if i == 0:
-			color = "#FFD700" # ทอง
-		elif i == 1:
-			color = "#C0C0C0" # เงิน
-		elif i == 2:
-			color = "#CD7F32" # ทองแดง
-		text += "[color=%s]อันดับ %d: %-20s %.0f[/color]\n" % [color, i + 1, entry.username, entry.score]
-	leaderboard_label.text = text if entries.size() > 0 else "[center][b]🏆 Leaderboard 🏆[/b][/center]\nไม่มีข้อมูล Leaderboard"
-	leaderboard_label.visible = true
-	print("📊 Updated leaderboard with %d entries" % entries.size())
-	print("📄 Leaderboard text: %s" % leaderboard_label.text)
+		var panel: Control = LEADER_TEMPLATE.instantiate()
+		panel.size_flags_horizontal = 0
+		panel.size_flags_vertical = 0
+		leaderboard_Container.add_child(panel)
+		
+		# ดึง node ภายใน template
+		var name_label: Label = panel.get_node("name")
+		var score_label: Label = panel.get_node("score")
+		var rank_icon: TextureRect = panel.get_node("rank_icon")
+
+		# ตั้งค่าข้อความ
+		name_label.text = "%s" % entry.username
+		score_label.text = "%d" % entry.score
+
+		# ตั้ง icon ตาม title
+		match entry.title:
+			"soldier":
+				rank_icon.texture = ICON_SOLDIER
+			"warrior":
+				rank_icon.texture = ICON_WARRIOR
+			"commander":
+				rank_icon.texture = ICON_COMMANDER
+			"general":
+				rank_icon.texture = ICON_GENERAL
+			"marshal":
+				rank_icon.texture = ICON_MARSHAL
+			_:
+				rank_icon.texture = ICON_SOLDIER  # default กรณีไม่ตรง
+		
+		# แสดง panel
+		panel.show()
+
 
 func update_room_list(lobby_state: Dictionary) -> void:
 	print("📥 Received lobby-state: %s" % JSON.stringify(lobby_state))
@@ -243,15 +273,16 @@ func update_room_list(lobby_state: Dictionary) -> void:
 		child.queue_free()
 	
 	for room in lobby_state.rooms:
-		print("🔍 Processing room: %s" % JSON.stringify(room))
-		var panel: PanelContainer = ROOM_TEMPLATE.instantiate()
+		var panel: Control = ROOM_TEMPLATE.instantiate()
+		panel.size_flags_horizontal = 0
+		panel.size_flags_vertical = 0
 		room_list_container.add_child(panel)
 		
-		var room_id_label: Label = panel.get_node("VBoxContainer/HBoxContainer/RoomIDLabel")
-		var number_label: Label = panel.get_node("VBoxContainer/HBoxContainer/PlayersNumber")
-		var mode_label: Label = panel.get_node("VBoxContainer/HBoxContainer/mode")
-		var status_label: Label = panel.get_node("VBoxContainer/HBoxContainer/status")
-		var join_button: Button = panel.get_node("VBoxContainer/HBoxContainer/join")
+		var room_id_label: Label = panel.get_node("RoomIDLabel")
+		var number_label: Label = panel.get_node("PlayersNumber")
+		var mode_label: Label = panel.get_node("mode")
+		var status_label: Label = panel.get_node("status")
+		var join_button: TextureButton = panel.get_node("join")
 		
 		if not is_instance_valid(room_id_label) or not is_instance_valid(number_label) or \
 		   not is_instance_valid(mode_label) or not is_instance_valid(status_label) or \
@@ -263,11 +294,11 @@ func update_room_list(lobby_state: Dictionary) -> void:
 			panel.queue_free()
 			continue
 		
-		room_id_label.text = "Room ID: %s" % room.room_id
+		room_id_label.text = "R:%s" % room.room_id
 		number_label.text = "%d/%d" % [room.players, room.max_players]
-		mode_label.text = "Mode: %s" % (room.mode if room.has("mode") else "Repeatable leaders")
+		mode_label.text = "%s" % (room.mode if room.has("mode") else "Repeatable")
 		var status = room.status if room.has("status") else "Public"
-		status_label.text = "Status: %s" % status
+		status_label.text = "%s" % status
 		if status == "Private":
 			status_label.modulate = Color.RED
 		else:
@@ -275,7 +306,6 @@ func update_room_list(lobby_state: Dictionary) -> void:
 		join_button.disabled = (room.players >= room.max_players)
 		
 		join_button.connect("pressed", Callable(self, "_on_room_button_pressed").bind(room.room_id, status))
-		
 		panel.show()
 
 func _on_create_room_pressed() -> void:
@@ -302,12 +332,9 @@ func _on_create_pressed() -> void:
 		message.password = password
 		# เก็บรหัสใน main เพื่อไปใช้ตอนเข้า room
 		main_node.set_room_pass(password)
-		print("66666666666666666666666"+password)
 	else:
 		# ถ้าห้อง public ก็เก็บค่าว่าง
 		main_node.set_room_pass("")
-
-	print("📤 Sending create-room: %s" % message)
 	ws_manager.send_message("create-room", message)
 
 
@@ -335,3 +362,23 @@ func _on_cancel_join_pressed() -> void:
 
 func _on_cancel_create_room_pressed() -> void:
 	$create_room.hide()
+
+
+func _on_show_room_pressed() -> void:
+	$room_list.show()
+	$show_room.hide()
+
+
+func _on_close_pressed() -> void:
+	$room_list.hide()
+	$show_room.show()
+
+
+func _on_leader_select_pressed() -> void:
+	$LeaderboardPanel.show()
+	$leader_select.hide()
+
+
+func _on_close_leader_pressed() -> void:
+	$LeaderboardPanel.hide()
+	$leader_select.show()

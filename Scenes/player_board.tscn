@@ -1,6 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://b32k5ylheev5w"]
+[gd_scene load_steps=7 format=3 uid="uid://b32k5ylheev5w"]
 
-[ext_resource type="Texture2D" uid="uid://cxbo3i5jvx8ml" path="res://asset/question_mark.png" id="1_fjxxh"]
+[ext_resource type="Texture2D" uid="uid://di621qfo7bcr7" path="res://asset/room_page/brown.png" id="1_wdf0p"]
+[ext_resource type="Texture2D" uid="uid://bnm5w7bxuc1rs" path="res://asset/room_page/frame.png" id="2_a5obo"]
+[ext_resource type="Texture2D" uid="uid://etwiwisd88k0" path="res://asset/room_page/num.png" id="3_3to20"]
+[ext_resource type="Texture2D" uid="uid://bdjcgkjq6jwcr" path="res://asset/game_page/shape_tag.png" id="4_snokd"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6mpvv"]
 content_margin_left = 10.0
@@ -8,22 +11,13 @@ content_margin_top = 10.0
 content_margin_right = 10.0
 content_margin_bottom = 10.0
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fjxxh"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8savx"]
+texture = ExtResource("4_snokd")
 
 [node name="player_board" type="PanelContainer"]
 custom_minimum_size = Vector2(0, 50)
-offset_right = 1137.0
-offset_bottom = 120.0
+offset_right = 839.0
+offset_bottom = 138.0
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_6mpvv")
 
@@ -31,43 +25,52 @@ theme_override_styles/panel = SubResource("StyleBoxEmpty_6mpvv")
 layout_mode = 2
 theme_override_constants/separation = 30
 
-[node name="order" type="Panel" parent="HBoxContainer"]
-custom_minimum_size = Vector2(150, 0)
+[node name="AvatarTextureButton" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
 
-[node name="order" type="Label" parent="HBoxContainer/order"]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -48.0
-offset_top = -20.0
-offset_right = 6.0
-offset_bottom = 6.0
-grow_horizontal = 2
-grow_vertical = 2
-scale = Vector2(1.735, 1.735)
-text = "อันดับ 1"
+[node name="color" type="TextureRect" parent="HBoxContainer/AvatarTextureButton"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_right = 141.0
+offset_bottom = 150.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_wdf0p")
 
-[node name="AvatarTextureButton" type="TextureButton" parent="HBoxContainer"]
-layout_mode = 2
-texture_normal = ExtResource("1_fjxxh")
+[node name="frame" type="TextureRect" parent="HBoxContainer/AvatarTextureButton"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_right = 142.0
+offset_bottom = 150.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_a5obo")
 
-[node name="Panel" type="Panel" parent="HBoxContainer"]
-custom_minimum_size = Vector2(400, 0)
+[node name="leader" type="TextureRect" parent="HBoxContainer/AvatarTextureButton"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 6.0
+offset_right = 151.0
+offset_bottom = 159.0
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("3_3to20")
+
+[node name="Panel" type="Control" parent="HBoxContainer"]
 layout_mode = 2
 size_flags_horizontal = 3
-theme_override_styles/panel = SubResource("StyleBoxFlat_fjxxh")
+
+[node name="Panel" type="Panel" parent="HBoxContainer/Panel"]
+layout_mode = 0
+offset_right = 567.0
+offset_bottom = 133.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8savx")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Panel"]
 layout_mode = 0
-offset_left = 18.0
-offset_top = 5.0
-offset_right = 799.0
-offset_bottom = 95.0
-theme_override_constants/separation = 282
+offset_left = 48.0
+offset_top = 25.0
+offset_right = 525.0
+offset_bottom = 105.0
+theme_override_constants/separation = 107
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel/HBoxContainer"]
 layout_mode = 2
@@ -103,4 +106,4 @@ custom_minimum_size = Vector2(180, 0)
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
-text = "กากมาก"
+text = "score"

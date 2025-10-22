@@ -1,11 +1,76 @@
-[gd_scene load_steps=8 format=3 uid="uid://dmyf4y3ugp2wv"]
+[gd_scene load_steps=20 format=3 uid="uid://dmyf4y3ugp2wv"]
 
-[ext_resource type="Texture2D" uid="uid://cd0knxkrsmekw" path="res://asset/ground.png" id="1_540i4"]
-[ext_resource type="Texture2D" uid="uid://d0t1kgo1wif4g" path="res://asset/card_base.png" id="2_3e6qy"]
-[ext_resource type="Texture2D" uid="uid://cdm1na7wj8hte" path="res://asset/panel_rigth.png" id="2_eyt5o"]
+[ext_resource type="Texture2D" uid="uid://t51t18wkm88k" path="res://asset/game_page/drum.png" id="1_nphug"]
+[ext_resource type="Texture2D" uid="uid://utf3ocoy6sw8" path="res://asset/game_page/card_panel.png" id="2_07x2p"]
 [ext_resource type="Texture2D" uid="uid://cbedsxi6wcnim" path="res://asset/token/victory.png" id="3_66vi1"]
-[ext_resource type="Texture2D" uid="uid://kfeblf8q12r4" path="res://asset/box.png" id="3_pa4rp"]
-[ext_resource type="Texture2D" uid="uid://6csu38b4tliq" path="res://asset/open_box.png" id="4_lorr5"]
+[ext_resource type="Texture2D" uid="uid://hjfmlbm4nifn" path="res://asset/game_page/store_panel.png" id="3_h4500"]
+[ext_resource type="Texture2D" uid="uid://s1dr8p17xpr5" path="res://asset/game_page/box_close.png" id="4_nphug"]
+[ext_resource type="Texture2D" uid="uid://b05no1t3dkuoj" path="res://asset/game_page/open_box.png" id="5_07x2p"]
+[ext_resource type="Texture2D" uid="uid://buwxuhis6lc7a" path="res://asset/34.png" id="6_alops"]
+[ext_resource type="Texture2D" uid="uid://bnwutu85qvf05" path="res://asset/token/back_token.png" id="7_akkqk"]
+[ext_resource type="Texture2D" uid="uid://eihywek5j8jo" path="res://asset/32.png" id="7_lorr5"]
+[ext_resource type="Texture2D" uid="uid://c3so8jbeaquem" path="res://asset/31.png" id="8_f0w4i"]
+
+[sub_resource type="Animation" id="Animation_b4jcv"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_itsu0"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.798834, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_jqrd7"]
+_data = {
+&"RESET": SubResource("Animation_b4jcv"),
+&"fade_out": SubResource("Animation_itsu0")
+}
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_oy05s"]
 bg_color = Color(0.779045, 0.781861, 0.806796, 0.341176)
@@ -18,6 +83,319 @@ corner_radius_top_left = 50
 corner_radius_top_right = 50
 corner_radius_bottom_right = 50
 corner_radius_bottom_left = 50
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_alops"]
+bg_color = Color(0.6, 0.5012, 0.444, 1)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+
+[sub_resource type="Animation" id="Animation_akkqk"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 158)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:pivot_offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../portol:rotation")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../portol/Panel:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../portol:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_alops"]
+resource_name = "fade_come"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.72, 2.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.035, 0.035), Vector2(1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.72, 2.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(59, 135), Vector2(0, 158)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.72, 2.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [-9.3026, 0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:pivot_offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.72, 2.22),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(60, 60)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.72),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../portol:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 25.1327]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../portol/Panel:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.74, 1.53333, 2.22, 2.67),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../portol:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_ws72o"]
+resource_name = "fade_out"
+length = 3.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(1.33333, 1.55293, 2.13333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 158), Vector2(0, 158), Vector2(62, 134)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.33333, 1.55293, 2.13333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(1, 1), Vector2(0.08, 0.08)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(1.33333, 1.38333, 1.44333, 1.50333, 1.55333, 2.13333),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.0523599, 0.0523599, -0.0523599, 0.0523599, 8.78773]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:pivot_offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(1.33333, 1.55293, 2.13333),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(60, 60), Vector2(60, 60), Vector2(0, 0)]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.33333, 2.13333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("../portol:rotation")
+tracks/5/interp = 2
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [25.1327, 0.0]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("../portol/Panel:modulate")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.733333, 1.53333, 2.16667, 2.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("../portol:visible")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0, 3),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_itsu0"]
+_data = {
+&"RESET": SubResource("Animation_akkqk"),
+&"fade_come": SubResource("Animation_alops"),
+&"fade_out": SubResource("Animation_ws72o")
+}
 
 [node name="game_panel" type="Control"]
 layout_mode = 3
@@ -45,38 +423,36 @@ mouse_filter = 2
 theme_override_constants/separation = 20
 
 [node name="Panel1" type="TextureRect" parent="HBoxContainer"]
-custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_540i4")
+texture = ExtResource("1_nphug")
 expand_mode = 2
 
 [node name="Panel2" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_540i4")
+texture = ExtResource("1_nphug")
 expand_mode = 2
 
 [node name="Panel3" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_540i4")
+texture = ExtResource("1_nphug")
 expand_mode = 2
 
 [node name="Panel4" type="TextureRect" parent="HBoxContainer"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_540i4")
+texture = ExtResource("1_nphug")
 expand_mode = 2
 
 [node name="Panel5" type="TextureRect" parent="HBoxContainer"]
-custom_minimum_size = Vector2(100, 0)
+custom_minimum_size = Vector2(110, 110)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("1_540i4")
 expand_mode = 2
 
 [node name="HBoxContainer2" type="HBoxContainer" parent="."]
@@ -92,49 +468,74 @@ theme_override_constants/separation = 20
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_3e6qy")
+texture = ExtResource("2_07x2p")
 
 [node name="science" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_3e6qy")
+texture = ExtResource("2_07x2p")
 
 [node name="militaly" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_3e6qy")
+texture = ExtResource("2_07x2p")
 
 [node name="score" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_3e6qy")
+texture = ExtResource("2_07x2p")
 
 [node name="Panel5" type="TextureRect" parent="HBoxContainer2"]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 mouse_filter = 2
-texture = ExtResource("2_eyt5o")
+texture = ExtResource("3_h4500")
 
 [node name="box" type="TextureButton" parent="HBoxContainer2/Panel5"]
 layout_mode = 0
-offset_left = -6.00001
-offset_top = -1.99997
-offset_right = 294.0
-offset_bottom = 298.0
-scale = Vector2(0.405, 0.405)
+offset_left = 7.0
+offset_top = 13.0
+offset_right = 105.0
+offset_bottom = 90.0
 toggle_mode = true
-texture_normal = ExtResource("3_pa4rp")
-texture_pressed = ExtResource("4_lorr5")
+texture_normal = ExtResource("4_nphug")
+texture_pressed = ExtResource("5_07x2p")
+
+[node name="tick" type="TextureRect" parent="HBoxContainer2/Panel5/box"]
+visible = false
+z_index = 200
+layout_mode = 0
+offset_left = 32.0
+offset_top = -67.0
+offset_right = 152.0
+offset_bottom = 53.0
+pivot_offset = Vector2(36.815, 180)
+texture = ExtResource("6_alops")
+
+[node name="Control" type="TextureRect" parent="HBoxContainer2/Panel5/box/tick"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 30.0
+offset_right = 113.0
+offset_bottom = 110.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_akkqk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer2/Panel5/box/tick"]
+libraries = {
+&"": SubResource("AnimationLibrary_jqrd7")
+}
 
 [node name="token" type="TextureButton" parent="HBoxContainer2/Panel5"]
+visible = false
 layout_mode = 0
 offset_left = 15.0
-offset_top = 109.0
+offset_top = 21.0
 offset_right = 95.0
-offset_bottom = 189.0
+offset_bottom = 101.0
 mouse_filter = 2
 disabled = true
 
@@ -164,6 +565,39 @@ offset_top = 1.0
 offset_right = 29.0
 offset_bottom = 27.0
 text = "0"
+
+[node name="portol" type="TextureRect" parent="HBoxContainer2/Panel5"]
+visible = false
+layout_mode = 0
+offset_left = -4.0
+offset_top = 69.0
+offset_right = 116.0
+offset_bottom = 189.0
+pivot_offset = Vector2(60, 60)
+texture = ExtResource("7_lorr5")
+
+[node name="Panel" type="Panel" parent="HBoxContainer2/Panel5/portol"]
+visible = false
+layout_mode = 0
+offset_left = 40.0
+offset_top = 39.0
+offset_right = 80.0
+offset_bottom = 79.0
+scale = Vector2(1.41, 1.41)
+pivot_offset = Vector2(20, 20)
+theme_override_styles/panel = SubResource("StyleBoxFlat_alops")
+
+[node name="cat" type="TextureRect" parent="HBoxContainer2/Panel5"]
+layout_mode = 0
+offset_top = 158.0
+offset_right = 120.0
+offset_bottom = 278.0
+texture = ExtResource("8_f0w4i")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer2/Panel5/cat"]
+libraries = {
+&"": SubResource("AnimationLibrary_itsu0")
+}
 
 [node name="gold" type="Panel" parent="."]
 visible = false

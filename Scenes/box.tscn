@@ -1,20 +1,158 @@
-[gd_scene format=3 uid="uid://clttmarphjog6"]
+[gd_scene load_steps=6 format=3 uid="uid://clttmarphjog6"]
 
-[node name="box" type="Panel"]
-z_index = 4096
-custom_minimum_size = Vector2(0, 50)
-offset_left = 391.0
-offset_top = 177.0
-offset_right = 1528.0
-offset_bottom = 791.0
+[ext_resource type="Texture2D" uid="uid://cmi8hmb16d06e" path="res://asset/game_page/box_in.png" id="1_c2ln5"]
+[ext_resource type="Script" uid="uid://c3o7d3k7s4h48" path="res://scenes/box.gd" id="1_telwu"]
+[ext_resource type="Texture2D" uid="uid://co6rngs2qedur" path="res://asset/game_page/black.png" id="2_c2ln5"]
+[ext_resource type="Texture2D" uid="uid://wujq8eonys8m" path="res://asset/game_page/victory.png" id="3_c2ln5"]
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brpd5"]
+
+[node name="box" type="PopupPanel"]
+initial_position = 1
+size = Vector2i(810, 480)
+visible = true
+theme_override_styles/panel = SubResource("StyleBoxTexture_brpd5")
+script = ExtResource("1_telwu")
+
+[node name="box" type="TextureRect" parent="."]
+offset_right = 810.0
+offset_bottom = 480.0
+texture = ExtResource("1_c2ln5")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="box"]
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 63.0
-offset_bottom = 163.0
+offset_left = 192.0
+offset_top = 162.0
+offset_right = -338.0
+offset_bottom = 442.0
 grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+theme_override_constants/separation = 20
 
-[node name="row1" type="HBoxContainer" parent="VBoxContainer"]
+[node name="row1" type="HBoxContainer" parent="box/VBoxContainer"]
 layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="token1" type="TextureButton" parent="box/VBoxContainer/row1"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token2" type="TextureButton" parent="box/VBoxContainer/row1"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token3" type="TextureButton" parent="box/VBoxContainer/row1"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="row2" type="HBoxContainer" parent="box/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="token1" type="TextureButton" parent="box/VBoxContainer/row2"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token2" type="TextureButton" parent="box/VBoxContainer/row2"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token3" type="TextureButton" parent="box/VBoxContainer/row2"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="row3" type="HBoxContainer" parent="box/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="token1" type="TextureButton" parent="box/VBoxContainer/row3"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token2" type="TextureButton" parent="box/VBoxContainer/row3"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token3" type="TextureButton" parent="box/VBoxContainer/row3"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="box"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 458.0
+offset_top = 134.0
+offset_right = -72.0
+offset_bottom = 514.0
+grow_horizontal = 2
+scale = Vector2(0.6, 0.6)
+theme_override_constants/separation = 20
+
+[node name="row1" type="HBoxContainer" parent="box/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="war1" type="TextureButton" parent="box/VBoxContainer2/row1"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war2" type="TextureButton" parent="box/VBoxContainer2/row1"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war3" type="TextureButton" parent="box/VBoxContainer2/row1"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="row2" type="HBoxContainer" parent="box/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="war1" type="TextureButton" parent="box/VBoxContainer2/row2"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war2" type="TextureButton" parent="box/VBoxContainer2/row2"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war3" type="TextureButton" parent="box/VBoxContainer2/row2"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="row3" type="HBoxContainer" parent="box/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="war1" type="TextureButton" parent="box/VBoxContainer2/row3"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war2" type="TextureButton" parent="box/VBoxContainer2/row3"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war3" type="TextureButton" parent="box/VBoxContainer2/row3"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="row4" type="HBoxContainer" parent="box/VBoxContainer2"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="war1" type="TextureButton" parent="box/VBoxContainer2/row4"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war2" type="TextureButton" parent="box/VBoxContainer2/row4"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war3" type="TextureButton" parent="box/VBoxContainer2/row4"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[connection signal="popup_hide" from="." to="." method="_on_popup_hide"]

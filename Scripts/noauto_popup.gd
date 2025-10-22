@@ -1,8 +1,8 @@
 extends PopupPanel
 
-@onready var error_message: Label = $VBoxContainer/message
-@onready var close_button: Button = $VBoxContainer/close
-@onready var auto_hide_timer: Timer = $VBoxContainer/Timer
+@onready var error_message: Label = $Control/message
+@onready var close_button: TextureButton = $Control/close
+@onready var auto_hide_timer: Timer = $Timer
 @onready var autoclose_popup = get_node("/root/main/autoclose_popup")
 
 signal error_shown(message: String)

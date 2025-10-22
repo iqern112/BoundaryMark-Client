@@ -1,42 +1,63 @@
-[gd_scene format=3 uid="uid://dy1nrvcj8gxif"]
+[gd_scene load_steps=3 format=3 uid="uid://dy1nrvcj8gxif"]
 
-[node name="log_info" type="Panel"]
-custom_minimum_size = Vector2(0, 50)
-offset_right = 267.0
-offset_bottom = 304.0
+[ext_resource type="Texture2D" uid="uid://balu63g17nw1f" path="res://asset/game_page/info.png" id="1_lli0j"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="2_feoc2"]
+
+[node name="log_info" type="TextureRect"]
+z_index = 1000
+offset_right = 311.0
+offset_bottom = 265.0
+texture = ExtResource("1_lli0j")
+expand_mode = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 0
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 259.0
-offset_bottom = 238.0
+layout_mode = 2
+offset_left = 50.0
+offset_top = 60.0
+offset_right = 300.0
+offset_bottom = 234.0
+size_flags_horizontal = 0
+size_flags_vertical = 0
 
 [node name="name" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(250, 50)
 layout_mode = 2
-theme_override_font_sizes/font_size = 21
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("2_feoc2")
+theme_override_font_sizes/font_size = 28
 text = "Ashoka Pillars"
 
 [node name="ability" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(250, 33)
 layout_mode = 2
-theme_override_colors/font_color = Color(2.88785e-06, 0.665348, 0.984286, 1)
-theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("2_feoc2")
+theme_override_colors/font_color = Color(0.0431373, 0.196078, 0.490196, 1)
+theme_override_font_sizes/font_size = 22
 text = "Ability"
 
 [node name="ability_text" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(10, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Draw 2 cards from the center deck."
+theme = ExtResource("2_feoc2")
+theme_override_font_sizes/font_size = 16
 autowrap_mode = 2
 
 [node name="description" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(250, 33)
 layout_mode = 2
-theme_override_colors/font_color = Color(2.88785e-06, 0.665348, 0.984286, 1)
-theme_override_font_sizes/font_size = 20
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme = ExtResource("2_feoc2")
+theme_override_colors/font_color = Color(0.0431373, 0.196078, 0.490196, 1)
+theme_override_font_sizes/font_size = 22
 text = "Description"
 
 [node name="description_text" type="Label" parent="VBoxContainer"]
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 10
-text = "Nalanda University Founded in the 5th century CE in Bihar, India, Nalanda was a renowned Buddhist learning center attracting scholars worldwide until its destruction in the 12th century."
+theme = ExtResource("2_feoc2")
+theme_override_font_sizes/font_size = 16
 autowrap_mode = 2

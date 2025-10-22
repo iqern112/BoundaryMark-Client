@@ -1,18 +1,21 @@
-[gd_scene load_steps=18 format=3 uid="uid://cm7hx0jbehigg"]
+[gd_scene load_steps=22 format=3 uid="uid://cm7hx0jbehigg"]
 
 [ext_resource type="Script" uid="uid://bdg1wvokojl1k" path="res://Scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dtb27h7bs645w" path="res://Scripts/ws_handle.gd" id="2_0xm2m"]
-[ext_resource type="Texture2D" uid="uid://cylrsyy3nobuy" path="res://asset/14.png" id="3_7mycd"]
-[ext_resource type="Texture2D" uid="uid://du6iy26qbkofs" path="res://asset/setting_window.png" id="4_1bvp3"]
-[ext_resource type="Texture2D" uid="uid://xbqj2l2ifsvi" path="res://asset/16.png" id="4_272bh"]
-[ext_resource type="Texture2D" uid="uid://nro6kvmmcpk7" path="res://asset/15.png" id="5_5vw27"]
+[ext_resource type="Texture2D" uid="uid://c28pnej1arrs" path="res://asset/auth_page/set_but.png" id="3_efxa6"]
+[ext_resource type="Texture2D" uid="uid://m278ekt30ed6" path="res://asset/auth_page/blur_01.png" id="4_dg77c"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://Scripts/texture_buttom.gd" id="4_w48qg"]
+[ext_resource type="Texture2D" uid="uid://c6l3i1o0p4dvv" path="res://asset/auth_page/scoll_1.png" id="5_ycdy4"]
+[ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="6_w48qg"]
 [ext_resource type="Script" uid="uid://dr0xubj6bdw" path="res://Scripts/music_control.gd" id="8_5vw27"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="8_vivmo"]
 [ext_resource type="Script" uid="uid://mdma6lu57ydg" path="res://Scripts/display_mode_button.gd" id="9_kek77"]
+[ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="9_vivmo"]
+[ext_resource type="Script" uid="uid://cet1vqeyvngl4" path="res://Scripts/sfx_control.gd" id="10_2cqfq"]
 [ext_resource type="Script" uid="uid://doopbtki6uo6p" path="res://Scripts/noauto_popup.gd" id="10_efxa6"]
+[ext_resource type="Texture2D" uid="uid://c2hrdim1wibp7" path="res://asset/auth_page/error_01.png" id="10_ycdy4"]
 [ext_resource type="Script" uid="uid://b1tqd858yr0yc" path="res://Scripts/autoclose_popup.gd" id="11_dg77c"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
-bg_color = Color(0.01, 0.01, 0.01, 0.552941)
+[ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="12_w48qg"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_5vw27"]
 color = Color(1, 1, 1, 1)
@@ -26,53 +29,11 @@ thickness = 6
 color = Color(0.411305, 0.590754, 1, 1)
 thickness = 6
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vivmo"]
+texture = ExtResource("10_ycdy4")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
-bg_color = Color(0.462291, 0.462291, 0.462291, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
-bg_color = Color(0.862745, 0.862745, 0.862745, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-expand_margin_left = 5.0
-expand_margin_top = 5.0
-expand_margin_right = 5.0
-expand_margin_bottom = 5.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycdy4"]
+texture = ExtResource("10_ycdy4")
 
 [node name="main" type="Node2D"]
 script = ExtResource("1_ig7tw")
@@ -95,37 +56,44 @@ offset_bottom = 1080.0
 
 [node name="setting_buttom" type="TextureButton" parent="CanvasLayer"]
 z_index = 500
-offset_left = 1797.0
-offset_top = 16.0
-offset_right = 1897.0
-offset_bottom = 116.0
-texture_normal = ExtResource("3_7mycd")
-texture_pressed = ExtResource("4_272bh")
-texture_hover = ExtResource("5_5vw27")
+offset_left = 1808.0
+offset_top = 33.0
+offset_right = 1882.0
+offset_bottom = 107.0
+pivot_offset = Vector2(37, 37)
+texture_normal = ExtResource("3_efxa6")
+script = ExtResource("4_w48qg")
 
-[node name="blur_backgound" type="Panel" parent="CanvasLayer"]
+[node name="blur_backgound" type="TextureRect" parent="CanvasLayer"]
 visible = false
 offset_right = 1920.0
 offset_bottom = 1080.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_h2yge")
+texture = ExtResource("4_dg77c")
 
 [node name="setting" type="TextureRect" parent="CanvasLayer/blur_backgound"]
-layout_mode = 0
-offset_left = 614.0
-offset_top = 9.0
-offset_right = 1114.0
-offset_bottom = 709.0
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("4_1bvp3")
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -298.0
+offset_top = -390.5
+offset_right = 298.0
+offset_bottom = 390.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_ycdy4")
 
 [node name="setting_Label" type="Label" parent="CanvasLayer/blur_backgound/setting"]
 layout_mode = 2
-offset_left = 80.0
-offset_top = 129.0
-offset_right = 420.0
-offset_bottom = 192.0
+offset_left = 210.0
+offset_top = 124.5
+offset_right = 385.0
+offset_bottom = 187.5
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("6_w48qg")
+theme_override_font_sizes/font_size = 50
 text = "setting"
 horizontal_alignment = 1
 
@@ -143,6 +111,12 @@ offset_bottom = 144.0
 grow_horizontal = 2
 grow_vertical = 2
 
+[node name="Label" type="Label" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("8_vivmo")
+text = "Music"
+horizontal_alignment = 1
+
 [node name="music_control" type="HSlider" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
 layout_mode = 2
 theme_override_styles/slider = SubResource("StyleBoxLine_5vw27")
@@ -154,78 +128,125 @@ value = 0.5
 script = ExtResource("8_5vw27")
 audio_bus_name = "music"
 
+[node name="Label2" type="Label" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("8_vivmo")
+text = "SFX"
+horizontal_alignment = 1
+
+[node name="sfx_control" type="HSlider" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
+layout_mode = 2
+theme_override_styles/slider = SubResource("StyleBoxLine_5vw27")
+theme_override_styles/grabber_area = SubResource("StyleBoxLine_kek77")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxLine_4c57u")
+max_value = 1.0
+step = 0.05
+value = 0.5
+script = ExtResource("10_2cqfq")
+
+[node name="Label3" type="Label" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("8_vivmo")
+text = "Window mode"
+horizontal_alignment = 1
+
 [node name="DisplayModeButton" type="OptionButton" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
 layout_mode = 2
 script = ExtResource("9_kek77")
 
-[node name="back" type="Button" parent="CanvasLayer/blur_backgound/setting"]
+[node name="back" type="TextureButton" parent="CanvasLayer/blur_backgound/setting"]
 layout_mode = 0
-offset_left = 193.333
-offset_top = 512.667
-offset_right = 301.333
-offset_bottom = 567.667
-theme_override_colors/font_disabled_color = Color(0.151276, 0.151276, 0.151276, 1)
-theme_override_colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
-theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 34
-theme_override_styles/focus = SubResource("StyleBoxFlat_7mycd")
-theme_override_styles/disabled_mirrored = SubResource("StyleBoxFlat_7mycd")
-theme_override_styles/disabled = SubResource("StyleBoxFlat_7mycd")
-theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxFlat_272bh")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_272bh")
-theme_override_styles/hover_mirrored = SubResource("StyleBoxFlat_272bh")
-theme_override_styles/hover = SubResource("StyleBoxFlat_272bh")
-theme_override_styles/pressed_mirrored = SubResource("StyleBoxFlat_5vw27")
-theme_override_styles/pressed = SubResource("StyleBoxFlat_5vw27")
-theme_override_styles/normal_mirrored = SubResource("StyleBoxFlat_7mycd")
-theme_override_styles/normal = SubResource("StyleBoxFlat_7mycd")
-text = "back"
+offset_left = 523.0
+offset_top = 66.5
+offset_right = 566.0
+offset_bottom = 110.5
+pivot_offset = Vector2(21.5, 22)
+texture_normal = ExtResource("9_vivmo")
+script = ExtResource("4_w48qg")
 
 [node name="noautoclose_popup" type="PopupPanel" parent="."]
-initial_position = 1
-size = Vector2i(300, 200)
+initial_position = 2
+size = Vector2i(300, 300)
+theme_override_styles/panel = SubResource("StyleBoxTexture_vivmo")
 script = ExtResource("10_efxa6")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="noautoclose_popup"]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 296.0
-offset_bottom = 196.0
-alignment = 1
+[node name="Control" type="Control" parent="noautoclose_popup"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
 
-[node name="message" type="Label" parent="noautoclose_popup/VBoxContainer"]
-layout_mode = 2
+[node name="message" type="Label" parent="noautoclose_popup/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -62.0
+offset_right = 79.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_w48qg")
+theme_override_font_sizes/font_size = 20
 text = "message"
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="close" type="Button" parent="noautoclose_popup/VBoxContainer"]
-layout_mode = 2
-text = "close"
+[node name="close" type="TextureButton" parent="noautoclose_popup/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -67.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 58.0
+grow_horizontal = 0
+pivot_offset = Vector2(21.5, 22)
+texture_normal = ExtResource("9_vivmo")
+script = ExtResource("4_w48qg")
 
-[node name="Timer" type="Timer" parent="noautoclose_popup/VBoxContainer"]
+[node name="Timer" type="Timer" parent="noautoclose_popup"]
 
 [node name="autoclose_popup" type="PopupPanel" parent="."]
 auto_translate_mode = 1
 initial_position = 1
-size = Vector2i(300, 200)
+size = Vector2i(300, 300)
+wrap_controls = false
+theme_override_styles/panel = SubResource("StyleBoxTexture_ycdy4")
 script = ExtResource("11_dg77c")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="autoclose_popup"]
-offset_left = 4.0
-offset_top = 4.0
-offset_right = 296.0
-offset_bottom = 196.0
-alignment = 1
+[node name="Control" type="Control" parent="autoclose_popup"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
 
-[node name="message" type="Label" parent="autoclose_popup/VBoxContainer"]
-layout_mode = 2
+[node name="message" type="Label" parent="autoclose_popup/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -62.0
+offset_right = 79.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("12_w48qg")
+theme_override_font_sizes/font_size = 20
 text = "message"
 horizontal_alignment = 1
+autowrap_mode = 3
 
-[node name="Timer" type="Timer" parent="autoclose_popup/VBoxContainer"]
+[node name="Timer" type="Timer" parent="autoclose_popup"]
 
 [connection signal="pressed" from="CanvasLayer/setting_buttom" to="." method="_on_setting_buttom_pressed"]
 [connection signal="value_changed" from="CanvasLayer/blur_backgound/setting/VBoxContainer/music_control" to="CanvasLayer/blur_backgound/setting/VBoxContainer/music_control" method="_on_value_changed"]

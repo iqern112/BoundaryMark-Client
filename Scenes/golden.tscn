@@ -1,11 +1,60 @@
-[gd_scene format=3 uid="uid://bcdmtcq6nkjnt"]
+[gd_scene load_steps=3 format=3 uid="uid://bcdmtcq6nkjnt"]
 
-[node name="golden" type="Panel"]
-offset_left = 7.0
-offset_top = -281.0
-offset_right = 603.0
-offset_bottom = -4.0
-mouse_filter = 1
+[ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="1_01gic"]
+[ext_resource type="FontFile" uid="uid://n8ebf6pcc7m1" path="res://fonts/eraser/erasdust.ttf" id="2_r586q"]
+
+[node name="golden" type="Control"]
+z_index = 1000
+y_sort_enabled = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -450.0
+offset_top = -350.0
+offset_right = 450.0
+offset_bottom = 350.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_01gic")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.0
+offset_top = -240.0
+offset_right = 91.0
+offset_bottom = -175.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_r586q")
+theme_override_font_sizes/font_size = 50
+text = "bulid card"
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
-layout_mode = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.0
+offset_top = -79.5
+offset_right = 245.0
+offset_bottom = 79.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 30
+alignment = 1

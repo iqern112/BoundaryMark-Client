@@ -1,7 +1,7 @@
 extends PopupPanel
 
-@onready var success_message: Label = $VBoxContainer/message
-@onready var auto_hide_timer: Timer = $VBoxContainer/Timer
+@onready var success_message: Label = $Control/message
+@onready var auto_hide_timer: Timer = $Timer
 @onready var noautoclose_popup = get_node("/root/main/noautoclose_popup")
 
 signal success_shown(message: String)

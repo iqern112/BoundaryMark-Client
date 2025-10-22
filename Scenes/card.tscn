@@ -1,6 +1,8 @@
-[gd_scene load_steps=6 format=3 uid="uid://bxr2kl863b4jx"]
+[gd_scene load_steps=11 format=3 uid="uid://bxr2kl863b4jx"]
 
 [ext_resource type="Texture2D" uid="uid://b6cthhmvovwy2" path="res://asset/black_card.png" id="1_0qqmn"]
+[ext_resource type="Texture2D" uid="uid://cisvol24tkky7" path="res://asset/for_build/41.png" id="2_brehn"]
+[ext_resource type="Texture2D" uid="uid://djp1elb531yhc" path="res://asset/for_build/40.png" id="3_eumee"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qqmn"]
 bg_color = Color(1, 0.285786, 0.556523, 1)
@@ -14,45 +16,238 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath("card/hummer:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 0,
-"values": [0.0]
+"values": [Vector2(131, 30)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("card/hummer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [-0.279253]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("card/hummer:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.68, 2.68)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("card/hummer:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [ExtResource("2_brehn")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("card/hummer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("card/hummer:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("card:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
 }
 
-[sub_resource type="Animation" id="Animation_0qqmn"]
-resource_name = "role"
+[sub_resource type="Animation" id="Animation_e6po8"]
+resource_name = "build"
+length = 1.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath(".:rotation")
+tracks/0/path = NodePath("card/hummer:position")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.13, 0.25, 0.38, 0.51, 0.65, 0.78),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.5539, 0.6, 0.7333, 0.7817, 0.912, 0.965, 1.0983, 1.1667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 0,
-"values": [0.0, 1.82038, 0.0, 1.82038, 0.0, 1.82038, 0.0]
+"values": [Vector2(131, 30), Vector2(151.964, 0.027), Vector2(41, 97), Vector2(151.964, 0.027), Vector2(41, 97), Vector2(151.964, 0.027), Vector2(41, 97), Vector2(151.964, 0.027), Vector2(177, -16)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("card/hummer:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5539, 0.6, 0.7333, 0.7817, 0.912, 0.965, 1.0983),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.279253, -0.113446, -0.279253, -0.113446, -0.279253, -0.113446, -0.279253, -0.113446]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("card/hummer:scale")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.5539, 0.6, 0.7333, 0.7817, 0.912, 0.965, 1.0983, 1.1667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(2.68, 2.68), Vector2(2.8, 2.8), Vector2(2.68, 2.68), Vector2(2.8, 2.8), Vector2(2.68, 2.68), Vector2(2.8, 2.8), Vector2(2.68, 2.68), Vector2(2.8, 2.8), Vector2(2.9, 2.9)]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("card/hummer:texture")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.6, 0.7, 0.7817, 0.8817, 0.965, 1.065, 1.1667),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [ExtResource("2_brehn"), ExtResource("3_eumee"), ExtResource("2_brehn"), ExtResource("3_eumee"), ExtResource("2_brehn"), ExtResource("3_eumee"), ExtResource("2_brehn"), ExtResource("3_eumee")]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("card/hummer:modulate")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(1.0333, 1.1667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("card/hummer:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 1.2667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="Animation" id="Animation_bnspj"]
+resource_name = "draw_cen"
+length = 0.23
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("card:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2033),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(15, 108)]
+}
+
+[sub_resource type="Animation" id="Animation_eumee"]
+resource_name = "draw_left"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("card:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2103, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(-161, -21), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_brehn"]
+resource_name = "draw_right"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("card:position")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2068, 0.3611),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(33, 116), Vector2(-10, 148)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_brehn"]
 _data = {
 &"RESET": SubResource("Animation_wf8id"),
-&"role": SubResource("Animation_0qqmn")
+&"build": SubResource("Animation_e6po8"),
+&"draw_cen": SubResource("Animation_bnspj"),
+&"draw_left": SubResource("Animation_eumee"),
+&"draw_right": SubResource("Animation_brehn")
 }
 
-[node name="card" type="TextureButton"]
+[node name="card_control" type="Control"]
 z_as_relative = false
 y_sort_enabled = true
+layout_mode = 3
+anchors_preset = 0
+offset_right = 100.0
+offset_bottom = 159.0
+
+[node name="card" type="TextureButton" parent="."]
+z_as_relative = false
+y_sort_enabled = true
+layout_mode = 0
 offset_right = 100.0
 offset_bottom = 159.0
 texture_normal = ExtResource("1_0qqmn")
 
-[node name="highlight" type="Panel" parent="."]
+[node name="highlight" type="Panel" parent="card"]
 visible = false
 layout_mode = 0
 offset_left = -3.0
@@ -62,7 +257,21 @@ offset_bottom = 162.0
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+[node name="hummer" type="TextureRect" parent="card"]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = 131.0
+offset_top = 30.0
+offset_right = 251.0
+offset_bottom = 150.0
+rotation = -0.279253
+scale = Vector2(2.68, 2.68)
+pivot_offset = Vector2(54.27, 85.895)
+texture = ExtResource("2_brehn")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="card"]
+root_node = NodePath("../..")
 libraries = {
 &"": SubResource("AnimationLibrary_brehn")
 }

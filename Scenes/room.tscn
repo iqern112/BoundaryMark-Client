@@ -1,500 +1,388 @@
-[gd_scene load_steps=88 format=3 uid="uid://cacku3bom5n1g"]
+[gd_scene load_steps=37 format=3 uid="uid://cacku3bom5n1g"]
 
-[ext_resource type="Script" uid="uid://e7igpybpflg5" path="res://Scripts/room.gd" id="1_mbine"]
-[ext_resource type="Texture2D" uid="uid://dc8m4g7g822dh" path="res://asset/รวมUI.png" id="2_lsht4"]
-[ext_resource type="Texture2D" uid="uid://bpjrw6f5t7ax6" path="res://asset/Emperor Caesar.png" id="4_4gp0m"]
-[ext_resource type="Texture2D" uid="uid://mts4rfpfdphi" path="res://asset/King Ramesses.png" id="4_6mpvv"]
-[ext_resource type="Texture2D" uid="uid://c27uw3xgtj7hf" path="res://asset/Emperor Caesar_dis.png" id="4_phao3"]
-[ext_resource type="Texture2D" uid="uid://r52b278mhahd" path="res://asset/Qin Shi Huang.png" id="5_phao3"]
-[ext_resource type="Texture2D" uid="uid://b6ns15cehcvvh" path="res://asset/Qin Shi Huang_dis.png" id="6_ilpkg"]
-[ext_resource type="Texture2D" uid="uid://brl0h4q6i1f5v" path="res://asset/King Ashoka.png" id="6_ojh4s"]
-[ext_resource type="Texture2D" uid="uid://c6pv6r5u2wxfo" path="res://asset/King Ashoka_dis.png" id="8_jghof"]
-[ext_resource type="Texture2D" uid="uid://d4hn4bw00ics" path="res://asset/King Ramesses_dis.png" id="10_wph6n"]
-[ext_resource type="Texture2D" uid="uid://dm3bui7mcqu4j" path="res://asset/war_animation/frame_00_delay-0.07s.png" id="11_g8lox"]
-[ext_resource type="Texture2D" uid="uid://bppi2j5x4xarh" path="res://asset/war_animation/frame_01_delay-0.03s.png" id="12_l7phd"]
-[ext_resource type="Texture2D" uid="uid://daprwj08m8ep4" path="res://asset/war_animation/frame_02_delay-0.07s.png" id="13_wln2e"]
-[ext_resource type="Texture2D" uid="uid://b6nsgqifsxjwe" path="res://asset/war_animation/frame_03_delay-0.03s.png" id="14_d1178"]
-[ext_resource type="Texture2D" uid="uid://b5dtvojacxbnf" path="res://asset/war_animation/frame_04_delay-0.07s.png" id="15_i1qrk"]
-[ext_resource type="Texture2D" uid="uid://cy0wg2pwh8svd" path="res://asset/war_animation/frame_05_delay-0.03s.png" id="16_vyypc"]
-[ext_resource type="Texture2D" uid="uid://d3enq1km2205w" path="res://asset/war_animation/frame_06_delay-0.17s.png" id="17_yx0md"]
-[ext_resource type="Texture2D" uid="uid://d1rvw65or3itr" path="res://asset/war_animation/frame_07_delay-0.03s.png" id="18_qws5h"]
-[ext_resource type="Texture2D" uid="uid://castycx7grno6" path="res://asset/war_animation/frame_08_delay-0.07s.png" id="19_ofcxw"]
-[ext_resource type="Texture2D" uid="uid://b13f8q3pon1gi" path="res://asset/war_animation/frame_09_delay-0.03s.png" id="20_lmc4h"]
-[ext_resource type="Texture2D" uid="uid://bwincgwlqlv7u" path="res://asset/war_animation/frame_10_delay-0.07s.png" id="21_7st1y"]
-[ext_resource type="Texture2D" uid="uid://r4lpy7tb0khh" path="res://asset/war_animation/frame_11_delay-0.03s.png" id="22_11lbu"]
-[ext_resource type="Texture2D" uid="uid://wo6voafoewc8" path="res://asset/war_animation/frame_12_delay-0.07s.png" id="23_6flb4"]
-[ext_resource type="Texture2D" uid="uid://b67xqwu5qi6cf" path="res://asset/war_animation/frame_13_delay-0.03s.png" id="24_sqkxf"]
-[ext_resource type="Texture2D" uid="uid://bqjv82kutweh1" path="res://asset/war_animation/frame_14_delay-0.07s.png" id="25_0gu0x"]
-[ext_resource type="Texture2D" uid="uid://dee5cvaqjnkht" path="res://asset/war_animation/frame_15_delay-0.03s.png" id="26_kkway"]
-[ext_resource type="Texture2D" uid="uid://cmask3bamk81d" path="res://asset/war_animation/frame_16_delay-0.07s.png" id="27_g5lr7"]
-[ext_resource type="Texture2D" uid="uid://pc18gp8s3564" path="res://asset/war_animation/frame_17_delay-0.03s.png" id="28_1a3us"]
-[ext_resource type="Texture2D" uid="uid://duswg4q2cx41o" path="res://asset/war_animation/frame_18_delay-0.07s.png" id="29_xs0gy"]
-[ext_resource type="Texture2D" uid="uid://bvd76o47mps27" path="res://asset/war_animation/frame_19_delay-0.03s.png" id="30_kow0m"]
-[ext_resource type="Texture2D" uid="uid://do0jmum8kr5pp" path="res://asset/war_animation/frame_20_delay-0.07s.png" id="31_d28t1"]
-[ext_resource type="Texture2D" uid="uid://d04rpy7sf5cn6" path="res://asset/war_animation/frame_21_delay-0.03s.png" id="32_tfe48"]
-[ext_resource type="Texture2D" uid="uid://dvqh4raamywae" path="res://asset/war_animation/frame_22_delay-0.07s.png" id="33_ebg3k"]
-[ext_resource type="Texture2D" uid="uid://bqatvj22hng3m" path="res://asset/war_animation/frame_23_delay-0.03s.png" id="34_00mkt"]
-[ext_resource type="Texture2D" uid="uid://bw0b1br4q1lla" path="res://asset/war_animation/frame_24_delay-0.07s.png" id="35_cet3b"]
-[ext_resource type="Texture2D" uid="uid://di1ib4tyepfrw" path="res://asset/war_animation/frame_25_delay-0.03s.png" id="36_3867x"]
-[ext_resource type="Texture2D" uid="uid://cksd1c4wet367" path="res://asset/war_animation/frame_26_delay-0.07s.png" id="37_5piv8"]
-[ext_resource type="Texture2D" uid="uid://cvxc5wuu58e5u" path="res://asset/war_animation/frame_27_delay-0.03s.png" id="38_5iq8l"]
-[ext_resource type="Texture2D" uid="uid://mphxspy1d52o" path="res://asset/war_animation/frame_28_delay-0.07s.png" id="39_nq7m0"]
-[ext_resource type="Texture2D" uid="uid://c4t0odcc6qbaw" path="res://asset/war_animation/frame_29_delay-0.03s.png" id="40_kr34a"]
-[ext_resource type="Texture2D" uid="uid://cje4dyi7eflxw" path="res://asset/war_animation/frame_30_delay-0.07s.png" id="41_4ncsy"]
-[ext_resource type="Texture2D" uid="uid://pj3p6axyvdbf" path="res://asset/war_animation/frame_31_delay-0.03s.png" id="42_arqvr"]
-[ext_resource type="Texture2D" uid="uid://c302lw4jae0ea" path="res://asset/war_animation/frame_32_delay-0.07s.png" id="43_wcugg"]
-[ext_resource type="Texture2D" uid="uid://cvxnbrigsvp7h" path="res://asset/war_animation/frame_33_delay-0.03s.png" id="44_6llcq"]
-[ext_resource type="Texture2D" uid="uid://d3n77bo1pmfu" path="res://asset/war_animation/frame_34_delay-0.07s.png" id="45_87lqs"]
-[ext_resource type="Texture2D" uid="uid://dc3r1qa01urfv" path="res://asset/war_animation/frame_35_delay-0.03s.png" id="46_rqlkh"]
-[ext_resource type="Texture2D" uid="uid://cmxrgfl3lg40u" path="res://asset/war_animation/frame_36_delay-0.07s.png" id="47_33gmy"]
-[ext_resource type="Texture2D" uid="uid://cx8c3dptu4iwd" path="res://asset/war_animation/frame_37_delay-0.03s.png" id="48_y3svv"]
-[ext_resource type="Texture2D" uid="uid://083pqs6yi5x7" path="res://asset/war_animation/frame_38_delay-0.07s.png" id="49_2rx2t"]
-[ext_resource type="Texture2D" uid="uid://cg8v1iaf2jddx" path="res://asset/war_animation/frame_39_delay-0.03s.png" id="50_w5gyg"]
-[ext_resource type="Texture2D" uid="uid://cjv075ra30saw" path="res://asset/war_animation/frame_40_delay-0.07s.png" id="51_46332"]
-[ext_resource type="Texture2D" uid="uid://xt0g0thdm7g6" path="res://asset/war_animation/frame_41_delay-0.03s.png" id="52_jr82c"]
-[ext_resource type="Texture2D" uid="uid://c3mj0txxqimx8" path="res://asset/war_animation/frame_42_delay-0.07s.png" id="53_7ld0e"]
-[ext_resource type="Texture2D" uid="uid://cuc3yv1g2t1xb" path="res://asset/war_animation/frame_43_delay-0.03s.png" id="54_btcg2"]
-[ext_resource type="Texture2D" uid="uid://dnyamjqq4c1rk" path="res://asset/war_animation/frame_44_delay-0.07s.png" id="55_a0rvb"]
-[ext_resource type="Texture2D" uid="uid://del17px1v3snr" path="res://asset/war_animation/frame_45_delay-0.03s.png" id="56_bxk13"]
-[ext_resource type="Texture2D" uid="uid://bed01egitibr" path="res://asset/war_animation/frame_46_delay-0.07s.png" id="57_dfjlw"]
-[ext_resource type="Texture2D" uid="uid://hdpeqouphhx0" path="res://asset/war_animation/frame_47_delay-0.03s.png" id="58_w2g4v"]
-[ext_resource type="Texture2D" uid="uid://25aercouikig" path="res://asset/war_animation/frame_48_delay-0.07s.png" id="59_8gblo"]
-[ext_resource type="Texture2D" uid="uid://dsfqoaoomak6c" path="res://asset/war_animation/frame_49_delay-0.03s.png" id="60_qm8ur"]
-[ext_resource type="Texture2D" uid="uid://fubeu0n8q1ob" path="res://asset/war_animation/frame_50_delay-0.07s.png" id="61_4tard"]
-[ext_resource type="Texture2D" uid="uid://wlcqyh2nh62o" path="res://asset/war_animation/frame_51_delay-0.03s.png" id="62_flrq5"]
-[ext_resource type="Texture2D" uid="uid://cbquilhsmkia4" path="res://asset/war_animation/frame_52_delay-0.07s.png" id="63_2cb1f"]
-[ext_resource type="Texture2D" uid="uid://b64mlhuykdv2m" path="res://asset/war_animation/frame_53_delay-0.03s.png" id="64_erfgq"]
-[ext_resource type="Texture2D" uid="uid://dbs4qxws7ajif" path="res://asset/war_animation/frame_54_delay-0.07s.png" id="65_cwxv5"]
-[ext_resource type="Texture2D" uid="uid://3rykbb7hva76" path="res://asset/war_animation/frame_55_delay-0.03s.png" id="66_tpu5r"]
-[ext_resource type="Texture2D" uid="uid://clbnwhoiv1bwd" path="res://asset/war_animation/frame_56_delay-0.07s.png" id="67_korvw"]
-[ext_resource type="Texture2D" uid="uid://cf4piqd78c2kp" path="res://asset/war_animation/frame_57_delay-0.03s.png" id="68_u3xb0"]
-[ext_resource type="Texture2D" uid="uid://kfdkatbdga6u" path="res://asset/war_animation/frame_58_delay-0.07s.png" id="69_7p3m8"]
-[ext_resource type="Texture2D" uid="uid://ea02n3blwgn5" path="res://asset/war_animation/frame_59_delay-0.03s.png" id="70_xwukg"]
-[ext_resource type="Texture2D" uid="uid://x08xvjuiocas" path="res://asset/war_animation/frame_60_delay-0.07s.png" id="71_q4sk3"]
-[ext_resource type="Texture2D" uid="uid://b0agj08qfimwx" path="res://asset/war_animation/frame_61_delay-0.03s.png" id="72_rypuy"]
-[ext_resource type="Texture2D" uid="uid://cicxq2mvf76n3" path="res://asset/war_animation/frame_62_delay-0.07s.png" id="73_dav1s"]
-[ext_resource type="Texture2D" uid="uid://xx5vtga75nae" path="res://asset/war_animation/frame_63_delay-0.03s.png" id="74_yj2ga"]
-[ext_resource type="Texture2D" uid="uid://cxm2gqvohwat6" path="res://asset/war_animation/frame_64_delay-0.07s.png" id="75_huj7d"]
-[ext_resource type="Texture2D" uid="uid://bdj7ep6yodbqn" path="res://asset/war_animation/frame_65_delay-0.03s.png" id="76_fwsac"]
-[ext_resource type="Texture2D" uid="uid://bbtk8rikggw1m" path="res://asset/war_animation/frame_66_delay-0.07s.png" id="77_o4vst"]
-[ext_resource type="Texture2D" uid="uid://v8hjy0jrfc2l" path="res://asset/war_animation/frame_67_delay-0.03s.png" id="78_yxxlf"]
-[ext_resource type="Texture2D" uid="uid://cpbfxeig5p36a" path="res://asset/war_animation/frame_68_delay-0.11s.png" id="79_aux8l"]
-[ext_resource type="AudioStream" uid="uid://by68g5h0gmb80" path="res://asset/war_music/sword-fight-393849.wav" id="80_l7phd"]
+[ext_resource type="Script" uid="uid://e7igpybpflg5" path="res://Scripts/room.gd" id="1_0rr4o"]
+[ext_resource type="Texture2D" uid="uid://cnjxoicd028xb" path="res://asset/room_page/roombg.png" id="2_qtoah"]
+[ext_resource type="Texture2D" uid="uid://bilg672abp3k" path="res://asset/room_page/name_card1.png" id="3_jxwrd"]
+[ext_resource type="Texture2D" uid="uid://w4mk1uu48suo" path="res://asset/room_page/mid_tag.png" id="3_w68ji"]
+[ext_resource type="Texture2D" uid="uid://bb0u6lcpct5s3" path="res://asset/room_page/room.png" id="4_23wr2"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="5_3j2fx"]
+[ext_resource type="Texture2D" uid="uid://dphyvbx8vgdjf" path="res://asset/room_page/mode.png" id="5_dynfe"]
+[ext_resource type="Texture2D" uid="uid://vf2ujoxpinpv" path="res://asset/room_page/num_icon.png" id="6_vfrn5"]
+[ext_resource type="Texture2D" uid="uid://cd0wl4vm6knrs" path="res://asset/room_page/status.png" id="7_katsu"]
+[ext_resource type="Texture2D" uid="uid://dh42a6tbl66iy" path="res://asset/room_page/roomlist.png" id="9_vfrn5"]
+[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://Scenes/theme/basic_theme.tres" id="10_katsu"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://Scripts/narmol_hover_buttom.gd" id="13_0tws2"]
+[ext_resource type="Texture2D" uid="uid://cemjvr28tx85v" path="res://asset/room_page/set.png" id="13_5o3hq"]
+[ext_resource type="Texture2D" uid="uid://cpkwjaopvu8dd" path="res://asset/room_page/select_board.png" id="14_2ftkj"]
+[ext_resource type="Texture2D" uid="uid://jdhhdrcogbdp" path="res://asset/room_page/select_frame.png" id="15_ny2il"]
+[ext_resource type="FontFile" uid="uid://ny4ugfut738i" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Bold.ttf" id="16_mc3m6"]
+[ext_resource type="Texture2D" uid="uid://chjgjt3k7qec6" path="res://asset/room_page/Emperor_Caesar.png" id="16_yggoe"]
+[ext_resource type="Texture2D" uid="uid://dtqycbjfh2ri1" path="res://asset/room_page/Qin_Shi_Huang.png" id="17_2ulci"]
+[ext_resource type="Texture2D" uid="uid://bpdtojb5uc1u" path="res://asset/room_page/Emperor_Caesar_dis.png" id="18_2ftkj"]
+[ext_resource type="Texture2D" uid="uid://c5akthc7hravv" path="res://asset/room_page/King_Ashoka.png" id="18_kk8bn"]
+[ext_resource type="Texture2D" uid="uid://csj86pwo722lr" path="res://asset/room_page/King_Ramesses.png" id="19_mc3m6"]
+[ext_resource type="Texture2D" uid="uid://doacaepc3k862" path="res://asset/room_page/Qin_Shi_Huang_dis.png" id="20_ny2il"]
+[ext_resource type="Texture2D" uid="uid://mapbe3fmghru" path="res://asset/room_page/red.png" id="20_spkk5"]
+[ext_resource type="Texture2D" uid="uid://bnm5w7bxuc1rs" path="res://asset/room_page/frame.png" id="21_yggoe"]
+[ext_resource type="Texture2D" uid="uid://etwiwisd88k0" path="res://asset/room_page/num.png" id="22_2ulci"]
+[ext_resource type="Texture2D" uid="uid://uypuqubxbhqs" path="res://asset/room_page/King_Ashoka_dis.png" id="22_gjarb"]
+[ext_resource type="Texture2D" uid="uid://dew5gr23m0kct" path="res://asset/room_page/King_Ramesses_dis.png" id="24_5o3hq"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://Scripts/texture_buttom.gd" id="25_2ftkj"]
+[ext_resource type="Texture2D" uid="uid://0q0d65uq5u0v" path="res://asset/room_page/cross.png" id="25_ny2il"]
 
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_mbine"]
-load_path = "res://.godot/imported/backgound1.png-80059ff4dd6bfbf4a381b4fbe7b96a27.ctex"
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_spkk5"]
+texture = ExtResource("3_jxwrd")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fr46g"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
-bg_color = Color(1, 1, 1, 0.635294)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1wmww"]
+texture = ExtResource("13_5o3hq")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mpvv"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_ftego"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mbine"]
 bg_color = Color(1, 1, 1, 0.470588)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsht4"]
-content_margin_left = 10.0
-content_margin_right = 10.0
-bg_color = Color(1, 1, 1, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gkney"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
 border_width_left = 2
 border_width_top = 2
 border_width_right = 2
 border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
+border_color = Color(0.02, 0.02, 0.02, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[sub_resource type="SpriteFrames" id="SpriteFrames_wr33d"]
-animations = [{
-"frames": [{
-"duration": 1.0,
-"texture": ExtResource("11_g8lox")
-}, {
-"duration": 1.0,
-"texture": ExtResource("12_l7phd")
-}, {
-"duration": 1.0,
-"texture": ExtResource("13_wln2e")
-}, {
-"duration": 1.0,
-"texture": ExtResource("14_d1178")
-}, {
-"duration": 1.0,
-"texture": ExtResource("15_i1qrk")
-}, {
-"duration": 1.0,
-"texture": ExtResource("16_vyypc")
-}, {
-"duration": 1.0,
-"texture": ExtResource("17_yx0md")
-}, {
-"duration": 1.0,
-"texture": ExtResource("18_qws5h")
-}, {
-"duration": 1.0,
-"texture": ExtResource("19_ofcxw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("20_lmc4h")
-}, {
-"duration": 1.0,
-"texture": ExtResource("21_7st1y")
-}, {
-"duration": 1.0,
-"texture": ExtResource("22_11lbu")
-}, {
-"duration": 1.0,
-"texture": ExtResource("23_6flb4")
-}, {
-"duration": 1.0,
-"texture": ExtResource("24_sqkxf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("25_0gu0x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("26_kkway")
-}, {
-"duration": 1.0,
-"texture": ExtResource("27_g5lr7")
-}, {
-"duration": 1.0,
-"texture": ExtResource("28_1a3us")
-}, {
-"duration": 1.0,
-"texture": ExtResource("29_xs0gy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("30_kow0m")
-}, {
-"duration": 1.0,
-"texture": ExtResource("31_d28t1")
-}, {
-"duration": 1.0,
-"texture": ExtResource("32_tfe48")
-}, {
-"duration": 1.0,
-"texture": ExtResource("33_ebg3k")
-}, {
-"duration": 1.0,
-"texture": ExtResource("34_00mkt")
-}, {
-"duration": 1.0,
-"texture": ExtResource("35_cet3b")
-}, {
-"duration": 1.0,
-"texture": ExtResource("36_3867x")
-}, {
-"duration": 1.0,
-"texture": ExtResource("37_5piv8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("38_5iq8l")
-}, {
-"duration": 1.0,
-"texture": ExtResource("39_nq7m0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("40_kr34a")
-}, {
-"duration": 1.0,
-"texture": ExtResource("41_4ncsy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("42_arqvr")
-}, {
-"duration": 1.0,
-"texture": ExtResource("43_wcugg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("44_6llcq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("45_87lqs")
-}, {
-"duration": 1.0,
-"texture": ExtResource("46_rqlkh")
-}, {
-"duration": 1.0,
-"texture": ExtResource("47_33gmy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("48_y3svv")
-}, {
-"duration": 1.0,
-"texture": ExtResource("49_2rx2t")
-}, {
-"duration": 1.0,
-"texture": ExtResource("50_w5gyg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("51_46332")
-}, {
-"duration": 1.0,
-"texture": ExtResource("52_jr82c")
-}, {
-"duration": 1.0,
-"texture": ExtResource("53_7ld0e")
-}, {
-"duration": 1.0,
-"texture": ExtResource("54_btcg2")
-}, {
-"duration": 1.0,
-"texture": ExtResource("55_a0rvb")
-}, {
-"duration": 1.0,
-"texture": ExtResource("56_bxk13")
-}, {
-"duration": 1.0,
-"texture": ExtResource("57_dfjlw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("58_w2g4v")
-}, {
-"duration": 1.0,
-"texture": ExtResource("59_8gblo")
-}, {
-"duration": 1.0,
-"texture": ExtResource("60_qm8ur")
-}, {
-"duration": 1.0,
-"texture": ExtResource("61_4tard")
-}, {
-"duration": 1.0,
-"texture": ExtResource("62_flrq5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("63_2cb1f")
-}, {
-"duration": 1.0,
-"texture": ExtResource("64_erfgq")
-}, {
-"duration": 1.0,
-"texture": ExtResource("65_cwxv5")
-}, {
-"duration": 1.0,
-"texture": ExtResource("66_tpu5r")
-}, {
-"duration": 1.0,
-"texture": ExtResource("67_korvw")
-}, {
-"duration": 1.0,
-"texture": ExtResource("68_u3xb0")
-}, {
-"duration": 1.0,
-"texture": ExtResource("69_7p3m8")
-}, {
-"duration": 1.0,
-"texture": ExtResource("70_xwukg")
-}, {
-"duration": 1.0,
-"texture": ExtResource("71_q4sk3")
-}, {
-"duration": 1.0,
-"texture": ExtResource("72_rypuy")
-}, {
-"duration": 1.0,
-"texture": ExtResource("73_dav1s")
-}, {
-"duration": 1.0,
-"texture": ExtResource("74_yj2ga")
-}, {
-"duration": 1.0,
-"texture": ExtResource("75_huj7d")
-}, {
-"duration": 1.0,
-"texture": ExtResource("76_fwsac")
-}, {
-"duration": 1.0,
-"texture": ExtResource("77_o4vst")
-}, {
-"duration": 1.0,
-"texture": ExtResource("78_yxxlf")
-}, {
-"duration": 1.0,
-"texture": ExtResource("79_aux8l")
-}],
-"loop": false,
-"name": &"war_time",
-"speed": 23.0
-}]
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lsht4"]
+content_margin_left = 8.0
+content_margin_top = 5.0
+bg_color = Color(1, 1, 1, 0.588235)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
-[node name="Room" type="Node2D"]
-script = ExtResource("1_mbine")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gjarb"]
+texture = ExtResource("14_2ftkj")
 
-[node name="backgound" type="TextureRect" parent="."]
-offset_right = 1920.0
-offset_bottom = 1080.0
-texture = SubResource("CompressedTexture2D_mbine")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5o3hq"]
+texture = ExtResource("15_ny2il")
 
-[node name="avatar_bg_box" type="TextureRect" parent="."]
+[node name="Room" type="Control"]
+layout_mode = 3
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_right = 1920.0
-offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("2_lsht4")
+script = ExtResource("1_0rr4o")
+
+[node name="backgound" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_qtoah")
 
 [node name="MyPlayerPanel" type="PanelContainer" parent="."]
-custom_minimum_size = Vector2(400, 200)
-offset_left = 1335.0
-offset_top = 158.0
-offset_right = 1735.0
-offset_bottom = 358.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_fr46g")
+custom_minimum_size = Vector2(400, 250)
+layout_mode = 0
+offset_left = 483.0
+offset_top = -384.0
+offset_right = 883.0
+offset_bottom = -134.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_spkk5")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MyPlayerPanel"]
+[node name="Control" type="Control" parent="MyPlayerPanel"]
 layout_mode = 2
 
-[node name="UsernameLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="MyPlayerPanel/Control"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+offset_left = 81.0
+offset_top = 46.0
+offset_right = 271.0
+offset_bottom = 198.0
+
+[node name="UsernameLabel" type="Label" parent="MyPlayerPanel/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("5_3j2fx")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
 text = "UsernameLabel"
 
-[node name="TitleLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="MyPlayerPanel/Control/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("5_3j2fx")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
 text = "TitleLabel"
 
-[node name="StatusLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+[node name="StatusLabel" type="Label" parent="MyPlayerPanel/Control/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("5_3j2fx")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
 text = "StatusLabel"
 
-[node name="PositionLabel" type="Label" parent="MyPlayerPanel/VBoxContainer"]
+[node name="PositionLabel" type="Label" parent="MyPlayerPanel/Control/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("5_3j2fx")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 25
 text = "PositionLabel"
 
 [node name="RoomInfo" type="Control" parent="."]
-layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+layout_mode = 1
+anchors_preset = 0
+
+[node name="infobg" type="TextureRect" parent="RoomInfo"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.5
+offset_top = -510.0
+offset_right = 135.5
+offset_bottom = -395.0
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(135.5, 57.5)
+texture = ExtResource("3_w68ji")
+
+[node name="infobg2" type="TextureRect" parent="RoomInfo"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -400.0
+offset_right = -79.0
+offset_bottom = -285.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(135.5, 57.5)
+texture = ExtResource("3_w68ji")
+
+[node name="infobg3" type="TextureRect" parent="RoomInfo"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -135.5
+offset_top = -400.0
+offset_right = 135.5
+offset_bottom = -285.0
+grow_horizontal = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(135.5, 57.5)
+texture = ExtResource("3_w68ji")
+
+[node name="infobg4" type="TextureRect" parent="RoomInfo"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = 80.0
+offset_top = -400.0
+offset_right = 351.0
+offset_bottom = -285.0
+grow_horizontal = 2
+scale = Vector2(0.8, 0.8)
+pivot_offset = Vector2(135.5, 57.5)
+texture = ExtResource("3_w68ji")
+
+[node name="infoicon" type="TextureRect" parent="RoomInfo"]
+layout_mode = 0
+offset_left = -76.0
+offset_top = -475.0
+offset_right = -36.0
+offset_bottom = -435.0
+texture = ExtResource("4_23wr2")
+
+[node name="infoicon2" type="TextureRect" parent="RoomInfo"]
+layout_mode = 0
+offset_left = -304.0
+offset_top = -363.0
+offset_right = -264.0
+offset_bottom = -323.0
+texture = ExtResource("5_dynfe")
+
+[node name="infoicon3" type="TextureRect" parent="RoomInfo"]
+layout_mode = 0
+offset_left = -79.0
+offset_top = -361.0
+offset_right = -39.0
+offset_bottom = -321.0
+texture = ExtResource("6_vfrn5")
+
+[node name="infoicon4" type="TextureRect" parent="RoomInfo"]
+layout_mode = 0
+offset_left = 130.0
+offset_top = -359.0
+offset_right = 170.0
+offset_bottom = -319.0
+texture = ExtResource("7_katsu")
 
 [node name="RoomLabel" type="Label" parent="RoomInfo"]
 layout_mode = 0
-offset_left = 637.0
-offset_top = 113.0
-offset_right = 1049.0
-offset_bottom = 176.0
+offset_left = -4.0
+offset_top = -472.0
+offset_right = 23.0
+offset_bottom = -433.0
+theme = ExtResource("5_3j2fx")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
-text = "Room:"
+theme_override_font_sizes/font_size = 30
+text = "R"
 horizontal_alignment = 1
 
 [node name="ModeLabel" type="Label" parent="RoomInfo"]
 layout_mode = 0
-offset_left = 576.0
-offset_top = 177.0
-offset_right = 1115.0
-offset_bottom = 225.0
+offset_left = -264.0
+offset_top = -360.0
+offset_right = -189.0
+offset_bottom = -327.0
+theme = ExtResource("5_3j2fx")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-text = "ModeLabel"
+theme_override_font_sizes/font_size = 25
+text = "mode"
 horizontal_alignment = 1
 
 [node name="PlayerCountLabel" type="Label" parent="RoomInfo"]
 layout_mode = 0
-offset_left = 575.0
-offset_top = 223.0
-offset_right = 1117.0
-offset_bottom = 271.0
+offset_left = -20.0
+offset_top = -360.0
+offset_right = 42.0
+offset_bottom = -321.0
+theme = ExtResource("5_3j2fx")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-text = "PlayerNum"
+theme_override_font_sizes/font_size = 25
+text = "num"
 horizontal_alignment = 1
 
 [node name="RoomStatusLabel" type="Label" parent="RoomInfo"]
 layout_mode = 0
-offset_left = 573.0
-offset_top = 271.0
-offset_right = 1115.0
-offset_bottom = 319.0
+offset_left = 186.0
+offset_top = -360.0
+offset_right = 270.0
+offset_bottom = -327.0
+theme = ExtResource("5_3j2fx")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
-text = "RoomStatus"
+theme_override_font_sizes/font_size = 25
+text = "status"
 horizontal_alignment = 1
 
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -900.0
+offset_top = -456.5
+offset_right = -273.0
+offset_bottom = 456.5
+grow_vertical = 2
+scale = Vector2(0.85, 0.85)
+texture = ExtResource("9_vfrn5")
+
 [node name="PlayerListContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
 anchors_preset = -1
 anchor_left = 0.132
 anchor_top = -0.075
 anchor_right = 0.132
 anchor_bottom = -0.075
-offset_left = 572.0
-offset_top = 338.0
-offset_right = 1113.0
-offset_bottom = 858.0
+offset_left = -842.0
+offset_top = -251.0
+offset_right = -561.0
+offset_bottom = 169.0
 
 [node name="start_button" type="Button" parent="."]
-offset_left = 1347.0
-offset_top = 841.0
-offset_right = 1507.0
-offset_bottom = 907.0
-text = "start game"
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -80.0
+offset_top = 120.0
+offset_right = 80.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(80, 33)
+theme = ExtResource("10_katsu")
+theme_override_font_sizes/font_size = 28
+text = "Ready"
+script = ExtResource("13_0tws2")
 
 [node name="leave_room" type="Button" parent="."]
-offset_left = 1573.0
-offset_top = 845.0
-offset_right = 1731.0
-offset_bottom = 908.0
-text = "leave
+layout_mode = 0
+offset_left = -696.0
+offset_top = 345.0
+offset_right = -538.0
+offset_bottom = 408.0
+pivot_offset = Vector2(79, 31.5)
+theme = ExtResource("10_katsu")
+text = "Leave
 "
+script = ExtResource("13_0tws2")
+
+[node name="PanelContainer" type="PanelContainer" parent="."]
+layout_mode = 0
+offset_left = 422.0
+offset_top = -94.0
+offset_right = 922.0
+offset_bottom = 386.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_1wmww")
 
 [node name="TabContainer" type="TabContainer" parent="."]
-custom_minimum_size = Vector2(400, 400)
-offset_left = 1338.0
-offset_top = 385.0
-offset_right = 1738.0
-offset_bottom = 785.0
-theme_override_styles/panel = SubResource("StyleBoxFlat_6mpvv")
-current_tab = 1
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 0
+offset_left = 489.0
+offset_top = -59.0
+offset_right = 789.0
+offset_bottom = 334.0
+theme = ExtResource("5_3j2fx")
+theme_override_styles/panel = SubResource("StyleBoxEmpty_ftego")
+current_tab = 0
 
 [node name="Chat" type="TabBar" parent="TabContainer"]
-visible = false
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 metadata/_tab_index = 0
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Chat"]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -168.0
+offset_top = -125.5
+offset_right = 132.0
+offset_bottom = 125.5
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/separation = 20
 
 [node name="chat_display" type="RichTextLabel" parent="TabContainer/Chat/VBoxContainer"]
-custom_minimum_size = Vector2(380, 200)
+custom_minimum_size = Vector2(300, 200)
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 theme_override_colors/default_color = Color(0, 0, 0, 1)
 theme_override_styles/normal = SubResource("StyleBoxFlat_mbine")
 
@@ -502,32 +390,43 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_mbine")
 layout_mode = 2
 
 [node name="chat_input" type="TextEdit" parent="TabContainer/Chat/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(330, 0)
+custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme = ExtResource("5_3j2fx")
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/caret_background_color = Color(0, 0, 0, 1)
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 16
 theme_override_styles/normal = SubResource("StyleBoxFlat_lsht4")
+theme_override_styles/focus = SubResource("StyleBoxFlat_lsht4")
+theme_override_styles/read_only = SubResource("StyleBoxFlat_lsht4")
 
 [node name="send_chat" type="Button" parent="TabContainer/Chat/VBoxContainer/HBoxContainer"]
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 text = "send"
 
 [node name="Settings" type="TabBar" parent="TabContainer"]
+visible = false
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 metadata/_tab_index = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings"]
+visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -16.0
-offset_right = 16.0
-offset_bottom = 80.0
+offset_left = -166.0
+offset_top = 84.0
+offset_right = 134.0
+offset_bottom = 222.0
 grow_horizontal = 2
 
 [node name="MaxPlayersOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
-custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 
 [node name="ModeOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2
@@ -545,78 +444,258 @@ size_flags_horizontal = 4
 [node name="apply_settings_button" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-text = "apply"
+theme = ExtResource("5_3j2fx")
+text = "Apply"
 
 [node name="cancel_settings_button" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
 custom_minimum_size = Vector2(100, 30)
 layout_mode = 2
-text = "cancel"
+theme = ExtResource("5_3j2fx")
+text = "Cancel"
 
 [node name="toggle_password" type="Button" parent="TabContainer/Settings/VBoxContainer/HBoxContainer"]
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 
 [node name="LeaderPopup" type="PopupPanel" parent="."]
-position = Vector2i(650, 223)
-size = Vector2i(400, 400)
-theme_override_styles/panel = SubResource("StyleBoxFlat_gkney")
+initial_position = 1
+size = Vector2i(600, 900)
+theme_override_styles/panel = SubResource("StyleBoxTexture_gjarb")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="LeaderPopup"]
-offset_left = 10.0
-offset_top = 10.0
-offset_right = 390.0
-offset_bottom = 390.0
-theme_override_constants/separation = 30
+[node name="Control" type="Control" parent="LeaderPopup"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 600.0
+offset_bottom = 900.0
 
-[node name="selectLeader" type="Label" parent="LeaderPopup/VBoxContainer"]
+[node name="Label" type="Label" parent="LeaderPopup/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -79.0
+offset_top = -350.0
+offset_right = 79.0
+offset_bottom = -285.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(79, 32.5)
+theme = ExtResource("5_3j2fx")
+theme_override_font_sizes/font_size = 50
+text = "Leader"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeaderPopup/Control"]
+layout_mode = 0
+offset_left = 109.0
+offset_top = 191.0
+offset_right = 229.0
+offset_bottom = 695.0
+theme_override_constants/separation = 5
+
+[node name="PanelContainer" type="PanelContainer" parent="LeaderPopup/Control/VBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-theme_override_font_sizes/font_size = 25
-text = "Select Leader"
-horizontal_alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_5o3hq")
 
-[node name="HBoxContainer" type="HBoxContainer" parent="LeaderPopup/VBoxContainer"]
+[node name="PanelContainer2" type="PanelContainer" parent="LeaderPopup/Control/VBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
+theme_override_styles/panel = SubResource("StyleBoxTexture_5o3hq")
 
-[node name="leader1" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer"]
+[node name="PanelContainer3" type="PanelContainer" parent="LeaderPopup/Control/VBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-texture_normal = ExtResource("4_4gp0m")
-texture_disabled = ExtResource("4_phao3")
+theme_override_styles/panel = SubResource("StyleBoxTexture_5o3hq")
 
-[node name="leader2" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer"]
+[node name="PanelContainer4" type="PanelContainer" parent="LeaderPopup/Control/VBoxContainer"]
+custom_minimum_size = Vector2(120, 120)
 layout_mode = 2
-texture_normal = ExtResource("5_phao3")
-texture_disabled = ExtResource("6_ilpkg")
+theme_override_styles/panel = SubResource("StyleBoxTexture_5o3hq")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="LeaderPopup/VBoxContainer"]
+[node name="VBoxContainer2" type="VBoxContainer" parent="LeaderPopup/Control"]
+layout_mode = 0
+offset_left = 247.0
+offset_top = 212.0
+offset_right = 470.0
+offset_bottom = 658.0
+theme_override_constants/separation = 70
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeaderPopup/Control/VBoxContainer2"]
 layout_mode = 2
-theme_override_constants/separation = 20
-alignment = 1
 
-[node name="leader3" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer2"]
+[node name="Label" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer"]
 layout_mode = 2
-texture_normal = ExtResource("6_ojh4s")
-texture_disabled = ExtResource("8_jghof")
+theme = ExtResource("5_3j2fx")
+theme_override_fonts/font = ExtResource("16_mc3m6")
+theme_override_font_sizes/font_size = 23
+text = "Emperor Caesar"
 
-[node name="leader4" type="TextureButton" parent="LeaderPopup/VBoxContainer/HBoxContainer2"]
+[node name="Label2" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer"]
 layout_mode = 2
-texture_normal = ExtResource("4_6mpvv")
-texture_disabled = ExtResource("10_wph6n")
+theme = ExtResource("5_3j2fx")
+theme_override_font_sizes/font_size = 17
+text = "Greate Roman Emperor"
 
-[node name="war" type="Button" parent="."]
-offset_left = 206.0
-offset_top = 175.0
-offset_right = 318.0
-offset_bottom = 230.0
-text = "war"
+[node name="VBoxContainer2" type="VBoxContainer" parent="LeaderPopup/Control/VBoxContainer2"]
+layout_mode = 2
 
-[node name="war_animation" type="AnimatedSprite2D" parent="."]
-visible = false
-position = Vector2(960, 540)
-sprite_frames = SubResource("SpriteFrames_wr33d")
-animation = &"war_time"
+[node name="Label" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("5_3j2fx")
+theme_override_fonts/font = ExtResource("16_mc3m6")
+theme_override_font_sizes/font_size = 23
+text = "Qin Shi Huang"
 
-[node name="war_music" type="AudioStreamPlayer2D" parent="war_animation"]
-stream = ExtResource("80_l7phd")
+[node name="Label2" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer2"]
+layout_mode = 2
+theme = ExtResource("5_3j2fx")
+theme_override_font_sizes/font_size = 17
+text = "Greate Chines Emperor"
 
-[connection signal="pressed" from="war" to="." method="_on_war_pressed"]
+[node name="VBoxContainer3" type="VBoxContainer" parent="LeaderPopup/Control/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer3"]
+layout_mode = 2
+theme = ExtResource("5_3j2fx")
+theme_override_fonts/font = ExtResource("16_mc3m6")
+theme_override_font_sizes/font_size = 23
+text = "King Ashoka"
+
+[node name="Label2" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer3"]
+layout_mode = 2
+theme = ExtResource("5_3j2fx")
+theme_override_font_sizes/font_size = 17
+text = "The Greate King"
+
+[node name="VBoxContainer4" type="VBoxContainer" parent="LeaderPopup/Control/VBoxContainer2"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer4"]
+layout_mode = 2
+theme = ExtResource("5_3j2fx")
+theme_override_fonts/font = ExtResource("16_mc3m6")
+theme_override_font_sizes/font_size = 23
+text = "King Ramesses"
+
+[node name="Label2" type="Label" parent="LeaderPopup/Control/VBoxContainer2/VBoxContainer4"]
+layout_mode = 2
+theme = ExtResource("5_3j2fx")
+theme_override_font_sizes/font_size = 17
+text = "The Greate Pharaoh"
+
+[node name="leader1" type="TextureButton" parent="LeaderPopup/Control"]
+layout_mode = 0
+offset_left = 118.0
+offset_top = 197.0
+offset_right = 218.0
+offset_bottom = 297.0
+pivot_offset = Vector2(50, 50)
+texture_normal = ExtResource("16_yggoe")
+texture_disabled = ExtResource("18_2ftkj")
+script = ExtResource("25_2ftkj")
+
+[node name="leader2" type="TextureButton" parent="LeaderPopup/Control"]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 323.0
+offset_right = 219.0
+offset_bottom = 423.0
+pivot_offset = Vector2(50, 50)
+texture_normal = ExtResource("17_2ulci")
+texture_disabled = ExtResource("20_ny2il")
+script = ExtResource("25_2ftkj")
+
+[node name="leader3" type="TextureButton" parent="LeaderPopup/Control"]
+layout_mode = 0
+offset_left = 120.0
+offset_top = 447.0
+offset_right = 220.0
+offset_bottom = 547.0
+pivot_offset = Vector2(50, 50)
+texture_normal = ExtResource("18_kk8bn")
+texture_disabled = ExtResource("22_gjarb")
+script = ExtResource("25_2ftkj")
+
+[node name="leader4" type="TextureButton" parent="LeaderPopup/Control"]
+layout_mode = 0
+offset_left = 119.0
+offset_top = 574.0
+offset_right = 219.0
+offset_bottom = 674.0
+pivot_offset = Vector2(50, 50)
+texture_normal = ExtResource("19_mc3m6")
+texture_disabled = ExtResource("24_5o3hq")
+script = ExtResource("25_2ftkj")
+
+[node name="close_leader_popup" type="TextureButton" parent="LeaderPopup/Control"]
+layout_mode = 0
+offset_left = 458.0
+offset_top = 65.0
+offset_right = 501.0
+offset_bottom = 109.0
+pivot_offset = Vector2(21.5, 21.5)
+texture_normal = ExtResource("25_ny2il")
+script = ExtResource("25_2ftkj")
+
+[node name="select_leader_info" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="color" type="TextureRect" parent="select_leader_info"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(60, 60)
+texture = ExtResource("20_spkk5")
+
+[node name="frame" type="TextureRect" parent="select_leader_info"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -60.0
+offset_right = 60.0
+offset_bottom = 60.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(60, 60)
+texture = ExtResource("21_yggoe")
+
+[node name="avatar" type="TextureButton" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -52.0
+offset_right = 51.0
+offset_bottom = 48.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(60, 60)
+texture_normal = ExtResource("22_2ulci")
+texture_disabled = ExtResource("22_2ulci")
+script = ExtResource("25_2ftkj")
+
+[connection signal="pressed" from="LeaderPopup/Control/close_leader_popup" to="." method="_on_close_leader_popup_pressed"]

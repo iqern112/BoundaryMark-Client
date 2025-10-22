@@ -1,68 +1,93 @@
-[gd_scene load_steps=4 format=3 uid="uid://dqilwtad600qb"]
+[gd_scene load_steps=7 format=3 uid="uid://dqilwtad600qb"]
 
-[ext_resource type="Texture2D" uid="uid://cxbo3i5jvx8ml" path="res://asset/question_mark.png" id="1_fx8nl"]
+[ext_resource type="Texture2D" uid="uid://di621qfo7bcr7" path="res://asset/room_page/brown.png" id="1_xvhvq"]
+[ext_resource type="Texture2D" uid="uid://1h6b7kjxxd7p" path="res://asset/room_page/shape_tag.png" id="2_gocgk"]
+[ext_resource type="Texture2D" uid="uid://bnm5w7bxuc1rs" path="res://asset/room_page/frame.png" id="2_qf218"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="3_ves5h"]
+[ext_resource type="Texture2D" uid="uid://etwiwisd88k0" path="res://asset/room_page/num.png" id="3_xvhvq"]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_6mpvv"]
-content_margin_left = 10.0
-content_margin_top = 10.0
-content_margin_right = 10.0
-content_margin_bottom = 10.0
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xvhvq"]
+texture = ExtResource("2_gocgk")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gkney"]
-bg_color = Color(1, 1, 1, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0, 0, 0, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[node name="player_template" type="PanelContainer"]
-custom_minimum_size = Vector2(0, 50)
-theme_override_styles/panel = SubResource("StyleBoxEmpty_6mpvv")
+[node name="player_template" type="Control"]
+custom_minimum_size = Vector2(480, 120)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 480.0
+offset_bottom = 120.0
+scale = Vector2(0.8, 0.8)
 
 [node name="HBoxContainer" type="HBoxContainer" parent="."]
 layout_mode = 2
-theme_override_constants/separation = 30
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 465.0
+offset_bottom = 110.0
+theme_override_constants/separation = 5
 
-[node name="AvatarTextureButton" type="TextureButton" parent="HBoxContainer"]
+[node name="Control" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 2
-texture_normal = ExtResource("1_fx8nl")
+
+[node name="color" type="TextureRect" parent="HBoxContainer/Control"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_xvhvq")
+
+[node name="frame" type="TextureRect" parent="HBoxContainer/Control"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_qf218")
+
+[node name="leader" type="TextureRect" parent="HBoxContainer/Control"]
+layout_mode = 0
+offset_left = 7.25
+offset_top = 6.25
+offset_right = 127.25
+offset_bottom = 126.25
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("3_xvhvq")
 
 [node name="Panel" type="Panel" parent="HBoxContainer"]
-custom_minimum_size = Vector2(400, 0)
+custom_minimum_size = Vector2(350, 0)
 layout_mode = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_gkney")
+theme_override_styles/panel = SubResource("StyleBoxTexture_xvhvq")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer/Panel"]
+[node name="UsernameLabel" type="Label" parent="HBoxContainer/Panel"]
 layout_mode = 2
-offset_left = 30.0
-offset_right = 376.0
-offset_bottom = 100.0
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="UsernameLabel" type="Label" parent="HBoxContainer/Panel/VBoxContainer"]
-layout_mode = 2
+offset_left = 55.0
+offset_top = 17.0
+offset_right = 141.0
+offset_bottom = 50.0
+theme = ExtResource("3_ves5h")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
-text = "UsernameLabel"
+text = "name"
 
-[node name="HBoxContainer" type="HBoxContainer" parent="HBoxContainer/Panel/VBoxContainer"]
+[node name="TitleLabel" type="Label" parent="HBoxContainer/Panel"]
 layout_mode = 2
-
-[node name="TitleLabel" type="Label" parent="HBoxContainer/Panel/VBoxContainer/HBoxContainer"]
-custom_minimum_size = Vector2(180, 0)
-layout_mode = 2
+offset_left = 57.0
+offset_top = 49.0
+offset_right = 136.0
+offset_bottom = 82.0
+theme = ExtResource("3_ves5h")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
-text = "TitleLabel"
+text = "title"
 
-[node name="StatusLabel" type="Label" parent="HBoxContainer/Panel/VBoxContainer/HBoxContainer"]
+[node name="StatusLabel" type="Label" parent="HBoxContainer/Panel"]
 layout_mode = 2
+offset_left = 173.0
+offset_top = 49.0
+offset_right = 279.0
+offset_bottom = 82.0
+theme = ExtResource("3_ves5h")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
-text = "StatusLabel"
+text = "status"
