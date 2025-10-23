@@ -1,6 +1,7 @@
-res://main.tscn
+res://scenes/log_info.tscn
 res://Scenes/theme/basic_theme.tres
 res://Scripts/game.gd
+res://main.tscn
 res://scenes/auth_page.tscn
 res://scenes/login_page.tscn
 res://scenes/register_page.tscn
@@ -10,11 +11,11 @@ res://Scenes/game.tscn
 res://scenes/game_panel.tscn
 res://scenes/golden.tscn
 res://scenes/land.tscn
-res://scenes/log_info.tscn
 res://scenes/card_land.tscn
 res://scenes/box.tscn
 res://scenes/end_game.tscn
 res://scenes/player_template.tscn
 res://scenes/player_board.tscn
-res://scenes/box.gd
-res://data/all_in_box.gd
+res://Scenes/leave_sure.tscn
+res://Scripts/box.gd
+res://Scripts/leave_sure.gd

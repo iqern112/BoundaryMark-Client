@@ -1,20 +1,19 @@
-[gd_scene load_steps=6 format=3 uid="uid://clttmarphjog6"]
+[gd_scene load_steps=4 format=3 uid="uid://clttmarphjog6"]
 
 [ext_resource type="Texture2D" uid="uid://cmi8hmb16d06e" path="res://asset/game_page/box_in.png" id="1_c2ln5"]
-[ext_resource type="Script" uid="uid://c3o7d3k7s4h48" path="res://scenes/box.gd" id="1_telwu"]
 [ext_resource type="Texture2D" uid="uid://co6rngs2qedur" path="res://asset/game_page/black.png" id="2_c2ln5"]
 [ext_resource type="Texture2D" uid="uid://wujq8eonys8m" path="res://asset/game_page/victory.png" id="3_c2ln5"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_brpd5"]
-
-[node name="box" type="PopupPanel"]
-initial_position = 1
-size = Vector2i(810, 480)
-visible = true
-theme_override_styles/panel = SubResource("StyleBoxTexture_brpd5")
-script = ExtResource("1_telwu")
+[node name="box" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 555.0
+offset_top = 300.0
+offset_right = 1365.0
+offset_bottom = 780.0
 
 [node name="box" type="TextureRect" parent="."]
+layout_mode = 0
 offset_right = 810.0
 offset_bottom = 480.0
 texture = ExtResource("1_c2ln5")
@@ -154,5 +153,3 @@ texture_normal = ExtResource("3_c2ln5")
 [node name="war3" type="TextureButton" parent="box/VBoxContainer2/row4"]
 layout_mode = 2
 texture_normal = ExtResource("3_c2ln5")
-
-[connection signal="popup_hide" from="." to="." method="_on_popup_hide"]

@@ -15,6 +15,7 @@ const card_land = "res://Scenes/card_land.tscn"
 const card_token = "res://Scenes/card_token.tscn"
 const box_scenes = "res://Scenes/box.tscn"
 const ingot = "res://Scenes/ingot.tscn"
+const leave = "res://Scenes/leave_sure.tscn"
 
 
 var ignore_toggle = true
@@ -618,7 +619,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 	
 	
 	var card_button = land.instantiate()
-	index = index + 1
+	#index = index + 1
 	card_button.get_node("bar").visible = false
 	card_button.get_node("hummer").visible = false
 	card_button.self_modulate = Color(1,1,1,1)
@@ -668,7 +669,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 	card_button.name = str(str(p_id)+"_land_"+str(card_name))
 	card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	card_button.rotation_degrees = rotation_i
-	card_button.z_index = index
+	#card_button.z_index = index
 	#var min = card_button.size / 2 
 	#card_button.pivot_offset = min
 
@@ -882,7 +883,7 @@ func update_land():
 		
 		card_button.disabled = true
 		
-		card_button.z_index = index
+		card_button.z_index = 1
 		#print(player_hand[peer_id])
 		#print(card_button.z_index)
 		#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
@@ -920,6 +921,7 @@ func update_land():
 		card_button.disabled = true
 		player_land[player_key][player_land[player_key].size() + 1] = card_button
 		card_button.position = posi
+		card_button.z_index = 1
 		card_button.get_node("AnimationPlayer").play("build")
 		
 		
@@ -976,9 +978,9 @@ func update_gold():
 						var tween = create_tween()
 						tween.tween_property(card_control, "global_position", posi, 0.5)  # 0.5 วินาที
 						var gold_panel = get_node("/root/main/scene_holder/game/" +str(player_key))
-						
+						card_button.z_index = 2
 						var name = card_button.get_meta("card_name",card_button)
-						index = index+1
+						#index = index+1
 						print("1posi:",posi)
 						if form == str(0):
 							var tween2 = create_tween()
@@ -1007,7 +1009,7 @@ func update_gold():
 						else:
 							card_button.disabled = true
 						card_control.rotation_degrees = 0
-						card_button.z_index = index
+						
 						
 						
 						
@@ -1416,7 +1418,7 @@ func landmark():
 		#card_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวตั้ง
 		card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 		card_button.position = posi
-		card_button.z_index = index
+		card_button.z_index = 1
 		no_finit = 4
 		var min = card_button.size / 2 
 		card_button.pivot_offset = min
@@ -1512,7 +1514,7 @@ func update_hand(peer_id,O_id,card_control):
 		var new_old_discard = old_discard.duplicate()
 		
 		if new_old_discard.size() == 1:
-			pass
+			new_old_discard[0].z_index = 1
 			#new_old_discard[0].mouse_entered.disconnect(_on_player_hover)
 			#new_old_discard[0].mouse_exited.disconnect(_on_player_not_hover)
 			#new_old_discard[0].mouse_entered.disconnect(_on_player_hover_scale)
@@ -1561,9 +1563,17 @@ func update_token(state):
 	
 	
 	var tween = create_tween()
+	var tween3 = create_tween()
+	token_button.z_index = 2
+	var button = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/box")
+	
+	#button.texture_normal = load(texture_path1)
 	tween.tween_property(token_button, "global_position", posi, 1.5)  # 0.5 วินาที
-	tween.tween_property(token_button, "scale", Vector2(0,0), 1.5)  # 0.5 วินาที
+	tween3.tween_property(token_button, "scale", Vector2(0,0), 1.5)  # 0.5 วินาที
 	await tween.finished
+	await tween3.finished
+	
+	#button.texture_normal = load(texture_path1)
 	
 	if no == 4:
 		token_name = token_button.get_meta("card_name",token_button)
@@ -1649,7 +1659,7 @@ func out_hand(peer_id,O_id,no):
 	tween.tween_property(card_control, "global_position", discard_slot, 0.5)  # 0.5 วินาที
 	
 	print("aaaa:",card_button)
-	card_button.z_index = 0
+	
 	player_hand[peer_id]["%s"%type].erase(no)
 	update_hand(peer_id,O_id,card_control)
 	card_button = get_node("/root/main/scene_holder/game/cards/"+str(peer_id)+"_"+str(no))
@@ -1733,6 +1743,7 @@ func _on_player_hover(card_button: TextureButton):
 		_size = card_button.size
 		
 	elif type == "token":
+		var what = card_button.get_meta("what",card_button)
 		var card_name = card_button.get_meta("card_name",card_button)
 		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
 		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
@@ -1744,7 +1755,13 @@ func _on_player_hover(card_button: TextureButton):
 		ability_text.text = str(ability)
 		description_text.text = str(description)
 		_size = card_button.size
-		posi = card_button.global_position
+		if str(what) == "box":
+			
+			print("box")
+			posi = card_button.get_screen_position()
+		else:
+			posi = card_button.global_position
+		
 		rotation_card = card_button.rotation_degrees
 		
 	elif type == "leader":
@@ -1763,6 +1780,7 @@ func _on_player_hover(card_button: TextureButton):
 		_size = card_button.size
 	elif type == "war":
 		var card_name = "war"
+		var what = card_button.get_meta("what",card_button)
 		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
 		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
 		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
@@ -1772,7 +1790,13 @@ func _on_player_hover(card_button: TextureButton):
 		log_name.text = str(card_name_new)
 		ability_text.text = str(ability)
 		description_text.text = str(description)
-		posi = card_button.global_position
+		if str(what) == "box":
+			
+			print("box")
+			posi = card_button.get_screen_position()
+		else:
+			posi = card_button.global_position
+		
 		rotation_card = card_button.rotation_degrees
 		_size = card_button.size
 		
@@ -1797,12 +1821,18 @@ func _on_player_hover(card_button: TextureButton):
 		description_text.text = str(description)
 		if str(what) == "gold":
 			posi = card_button.global_position
+		elif str(what) == "box":
+			
+			print("box")
+			posi = card_button.get_screen_position()
 		else:
 			posi = card_button.get_parent().global_position
 		rotation_card = card_button.get_parent().rotation_degrees
-	await get_tree().process_frame
+	#await get_tree().process_frame
 	var size_info = new_log_info_panel.get_node("VBoxContainer").size
-	new_log_info_panel.size = Vector2(size_info.x+100,size_info.y+128)
+	#new_log_info_panel.size = Vector2(size_info.x+100,size_info.y+128)
+	#await get_tree().process_frame
+	#new_log_info_panel.reset_size()
 	var log_size = new_log_info_panel.size
 	var screen_size = get_viewport().get_visible_rect().size
 	print("roto:",rotation_card)
@@ -1901,6 +1931,7 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 				h_con.add_child(token_button)
 				h_con.move_child(token_button, idx)
 				token_button.z_as_relative = true
+				token_button.set_meta("what","box")
 				count = (count + 1)%4
 				if count == 0:
 					count = 1
@@ -1956,10 +1987,15 @@ func _on_timer_timeout() -> void:
 
 
 func _on_leave_pressed() -> void:
-	var data = {
 	
-	"room_id": room_id
-	
-	}
-	ws_manager.send_message("leave_room", data)
-	main_node._load_scene("lobby")
+	var game =  get_node("/root/main/scene_holder/game")
+	var leave_sure = preload(leave)
+	var leave_sure_new = leave_sure.instantiate()
+	game.add_child(leave_sure_new)
+	#var data = {
+	#
+	#"room_id": room_id
+	#
+	#}
+	#ws_manager.send_message("leave_room", data)
+	#main_node._load_scene("lobby")

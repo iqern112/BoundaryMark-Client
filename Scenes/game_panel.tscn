@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dmyf4y3ugp2wv"]
+[gd_scene load_steps=21 format=3 uid="uid://dmyf4y3ugp2wv"]
 
 [ext_resource type="Texture2D" uid="uid://t51t18wkm88k" path="res://asset/game_page/drum.png" id="1_nphug"]
 [ext_resource type="Texture2D" uid="uid://utf3ocoy6sw8" path="res://asset/game_page/card_panel.png" id="2_07x2p"]
@@ -66,9 +66,13 @@ tracks/1/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_nphug"]
+resource_name = "bos_s"
+
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jqrd7"]
 _data = {
 &"RESET": SubResource("Animation_b4jcv"),
+&"bos_s": SubResource("Animation_nphug"),
 &"fade_out": SubResource("Animation_itsu0")
 }
 
@@ -525,6 +529,42 @@ scale = Vector2(0.7, 0.7)
 texture = ExtResource("7_akkqk")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer2/Panel5/box/tick"]
+libraries = {
+&"": SubResource("AnimationLibrary_jqrd7")
+}
+
+[node name="box2" type="TextureButton" parent="HBoxContainer2/Panel5"]
+visible = false
+layout_mode = 0
+offset_left = 7.0
+offset_top = 13.0
+offset_right = 105.0
+offset_bottom = 90.0
+toggle_mode = true
+texture_normal = ExtResource("4_nphug")
+texture_pressed = ExtResource("5_07x2p")
+
+[node name="tick" type="TextureRect" parent="HBoxContainer2/Panel5/box2"]
+visible = false
+z_index = 200
+layout_mode = 0
+offset_left = 32.0
+offset_top = -67.0
+offset_right = 152.0
+offset_bottom = 53.0
+pivot_offset = Vector2(36.815, 180)
+texture = ExtResource("6_alops")
+
+[node name="Control" type="TextureRect" parent="HBoxContainer2/Panel5/box2/tick"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = 30.0
+offset_right = 113.0
+offset_bottom = 110.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("7_akkqk")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer2/Panel5/box2/tick"]
 libraries = {
 &"": SubResource("AnimationLibrary_jqrd7")
 }

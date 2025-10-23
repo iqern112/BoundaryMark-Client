@@ -299,7 +299,6 @@ _data = {
 }
 
 [node name="card_land" type="TextureButton"]
-z_as_relative = false
 y_sort_enabled = true
 offset_right = 110.0
 offset_bottom = 110.0

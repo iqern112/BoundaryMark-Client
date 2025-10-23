@@ -377,16 +377,15 @@ texture_normal = ExtResource("5_2gnni")
 [node name="Timer" type="Timer" parent="."]
 
 [node name="leader_info" type="Control" parent="."]
-z_index = 3
 layout_mode = 3
 anchors_preset = 0
 
 [node name="log" type="Control" parent="."]
 z_index = 4096
-layout_mode = 3
 anchors_preset = 0
 
 [node name="box" type="Control" parent="."]
+z_index = 100
 anchors_preset = 0
 
 [node name="time_set" type="Control" parent="."]

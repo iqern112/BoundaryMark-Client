@@ -1,14 +1,14 @@
 TextureRect
+Control
+HBoxContainer
+Button
 PopupPanel
 PopupMenu
-Control
 TextureButton
 Panel
 Label
 VBoxContainer
-HBoxContainer
 Node
 PanelContainer
 Node2D
 AnimationPlayer
-Button
