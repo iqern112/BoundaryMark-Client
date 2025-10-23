@@ -38,6 +38,9 @@ tracks/1/keys = {
 "values": [false]
 }
 
+[sub_resource type="Animation" id="Animation_nphug"]
+resource_name = "bos_s"
+
 [sub_resource type="Animation" id="Animation_itsu0"]
 resource_name = "fade_out"
 length = 2.0
@@ -65,9 +68,6 @@ tracks/1/keys = {
 "update": 1,
 "values": [false]
 }
-
-[sub_resource type="Animation" id="Animation_nphug"]
-resource_name = "bos_s"
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jqrd7"]
 _data = {

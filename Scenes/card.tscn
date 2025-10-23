@@ -1,8 +1,9 @@
-[gd_scene load_steps=11 format=3 uid="uid://bxr2kl863b4jx"]
+[gd_scene load_steps=12 format=3 uid="uid://bxr2kl863b4jx"]
 
 [ext_resource type="Texture2D" uid="uid://b6cthhmvovwy2" path="res://asset/black_card.png" id="1_0qqmn"]
 [ext_resource type="Texture2D" uid="uid://cisvol24tkky7" path="res://asset/for_build/41.png" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://djp1elb531yhc" path="res://asset/for_build/40.png" id="3_eumee"]
+[ext_resource type="AudioStream" uid="uid://bthgr5obiwldj" path="res://asset/sfx/h1.mp3" id="4_kg30u"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qqmn"]
 bg_color = Color(1, 0.285786, 0.556523, 1)
@@ -97,6 +98,18 @@ tracks/6/keys = {
 "update": 0,
 "values": [Vector2(0, 0)]
 }
+tracks/7/type = "value"
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/path = NodePath("card/AudioStreamPlayer2D:playing")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_e6po8"]
 resource_name = "build"
@@ -172,6 +185,18 @@ tracks/5/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("card/AudioStreamPlayer2D:playing")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0.62, 0.8, 0.98),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, true]
 }
 
 [sub_resource type="Animation" id="Animation_bnspj"]
@@ -275,3 +300,8 @@ root_node = NodePath("../..")
 libraries = {
 &"": SubResource("AnimationLibrary_brehn")
 }
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="card"]
+stream = ExtResource("4_kg30u")
+volume_db = 15.0
+bus = &"SFX"

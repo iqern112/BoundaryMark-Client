@@ -1,17 +1,24 @@
-[gd_scene load_steps=4 format=3 uid="uid://d0fsotibdhogp"]
+[gd_scene load_steps=5 format=3 uid="uid://d0fsotibdhogp"]
 
-[ext_resource type="Texture2D" uid="uid://cpkwjaopvu8dd" path="res://asset/room_page/select_board.png" id="1_fln83"]
-[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="2_uwdrl"]
-[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://Scenes/theme/basic_theme.tres" id="3_0py74"]
+[ext_resource type="Texture2D" uid="uid://dk5ysp50lnild" path="res://asset/game_page/score_board.png" id="1_5pifh"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="2_uwdrl"]
+[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="3_0py74"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="4_5pifh"]
 
-[node name="end_game" type="TextureRect"]
+[node name="end_game" type="Control"]
 z_index = 4096
 custom_minimum_size = Vector2(0, 50)
-offset_left = 540.5
-offset_top = 80.0
-offset_right = 1379.5
-offset_bottom = 1000.0
-texture = ExtResource("1_fln83")
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 14.0
+offset_right = 1934.0
+offset_bottom = 1080.0
+texture = ExtResource("1_5pifh")
 
 [node name="Label" type="Label" parent="."]
 layout_mode = 1
@@ -21,9 +28,9 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -224.5
-offset_top = -380.0
+offset_top = -420.0
 offset_right = 224.5
-offset_bottom = -266.0
+offset_bottom = -306.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("2_uwdrl")
@@ -35,17 +42,26 @@ text = "Socre Board"
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 179.0
-offset_top = 215.0
-offset_right = -91.0
-offset_bottom = 319.0
+offset_left = 739.0
+offset_top = 250.0
+offset_right = -708.0
+offset_bottom = 388.0
 grow_horizontal = 2
 
 [node name="lobby" type="Button" parent="."]
-layout_mode = 0
-offset_left = 340.0
-offset_top = 674.0
-offset_right = 497.0
-offset_bottom = 733.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -78.5
+offset_top = 260.0
+offset_right = 78.5
+offset_bottom = 319.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(78.5, 29.5)
 theme = ExtResource("3_0py74")
 text = "Room"
+script = ExtResource("4_5pifh")

@@ -1,10 +1,10 @@
 [gd_scene load_steps=3 format=3 uid="uid://bvyuh0pwht30a"]
 
-[ext_resource type="Texture2D" uid="uid://dmhtloxm2hkw5" path="res://asset/tab/5.png" id="1_r7npd"]
-[ext_resource type="Texture2D" uid="uid://c0my3ogp54kgc" path="res://asset/tab/4.png" id="2_7cmdo"]
+[ext_resource type="Texture2D" uid="uid://dhthja3jsn6xs" path="res://asset/game_page/eye_open.png" id="1_e13lj"]
+[ext_resource type="Texture2D" uid="uid://crjqdjb8lcgwf" path="res://asset/game_page/eye_cloase.png" id="2_c8we3"]
 
 [node name="moew_click" type="TextureButton"]
 offset_right = 47.0
 offset_bottom = 45.0
-texture_normal = ExtResource("1_r7npd")
-texture_disabled = ExtResource("2_7cmdo")
+texture_normal = ExtResource("1_e13lj")
+texture_disabled = ExtResource("2_c8we3")

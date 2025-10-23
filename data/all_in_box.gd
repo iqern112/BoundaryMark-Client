@@ -135,5 +135,5 @@ const WONDER_INFO = {
 	"Lighthouse": ["Lighthouse of Pharos (Alexandria)", "Gain +2 points for each Blue card you own.", "The Lighthouse of Pharos, one of the Seven Wonders of the Ancient World, guided sailors safely into Alexandria’s harbor with its towering structure and beacon."]
 }
 const war = {#name , ability, description
-	"war" : ["war", "Value 1/2. Used to complete a Wonder when total = 1.", "Basic building material."],
+	"war" : ["Victory Token", "It is worth 3 victory points at the end of the game.", "Obtained when winning a battle"],
 }

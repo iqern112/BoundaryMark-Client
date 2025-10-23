@@ -1,7 +1,5 @@
-extends Control
+extends PopupPanel
 @onready var main_node = get_node("/root/main")
-
-
 
 func _on_yes_pressed() -> void:
 	var game = get_node("/root/main/scene_holder/game")
@@ -15,9 +13,7 @@ func _on_yes_pressed() -> void:
 	main_node._load_scene("lobby")
 
 
+
 func _on_no_pressed() -> void:
-	var game = get_node("/root/main/scene_holder/game")
-	
-	var leave = get_node("/root/main/scene_holder/game/LeaveSure")
-		
-	leave.queue_free()
+	$".".hide()
+	$"../leave".show()

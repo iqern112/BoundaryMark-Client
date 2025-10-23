@@ -9,7 +9,7 @@ const log_info = "res://Scenes/log_info.tscn"
 const count_deck = "res://Scenes/count_deck.tscn"
 const moew_click = "res://Scenes/moew_click.tscn"
 const end_game = "res://Scenes/end_game.tscn"
-const player_board = "res://Scenes/player_board.tscn"
+const player_board = "res://Scenes/player_score.tscn"
 const card_scenes = "res://Scenes/card.tscn"
 const card_land = "res://Scenes/card_land.tscn"
 const card_token = "res://Scenes/card_token.tscn"
@@ -292,36 +292,33 @@ func result_end_game():
 			
 			var panel_player_board = preload(player_board)
 			var new_panel_player_board = panel_player_board.instantiate()
-			var p_socre = VBoxContainer.new()
+			#var p_socre = VBoxContainer.new()
 			new_panel_player_board.name = player_key
 			end_game_panel.add_child(new_panel_player_board)
-			var user_name = new_panel_player_board.get_node("HBoxContainer/Panel/HBoxContainer/VBoxContainer/UsernameLabel")
-			var avatar = new_panel_player_board.get_node("HBoxContainer/AvatarTextureButton")
+			var user_name = new_panel_player_board.get_node("HBoxContainer/Panel/UsernameLabel")
+			var avatar = new_panel_player_board.get_node("HBoxContainer/Control")
 			var color = avatar.get_node("color")
 			var frame = avatar.get_node("frame")
 			var leader = avatar.get_node("leader")
-			var title = new_panel_player_board.get_node("HBoxContainer/Panel/HBoxContainer/VBoxContainer/TitleLabel")
-			var toltal = new_panel_player_board.get_node("HBoxContainer/Panel/HBoxContainer/VBoxContainer2/toltal")
-			var order_nation = new_panel_player_board.get_node("HBoxContainer/Panel/HBoxContainer/VBoxContainer2/order_nation")
-		
-			
-			
+			var title = new_panel_player_board.get_node("HBoxContainer/Panel/TitleLabel")
+			var toltal = new_panel_player_board.get_node("HBoxContainer/Panel/score")
+			var order_nation = new_panel_player_board.get_node("HBoxContainer/Panel/ranking")
+
 			if !all_info_p_card["players"][player_key].has("p_socre"):
 				all_info_p_card["players"][player_key]["p_socre"] = {"toltal": 0}
-				
-				
-			user_name.text = "Player:"+str(player_key).left(4)
+
+			user_name.text = str(player_key).left(4)
 			
-			title.text = "Title:"+str(all_info_p_card["players"][player_key]["code"])
-			toltal.text = "Toltal:"+str(all_info_p_card["players"][player_key]["p_socre"]["toltal"])
-			order_nation.text = "SUM:"+str(all_info_p_card["players"][player_key]["score"])
+			title.text = str(all_info_p_card["players"][player_key]["code"])
+			toltal.text = "score: "+str(all_info_p_card["players"][player_key]["p_socre"]["toltal"])
+			order_nation.text = "ranking: "+str(all_info_p_card["players"][player_key]["score"])
 			
 			var texture_path = card_texture_path + "room_page/" + str(all_info_p_card["players"][player_key]["leader"])+".png"
 			var color_path = card_texture_path + "room_page/" + str(all_info_p_card["players"][player_key]["color"])+ ".png"
 			leader.texture = load(texture_path)
 			color.texture = load(color_path)
-			
-						
+
+
 func super_result_end_game():
 	var end_game_panel = get_node("/root/main/scene_holder/game/end_game/HBoxContainer")
 	for player_key in all_info_p_card.players:
@@ -783,7 +780,9 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	card_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวนอน
 	card_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวตั้ง
 	card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	
+	if not card_button.pressed.is_connected(func(): Sfx.play("draw_card")):
+		card_button.pressed.connect(func(): Sfx.play("draw_card"),-10.0)
+
 	card_button.rotation_degrees = rotation_i
 	card_button.disabled = true
 	var min = card_button.size / 2 
@@ -1281,11 +1280,16 @@ func token_status():
 			token_num = 0
 
 func update_score_war():
-	$war_animation.visible = true
-	$war_animation.play("war_time")
-	$war_animation/war_music.play()
-	await $war_animation.animation_finished
-	$war_animation.visible = false
+	#$war_animation.visible = true
+	#$war_animation.play("war_time")
+	#$war_animation/war_music.play()
+	#await $war_animation.animation_finished
+	#$war_animation.visible = false
+	$nofy/Label.text = "War Time"
+	$nofy.visible = true
+	$nofy/war.play()
+	await get_tree().create_timer(4).timeout
+	$nofy.visible = false
 	for player_key in all_info_p_card.players:
 		
 		if all_info_p_card["players"][player_key].has("player_warScore"):
@@ -1815,7 +1819,7 @@ func _on_player_hover(card_button: TextureButton):
 		var description = all_in_box.CARDS_INFO[card_name][2]
 		log_name.text = str(card_name_new)
 		if (card_name == "asset_3" || card_name == "science_3"):
-			ability_text.text = str(ability) + "(ใช้ได้อีก "+str(left)+"+)"
+			ability_text.text = str(ability) + "(Can Use "+str(left)+" Time)"
 		else:
 			ability_text.text = str(ability)
 		description_text.text = str(description)
@@ -1987,15 +1991,5 @@ func _on_timer_timeout() -> void:
 
 
 func _on_leave_pressed() -> void:
-	
-	var game =  get_node("/root/main/scene_holder/game")
-	var leave_sure = preload(leave)
-	var leave_sure_new = leave_sure.instantiate()
-	game.add_child(leave_sure_new)
-	#var data = {
-	#
-	#"room_id": room_id
-	#
-	#}
-	#ws_manager.send_message("leave_room", data)
-	#main_node._load_scene("lobby")
+	$leave_panel.popup()
+	$leave.hide()
