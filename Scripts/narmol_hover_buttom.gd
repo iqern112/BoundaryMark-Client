@@ -2,8 +2,8 @@
 extends Button
 
 # ===== เสียง (ต้องมี Autoload ชื่อ Sfx และตั้ง cache ใน Sfx.gd แล้ว) =====
-@export var click_sound: String = "ui_click"
-@export var hover_sound: String = "ui_hover"
+#@export var click_sound: String = "click"
+#@export var hover_sound: String = "hover"
 
 # ===== แอนิเมชันขยายตอนโฮเวอร์ =====
 @export var hover_scale: Vector2 = Vector2(1.1, 1.1)
@@ -41,16 +41,15 @@ func _on_mouse_exited() -> void:
 
 func _on_focus_entered() -> void:
 	# รองรับโฟกัสจากคีย์บอร์ด/จอย ให้ฟีลเดียวกับ hover
-	if hover_sound != "":
-		Sfx.play(hover_sound, -5.0)
+	#if hover_sound != "":
+		#Sfx.play(hover_sound, -5.0)
 	_play_scale_tween(hover_scale)
 
 func _on_focus_exited() -> void:
 	_play_scale_tween(_base_scale, true)
 
 func _on_pressed() -> void:
-	if click_sound != "":
-		Sfx.play(click_sound, -10.0)
+	Sfx.play("click", -6.0)
 	# ถ้าอยากให้เด้งกลับไวตอนกด ให้ปลดคอมเมนต์สองบรรทัดนี้
 	# _play_scale_tween(_base_scale, true)
 

@@ -22,10 +22,10 @@ const CARDS_INFO = {#name , ability, description
 }
 
 const LEADER_INFO = { #name , ability, description
-	"King_Ashoka" : ["Emperor Ashoka the Great","When you get 1 green token, draw 1 card.","Indian Maurya ruler (268–232 BCE) who expanded the empire and promoted Buddhism after the Kalinga War."],
+	"King_Ashoka" : ["Emperor Ashoka the Great","When you draw 2 blue cards, draw 1 card.","Indian Maurya ruler (268–232 BCE) who expanded the empire and promoted Buddhism after the Kalinga War."],
 	"Qin_Shi_Huang" : ["Qin Shi Huang","When you create 1 Wonder, draw 1 card.","First Emperor of China (221–210 BCE), unified China, standardized laws, and built the first Great Wall."],
 	"Emperor_Caesar" : ["Julius Caesar","attack with a power that is 2 Combat Values ​​higher than your opponent, you will receive 1 Victory Coin.","Roman general and statesman (100–44 BCE), expanded Rome through conquest and paved the way for the empire."],
-	"King_Ramesses" : ["Pharaoh Ramesses","When you draw 2 blue cards, draw 1 card.","Egyptian ruler (1279–1213 BCE), famed for military campaigns and monumental temples like Abu Simbel."]
+	"King_Ramesses" : ["Pharaoh Ramesses","When you get 1 green token, draw 1 card.","Egyptian ruler (1279–1213 BCE), famed for military campaigns and monumental temples like Abu Simbel."]
 }
 
 const TOKEN_INFO = { #name , ability, description
@@ -75,9 +75,9 @@ const TOKEN_INFO = { #name , ability, description
 		"Symbolizes religion and spiritual influence in society."
 	],
 	"grand_design": [
-	"Grand Design",
-	"At the end of the game, if you have 1 token, gain 4 points. If you have 2 tokens, gain 12 points.",
-	"Represents visionary planning and monumental achievements when fully realized."
+		"Grand Design",
+		"At the end of the game, if you have 1 token, gain 4 points. If you have 2 tokens, gain 12 points.",
+		"Represents visionary planning and monumental achievements when fully realized."
 	],
 	"scholarly_pursuit": [
 		"Scholarly Pursuit",

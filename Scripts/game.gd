@@ -602,6 +602,8 @@ func create_token_buttons(i,staus):
 		tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path1))
 		token_button.mouse_entered.connect(_on_player_hover.bind(token_button))
 		token_button.mouse_exited.connect(_on_player_not_hover.bind(token_button))
+		if not token_button.pressed.is_connected(func(): Sfx.play("draw_card")):
+			token_button.pressed.connect(func(): Sfx.play("draw_card",-20.0))
 		
 
 
@@ -1417,6 +1419,8 @@ func landmark():
 		card_button.set_meta("type","plus")
 		card_button.set_meta("value",0)
 		card_button.set_meta("no",0)
+		if not card_button.pressed.is_connected(func(): Sfx.play("ui_click")):
+			card_button.pressed.connect(func(): Sfx.play("ui_click",-10.0))
 		card_button.name = str(str(player_key)+"_plus")
 		#card_button.custom_minimum_size = Vector2(100, 159)  # กำหนดขนาดปุ่มการ์ด
 		#card_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวนอน
@@ -1571,12 +1575,14 @@ func update_token(state):
 	var tween3 = create_tween()
 	token_button.z_index = 2
 	var button = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/box")
-	
+	var anima = button.get_node("tick/AnimationPlayer")
 	#button.texture_normal = load(texture_path1)
-	tween.tween_property(token_button, "global_position", posi, 1.5)  # 0.5 วินาที
-	tween3.tween_property(token_button, "scale", Vector2(0,0), 1.5)  # 0.5 วินาที
+	anima.play("bos_s")
+	tween.tween_property(token_button, "global_position", posi, 0.5)  # 0.5 วินาที
+	tween3.tween_property(token_button, "scale", Vector2(0.4,0.4), 0.5)  # 0.5 วินาที
 	await tween.finished
-	await tween3.finished
+	await tween3.finished  
+	anima.play("close_b")
 	
 	#button.texture_normal = load(texture_path1)
 	
@@ -1906,13 +1912,13 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 			print("❌❌❌p:",p)
 			print("❌❌❌player_key:",player_key)
 			var button = get_node("/root/main/scene_holder/game/" +str(p)+"/HBoxContainer2/Panel5/box")
-			Sfx.play("box_open")
+			Sfx.play("box_open", -10.0)
 			button.button_pressed = false
 			
 			
 	ignore_toggle = true
 	if toggled_on:
-		Sfx.play("box_open")
+		Sfx.play("box_open", -10.0)
 		var box_s = preload(box_scenes)
 		var pop_box = box_s.instantiate()
 		box.add_child(pop_box)
@@ -1955,6 +1961,8 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 			var texture_path = card_texture_path + "token/victory.png"
 			old_war.set_meta("type","war")
 			old_war.texture_normal = load(texture_path)
+			var min = old_war.size / 2 
+			old_war.pivot_offset = min
 			old_war.mouse_entered.connect(_on_player_hover_scale.bind(old_war))
 			old_war.mouse_exited.connect(_on_player_hover_not_scale.bind(old_war))
 			old_war.mouse_entered.connect(_on_player_hover.bind(old_war))

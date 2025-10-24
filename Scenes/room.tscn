@@ -357,9 +357,10 @@ offset_right = 789.0
 offset_bottom = 334.0
 theme = ExtResource("5_3j2fx")
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ftego")
-current_tab = 0
+current_tab = 1
 
 [node name="Chat" type="TabBar" parent="TabContainer"]
+visible = false
 layout_mode = 2
 theme = ExtResource("5_3j2fx")
 metadata/_tab_index = 0
@@ -407,7 +408,6 @@ theme = ExtResource("5_3j2fx")
 text = "send"
 
 [node name="Settings" type="TabBar" parent="TabContainer"]
-visible = false
 layout_mode = 2
 theme = ExtResource("5_3j2fx")
 metadata/_tab_index = 1
@@ -426,6 +426,7 @@ grow_horizontal = 2
 
 [node name="add_bot" type="Button" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 text = "Add bot"
 
 [node name="MaxPlayersOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
@@ -438,8 +439,22 @@ layout_mode = 2
 [node name="StatusOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2
 
+[node name="turn_time" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
+layout_mode = 2
+selected = 0
+item_count = 4
+popup/item_0/text = "5"
+popup/item_0/id = 0
+popup/item_1/text = "10"
+popup/item_1/id = 1
+popup/item_2/text = "20"
+popup/item_2/id = 2
+popup/item_3/text = "30"
+popup/item_3/id = 3
+
 [node name="password_input" type="LineEdit" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("5_3j2fx")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2
@@ -703,4 +718,5 @@ texture_disabled = ExtResource("22_2ulci")
 script = ExtResource("25_2ftkj")
 
 [connection signal="pressed" from="TabContainer/Settings/VBoxContainer/add_bot" to="." method="_on_add_bot_pressed"]
+[connection signal="item_selected" from="TabContainer/Settings/VBoxContainer/turn_time" to="." method="_on_turn_time_item_selected"]
 [connection signal="pressed" from="LeaderPopup/Control/close_leader_popup" to="." method="_on_close_leader_popup_pressed"]

@@ -22,10 +22,12 @@ extends Control
 @onready var password_input: LineEdit = $TabContainer/Settings/VBoxContainer/password_input
 @onready var RoomStatusLabel: Label = $RoomInfo/RoomStatusLabel
 @onready var toggle_password_visibility_button: Button = $TabContainer/Settings/VBoxContainer/HBoxContainer/toggle_password
+@onready var t_time_opp: OptionButton = $TabContainer/Settings/VBoxContainer/turn_time
 @onready var noautoclose_popup = get_node("/root/main/noautoclose_popup")
 @onready var autoclose_popup = get_node("/root/main/autoclose_popup")
 @onready var leader_popup: PopupPanel = $LeaderPopup
 @onready var main_node = get_node("/root/main")
+
 @onready var buttons := [
 	$LeaderPopup/Control/leader1,
 	$LeaderPopup/Control/leader2,
@@ -48,7 +50,9 @@ var current_password: String = ""
 var original_max_players: int = 0
 var original_mode: String = "Repeatable"
 var original_status: String = "Public"
+var original_t_time: int = 5
 var my_leader_avatar: String = ""  # ตัวแปรเก็บ leader ปัจจุบันของผู้เล่น
+var turn_time: int = 5
 
 
 func _ready():
@@ -153,6 +157,7 @@ func update_room_ui(room_state: Dictionary):
 	original_max_players = int(room_state.get("max_players", 2))
 	original_mode = str(room_state.get("mode", "Repeatable"))
 	original_status = str(room_state.get("status", "Public"))
+	original_t_time = int(room_state.get("turn_time",5))
 	
 	room_id = str(room_state["room_id"])
 	room_label.text = room_id
@@ -169,6 +174,9 @@ func update_room_ui(room_state: Dictionary):
 	var status_index = get_item_index_by_text(status_option, original_status.strip_edges())
 	status_option.select(status_index)
 	status_option.queue_redraw()
+	var t_time = get_item_index_by_text(t_time_opp, str(original_t_time).strip_edges())
+	t_time_opp.select(t_time)
+	t_time_opp.queue_redraw()
 
 	password_input.visible = (status_option.text == "Private")
 	if password_input.visible:
@@ -274,6 +282,9 @@ func _on_cancel_settings_pressed():
 	var status_index = get_item_index_by_text(status_option, original_status.strip_edges())
 	status_option.select(status_index)
 	status_option.queue_redraw()
+	var t_time = get_item_index_by_text(t_time_opp, str(original_t_time).strip_edges())
+	t_time_opp.select(t_time)
+	t_time_opp.queue_redraw()
 	
 	_on_status_option_changed(status_index)
 	
@@ -339,6 +350,7 @@ func _on_apply_settings_pressed():
 		"max_players": new_max,
 		"mode": new_mode,
 		"status": new_status,
+		"t_time": turn_time
 	}
 
 	if new_status == "Private":
@@ -405,3 +417,7 @@ func _on_add_bot_pressed() -> void:
 	ws_manager.send_message("add-bot", {
 		"room_id": room_id
 	})
+
+
+func _on_turn_time_item_selected(index: int) -> void:
+	turn_time = [5,10,20,30][index]

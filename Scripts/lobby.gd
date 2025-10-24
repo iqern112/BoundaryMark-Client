@@ -25,6 +25,7 @@ extends Control
 @onready var username_input: LineEdit = $ChangeUsernamePopup/VBoxContainer/UsernameInput
 @onready var confirm_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/ConfirmButton
 @onready var cancel_username_button: Button = $ChangeUsernamePopup/VBoxContainer/HBoxContainer/CancelButton
+@onready var time_t: OptionButton = $create_room/Control/VBoxContainer/turn_time
 const ROOM_TEMPLATE = preload("res://scenes/room_template.tscn")
 const LEADER_TEMPLATE = preload("res://scenes/leaderboard_lobby.tscn")
 const ICON_SOLDIER   = preload("res://asset/lobby_page/ranking1.png")
@@ -40,6 +41,7 @@ var selected_status: String = "Public"
 var my_room_id: String = ""
 var my_uid: String = ""
 var pending_room_id: String = ""
+var turn_time: int = 5
 
 func _ready() -> void:
 	# ตรวจสอบว่า node ไม่เป็น null
@@ -323,7 +325,7 @@ func _on_create_pressed() -> void:
 		"max_players": max_player_in_room,
 		"mode": selected_mode,
 		"status": selected_status,
-		"turn_time": 5,
+		"t_time": turn_time,
 		"extra_time": 10
 	}
 
@@ -382,3 +384,8 @@ func _on_leader_select_pressed() -> void:
 func _on_close_leader_pressed() -> void:
 	$LeaderboardPanel.hide()
 	$leader_select.show()
+
+
+func _on_turn_time_item_selected(index: int) -> void:
+	turn_time = [5,10,20,30][index]
+	print(turn_time)
