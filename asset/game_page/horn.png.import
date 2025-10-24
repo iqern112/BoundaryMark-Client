@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://n2s3t41c7dmn"
-path="res://.godot/imported/notify.png-ea5fde5b76058b8e8697646c68c7e1e3.ctex"
+uid="uid://bg08svpsud8gc"
+path="res://.godot/imported/horn.png-283d72420d9697ea6218736c192d6d76.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/game_page/notify.png"
-dest_files=["res://.godot/imported/notify.png-ea5fde5b76058b8e8697646c68c7e1e3.ctex"]
+source_file="res://asset/game_page/horn.png"
+dest_files=["res://.godot/imported/horn.png-283d72420d9697ea6218736c192d6d76.ctex"]
 
 [params]
 

@@ -29,8 +29,8 @@ func _ready() -> void:
 
 func _on_mouse_entered() -> void:
 	# เล่นเสียง hover
-	if hover_sound != "":
-		Sfx.play(hover_sound, -2.0)
+	#if hover_sound != "":
+		#Sfx.play(hover_sound, -2.0)
 	# ขยาย
 	_play_scale_tween(hover_scale)
 
@@ -41,7 +41,7 @@ func _on_mouse_exited() -> void:
 func _on_focus_entered() -> void:
 	# รองรับโฟกัสจากคีย์บอร์ด/จอย ให้ฟีลเดียวกับ hover
 	if hover_sound != "":
-		Sfx.play(hover_sound, -2.0)
+		Sfx.play(hover_sound, -10.0)
 	_play_scale_tween(hover_scale)
 
 func _on_focus_exited() -> void:
@@ -49,7 +49,7 @@ func _on_focus_exited() -> void:
 
 func _on_pressed() -> void:
 	if click_sound != "":
-		Sfx.play(click_sound)
+		Sfx.play(click_sound, -10.0)
 	# ถ้าอยากให้เด้งกลับไวตอนกด ให้ปลดคอมเมนต์สองบรรทัดนี้
 	# _play_scale_tween(_base_scale, true)
 

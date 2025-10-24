@@ -398,3 +398,10 @@ func display_chat_message(chat_data: Dictionary):
 
 func _on_close_leader_popup_pressed() -> void:
 	leader_popup.hide()
+
+
+func _on_add_bot_pressed() -> void:
+	var ws_manager = get_node("/root/main/ws_manager")
+	ws_manager.send_message("add-bot", {
+		"room_id": room_id
+	})

@@ -4,7 +4,8 @@ extends Node
 var cache := {
 	"ui_click": preload("res://asset/sfx/ui_click.mp3"),
 	"ui_hover": preload("res://asset/sfx/ui_hover.mp3"),
-	"draw_card": preload("res://asset/sfx/card-sounds-35956.mp3")
+	"draw_card": preload("res://asset/sfx/card-sounds-35956.mp3"),
+	"box_open": preload("res://asset/sfx/door-opening-397990.mp3")
 }
 
 # ตั้งค่าพูลลดการ new/delete บ่อยๆ

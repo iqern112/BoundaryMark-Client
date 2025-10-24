@@ -1,7 +1,6 @@
 res://main.tscn
 res://scenes/theme/basic_theme.tres
 res://Scripts/box.gd
-res://Scripts/game.gd
 res://scenes/auth_page.tscn
 res://scenes/login_page.tscn
 res://scenes/register_page.tscn
@@ -16,15 +15,10 @@ res://scenes/card_land.tscn
 res://scenes/box.tscn
 res://scenes/end_game.tscn
 res://scenes/player_template.tscn
-res://scenes/player_board.tscn
-res://Scenes/leave_sure.tscn
-res://scripts/leave_panel.gd
-res://scripts/game.gd
 res://scenes/player_score.tscn
-res://data/all_in_box.gd
-res://scenes/ingot.tscn
 res://scenes/card.tscn
-res://scripts/sfx.gd
-res://scripts/narmol_hover_buttom.gd
 res://scenes/count_deck.tscn
 res://scenes/moew_click.tscn
+res://scenes/ingot.tscn
+res://scripts/game.gd
+res://scripts/sfx.gd

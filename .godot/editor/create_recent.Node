@@ -1,8 +1,8 @@
-AudioStreamPlayer2D
 TextureRect
+Button
+AudioStreamPlayer2D
 Control
 TextureButton
-Button
 PopupPanel
 Panel
 HBoxContainer

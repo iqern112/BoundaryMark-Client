@@ -712,8 +712,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	var texture_path
 	var O_index
 	var card_name
-	
-	
+
 	if status == 1:
 		return
 	var card = preload(card_scenes)
@@ -781,7 +780,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	card_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวตั้ง
 	card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 	if not card_button.pressed.is_connected(func(): Sfx.play("draw_card")):
-		card_button.pressed.connect(func(): Sfx.play("draw_card"),-10.0)
+		card_button.pressed.connect(func(): Sfx.play("draw_card",-20.0))
 
 	card_button.rotation_degrees = rotation_i
 	card_button.disabled = true
@@ -1287,9 +1286,11 @@ func update_score_war():
 	#$war_animation.visible = false
 	$nofy/Label.text = "War Time"
 	$nofy.visible = true
+	$nofy/Panel.visible = true
 	$nofy/war.play()
 	await get_tree().create_timer(4).timeout
 	$nofy.visible = false
+	$nofy/Panel.visible = false
 	for player_key in all_info_p_card.players:
 		
 		if all_info_p_card["players"][player_key].has("player_warScore"):
@@ -1905,12 +1906,13 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 			print("❌❌❌p:",p)
 			print("❌❌❌player_key:",player_key)
 			var button = get_node("/root/main/scene_holder/game/" +str(p)+"/HBoxContainer2/Panel5/box")
-			
+			Sfx.play("box_open")
 			button.button_pressed = false
 			
 			
 	ignore_toggle = true
 	if toggled_on:
+		Sfx.play("box_open")
 		var box_s = preload(box_scenes)
 		var pop_box = box_s.instantiate()
 		box.add_child(pop_box)

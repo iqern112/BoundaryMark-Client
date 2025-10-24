@@ -77,9 +77,10 @@
 [ext_resource type="Texture2D" uid="uid://v8hjy0jrfc2l" path="res://asset/war_animation/frame_67_delay-0.03s.png" id="73_bqsge"]
 [ext_resource type="Texture2D" uid="uid://cpbfxeig5p36a" path="res://asset/war_animation/frame_68_delay-0.11s.png" id="74_k2jov"]
 [ext_resource type="AudioStream" uid="uid://by68g5h0gmb80" path="res://asset/war_music/sword-fight-393849.wav" id="75_osiit"]
-[ext_resource type="Texture2D" uid="uid://n2s3t41c7dmn" path="res://asset/game_page/notify.png" id="78_ckj55"]
 [ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
+[ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/noty.png" id="80_7sqp1"]
 [ext_resource type="FontFile" uid="uid://cvmcw4wi3jnby" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Regular.ttf" id="80_ifeo7"]
+[ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
 [ext_resource type="Texture2D" uid="uid://c2hrdim1wibp7" path="res://asset/auth_page/error_01.png" id="81_qj5kr"]
 [ext_resource type="AudioStream" uid="uid://p1hd7uk7f160" path="res://asset/sfx/mega-horn-398654.mp3" id="82_7sqp1"]
 [ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="82_d5jaa"]
@@ -304,8 +305,6 @@ animations = [{
 "speed": 23.0
 }]
 
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aujhx"]
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8ojv"]
 texture = ExtResource("81_qj5kr")
 
@@ -460,20 +459,25 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_top = 350.0
 offset_right = 1920.0
-offset_bottom = 680.0
+offset_bottom = 1080.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("78_ckj55")
+texture = ExtResource("80_7sqp1")
 
-[node name="Panel" type="Panel" parent="nofy"]
+[node name="Panel" type="TextureRect" parent="nofy"]
 visible = false
 custom_minimum_size = Vector2(1920, 1080)
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-theme_override_styles/panel = SubResource("StyleBoxEmpty_aujhx")
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -1.053
+anchor_bottom = -1.053
+offset_top = 1137.24
+offset_right = 1920.0
+offset_bottom = 2217.24
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("81_gsm33")
 
 [node name="Label" type="Label" parent="nofy"]
 layout_mode = 1
