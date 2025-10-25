@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://d0fsotibdhogp"]
 
 [ext_resource type="Texture2D" uid="uid://dk5ysp50lnild" path="res://asset/game_page/score_board.png" id="1_5pifh"]
-[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="2_uwdrl"]
-[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="3_0py74"]
-[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="4_5pifh"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="2_uwdrl"]
+[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://Scenes/theme/basic_theme.tres" id="3_0py74"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://Scripts/narmol_hover_buttom.gd" id="4_5pifh"]
 
 [node name="end_game" type="Control"]
 z_index = 4096

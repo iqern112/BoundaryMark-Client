@@ -195,12 +195,13 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 		"end_game":
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
-			end_game_show()
+			#end_game_show()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"result_end_game":
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
+			await end_game_show()
 			result_end_game()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
@@ -1093,7 +1094,8 @@ func update(Stage):
 					if card_in_hand_no not in player_hand_key.keys():
 						if Stage == 1:
 							card_control = get_node("/root/main/scene_holder/game/cards/"+str(form)+"_gold")
-							card_button = card_control.get_node("card")
+							if card_control != null:
+								card_button = card_control.get_node("card")
 						else:
 							card_control = get_node("/root/main/scene_holder/game/cards/"+str(form))
 							card_button = card_control.get_node("card")
@@ -1108,7 +1110,8 @@ func update(Stage):
 							card_button.set_meta("card_name",card_in_hand[0])
 							card_button.set_meta("owner",form)
 							card_button.set_meta("type",type)
-							await $cards.add_child(card_button)
+							$cards.add_child(card_control)
+							await card_control.tree_entered
 							var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel3").global_position
 							posi -= Vector2(0,200)
 							card_control.position = posi

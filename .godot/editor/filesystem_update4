@@ -1,5 +1,6 @@
 res://main.tscn
-res://scenes/theme/basic_theme.tres
+res://Scripts/game.gd
+res://Scenes/theme/basic_theme.tres
 res://Scripts/box.gd
 res://scenes/auth_page.tscn
 res://scenes/login_page.tscn
@@ -21,11 +22,3 @@ res://scenes/count_deck.tscn
 res://scenes/moew_click.tscn
 res://scenes/ingot.tscn
 res://scripts/game.gd
-res://scripts/sfx.gd
-res://data/all_in_box.gd
-res://scenes/theme/them2.tres
-res://scripts/room.gd
-res://scripts/lobby.gd
-res://default_bus_layout.tres
-res://scripts/narmol_hover_buttom.gd
-res://scripts/texture_buttom.gd
