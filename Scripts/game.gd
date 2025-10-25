@@ -1101,7 +1101,8 @@ func update(Stage):
 					#var numcard = playerHands_type_key[card_in_hand_no]
 					var card_in_hand = playerHands_type_key[card_in_hand_no].keys()
 					var form = playerHands_type_key[card_in_hand_no][card_in_hand[0]][0]
-					
+					print("❌❌❌ key:",player_hand[player_key])
+					print("❌❌❌ key:",player_hand_key)
 					print("❌❌❌ key:",player_hand_key.keys())
 					if card_in_hand_no not in player_hand_key.keys():
 						if Stage == 1:
