@@ -768,23 +768,22 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 		if O_index == 2:
 			print("not")
 		else:
-			card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
+			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 	elif  num_p == 4:
 		if O_index == 2:
 			print("not")
 		elif O_index == 3:
 			print("not")
 		else:
-			card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
+			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 	else:
-		card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
+		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 	card_button.custom_minimum_size = Vector2(100, 159)  # กำหนดขนาดปุ่มการ์ด
 	card_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวนอน
 	card_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวตั้ง
 	card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-	if not card_button.pressed.is_connected(func(): Sfx.play("draw_card")):
+	if not card_button.is_connected("pressed", Callable(Sfx, "play")):
 		card_button.pressed.connect(func(): Sfx.play("draw_card",-20.0))
-
 	card_button.rotation_degrees = rotation_i
 	card_button.disabled = true
 	var min = card_button.size / 2 
@@ -830,8 +829,13 @@ func update_plus():
 	if player_key == my_player_id:
 		var card_button = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
 		card_button.pressed.disconnect(_on_player_deck_pressed)
+		card_button.pressed.connect(open_and_close.bind(card_button))
+		
 		var panel = preload(player_land_panel_path)
 		var new_panel = panel.instantiate()
+		var close = new_panel.get_node("close")
+		close.set_meta("card_name","plus")
+		close.pressed.connect(open_and_close.bind(close))
 		#new_panel.position = penal_position
 		#new_panel.rotation_degrees = rotation_i
 		new_panel.set_meta("owner",player_key)
@@ -850,7 +854,7 @@ func update_plus():
 		
 		no_finit = 5
 		notdraw = 0
-		card_button.queue_free()
+		#card_button.queue_free()
 
 
 func update_land():
@@ -868,7 +872,8 @@ func update_land():
 		
 		card_button.get_parent().remove_child(card_button)
 		$cards.add_child(card_button)
-		
+		var plus = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
+		plus.queue_free()
 		var cname = card_button.get_meta("card_name",card_button)
 		var land_new = get_node("/root/main/scene_holder/game/land")
 		player_land[player_key][player_land[player_key].size() + 1] = card_button
@@ -995,6 +1000,11 @@ func update_gold():
 							var new_panel = panel.instantiate()
 							new_panel.set_meta("owner",player_key)
 							game.add_child(new_panel)
+							card_button.pressed.disconnect(_on_player_deck_pressed)
+							card_button.pressed.connect(open_and_close.bind(card_button))
+							var close = new_panel.get_node("close")
+							close.set_meta("card_name","gold")
+							close.pressed.connect(open_and_close.bind(close))
 							#new_panel.z_index = index
 							new_panel.visible = true
 							count_glod = 0
@@ -1092,6 +1102,7 @@ func update(Stage):
 					var card_in_hand = playerHands_type_key[card_in_hand_no].keys()
 					var form = playerHands_type_key[card_in_hand_no][card_in_hand[0]][0]
 					
+					print("❌❌❌ key:",player_hand_key.keys())
 					if card_in_hand_no not in player_hand_key.keys():
 						if Stage == 1:
 							card_control = get_node("/root/main/scene_holder/game/cards/"+str(form)+"_gold")
@@ -2006,6 +2017,16 @@ func _on_timer_timeout() -> void:
 	else:
 		$Timer.stop()
 
+func open_and_close(card_button):
+	
+	var c_name = card_button.get_meta("card_name",card_button)
+	var what_the_close
+	if c_name == "plus":
+		what_the_close = get_node("/root/main/scene_holder/game/land")
+		what_the_close.visible = !what_the_close.visible
+	elif c_name == "asset_gold" || c_name == "science_gold" || c_name == "gold":
+		what_the_close = get_node("/root/main/scene_holder/game/golden")
+		what_the_close.visible = !what_the_close.visible
 
 func _on_leave_pressed() -> void:
 	$leave_panel.popup()

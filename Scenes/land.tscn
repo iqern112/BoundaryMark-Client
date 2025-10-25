@@ -59,3 +59,11 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 50
 alignment = 1
+
+[node name="close" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1314.0
+offset_top = 252.252
+offset_right = 1363.0
+offset_bottom = 283.252
+text = "close"
