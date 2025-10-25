@@ -1,6 +1,6 @@
 res://main.tscn
-res://Scripts/game.gd
 res://Scenes/theme/basic_theme.tres
+res://Scripts/game.gd
 res://Scripts/box.gd
 res://scenes/auth_page.tscn
 res://scenes/login_page.tscn
@@ -21,4 +21,3 @@ res://scenes/card.tscn
 res://scenes/count_deck.tscn
 res://scenes/moew_click.tscn
 res://scenes/ingot.tscn
-res://scripts/game.gd

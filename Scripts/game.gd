@@ -829,6 +829,7 @@ func update_plus():
 	
 	if player_key == my_player_id:
 		var card_button = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
+		card_button.pressed.disconnect(_on_player_deck_pressed)
 		var panel = preload(player_land_panel_path)
 		var new_panel = panel.instantiate()
 		#new_panel.position = penal_position
@@ -1111,7 +1112,7 @@ func update(Stage):
 							card_button.set_meta("owner",form)
 							card_button.set_meta("type",type)
 							$cards.add_child(card_control)
-							await card_control.tree_entered
+							#await card_control.tree_entered
 							var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel3").global_position
 							posi -= Vector2(0,200)
 							card_control.position = posi
@@ -1125,7 +1126,8 @@ func update(Stage):
 							var anime = card_button.get_node("AnimationPlayer")
 							if player_key == my_player_id:
 								var gold_node = get_node("/root/main/scene_holder/game/golden")
-								gold_node.queue_free()
+								if gold_node != null:
+									gold_node.queue_free()
 							
 							var texture_path = card_texture_path + card_in_hand[0] + ".png"
 							if gold_cout != 1:
@@ -1134,7 +1136,8 @@ func update(Stage):
 							card_button.texture_normal = load(texture_path)
 							print("❌❌❌❌❌❌❌❌❌:anime:")
 							await anime.animation_finished
-							ingot.queue_free()
+							if ingot != null:
+								ingot.queue_free()
 							#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
 							#black_gold.visible = false
 							card_button.set_meta("card_name",card_in_hand[0])
@@ -1410,7 +1413,8 @@ func landmark():
 		
 		var card_button = TextureButton.new()
 		$cards.add_child(card_button)
-		card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
+		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+		
 		index = index + 1
 		texture_path = card_texture_path + "landmark/build_hammer" + ".png"
 		#card_button.scale = Vector2(0.8,0.8)
@@ -1422,8 +1426,8 @@ func landmark():
 		card_button.set_meta("type","plus")
 		card_button.set_meta("value",0)
 		card_button.set_meta("no",0)
-		if not card_button.pressed.is_connected(func(): Sfx.play("ui_click")):
-			card_button.pressed.connect(func(): Sfx.play("ui_click",-10.0))
+		if not card_button.is_connected("pressed", Callable(Sfx, "play")):
+			card_button.pressed.connect(func(): Sfx.play("ui_click", -10.0))
 		card_button.name = str(str(player_key)+"_plus")
 		#card_button.custom_minimum_size = Vector2(100, 159)  # กำหนดขนาดปุ่มการ์ด
 		#card_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวนอน
