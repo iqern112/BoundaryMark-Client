@@ -1,9 +1,9 @@
 [gd_scene load_steps=5 format=3 uid="uid://d0fsotibdhogp"]
 
 [ext_resource type="Texture2D" uid="uid://dk5ysp50lnild" path="res://asset/game_page/score_board.png" id="1_5pifh"]
-[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="2_uwdrl"]
-[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://Scenes/theme/basic_theme.tres" id="3_0py74"]
-[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://Scripts/narmol_hover_buttom.gd" id="4_5pifh"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="2_uwdrl"]
+[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="3_0py74"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="4_5pifh"]
 
 [node name="end_game" type="Control"]
 z_index = 4096
@@ -15,8 +15,7 @@ offset_bottom = 1080.0
 
 [node name="TextureRect" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 14.0
-offset_right = 1934.0
+offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("1_5pifh")
 
@@ -42,9 +41,9 @@ text = "Socre Board"
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_left = 739.0
+offset_left = 720.0
 offset_top = 250.0
-offset_right = -708.0
+offset_right = -727.0
 offset_bottom = 388.0
 grow_horizontal = 2
 
@@ -55,13 +54,24 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -78.5
+offset_left = -200.0
 offset_top = 260.0
-offset_right = 78.5
+offset_right = -43.0
 offset_bottom = 319.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(78.5, 29.5)
 theme = ExtResource("3_0py74")
 text = "Room"
+script = ExtResource("4_5pifh")
+
+[node name="hide_board" type="Button" parent="."]
+layout_mode = 0
+offset_left = 980.0
+offset_top = 800.0
+offset_right = 1130.0
+offset_bottom = 859.0
+pivot_offset = Vector2(75, 29.5)
+theme = ExtResource("3_0py74")
+text = "Hide Board"
 script = ExtResource("4_5pifh")

@@ -1,14 +1,14 @@
 [gd_scene load_steps=12 format=3 uid="uid://ckjp0eafeul8m"]
 
-[ext_resource type="Script" uid="uid://dpxkuo8c34dcv" path="res://Scripts/register_page.gd" id="1_xtx6w"]
+[ext_resource type="Script" uid="uid://dpxkuo8c34dcv" path="res://scripts/register_page.gd" id="1_xtx6w"]
 [ext_resource type="Texture2D" uid="uid://d07b7u3so1pyi" path="res://asset/auth_page/auth_bg02.png" id="2_0gi60"]
 [ext_resource type="Texture2D" uid="uid://chvw1t5bx0wop" path="res://asset/auth_page/iron_panel1.png" id="3_nyej0"]
 [ext_resource type="Texture2D" uid="uid://dqnto2i14l5mt" path="res://asset/auth_page/mid_tag.png" id="4_pwdwa"]
 [ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="5_fotso"]
 [ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="6_ml7k3"]
 [ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="7_wkp6q"]
-[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://Scripts/texture_buttom.gd" id="8_ml7k3"]
-[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://Scripts/narmol_hover_buttom.gd" id="9_wkp6q"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="8_ml7k3"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="9_wkp6q"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gi60"]
 bg_color = Color(1, 1, 1, 0.6)

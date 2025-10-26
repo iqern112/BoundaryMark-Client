@@ -1,21 +1,21 @@
 extends Control
 #game in client
 @onready var main_node = get_node("/root/main")
-const player_panel_path = "res://Scenes/game_panel.tscn"
-const player_land_panel_path = "res://Scenes/land.tscn"
-const player_gold_panel_path = "res://Scenes/golden.tscn"
-const leader_template = "res://Scenes/leader_template.tscn"
-const log_info = "res://Scenes/log_info.tscn"
-const count_deck = "res://Scenes/count_deck.tscn"
-const moew_click = "res://Scenes/moew_click.tscn"
-const end_game = "res://Scenes/end_game.tscn"
-const player_board = "res://Scenes/player_score.tscn"
-const card_scenes = "res://Scenes/card.tscn"
-const card_land = "res://Scenes/card_land.tscn"
-const card_token = "res://Scenes/card_token.tscn"
-const box_scenes = "res://Scenes/box.tscn"
-const ingot = "res://Scenes/ingot.tscn"
-const leave = "res://Scenes/leave_sure.tscn"
+const player_panel_path = "res://scenes/game_panel.tscn"
+const player_land_panel_path = "res://scenes/land.tscn"
+const player_gold_panel_path = "res://scenes/golden.tscn"
+const leader_template = "res://scenes/leader_template.tscn"
+const log_info = "res://scenes/log_info.tscn"
+const count_deck = "res://scenes/count_deck.tscn"
+const moew_click = "res://scenes/moew_click.tscn"
+const end_game = "res://scenes/end_game.tscn"
+const player_board = "res://scenes/player_score.tscn"
+const card_scenes = "res://scenes/card.tscn"
+const card_land = "res://scenes/card_land.tscn"
+const card_token = "res://scenes/card_token.tscn"
+const box_scenes = "res://scenes/box.tscn"
+const ingot = "res://scenes/ingot.tscn"
+const leave = "res://scenes/leave_sure.tscn"
 
 
 var ignore_toggle = true
@@ -114,7 +114,6 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			print("❌ Error: %s" % data.error)
 		"game-state":
 			setup_first(data)
-			
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("finish", new_data)
 		"update_game":
@@ -124,7 +123,6 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"update_gold":
-			
 			all_info_p_card = data.send_card_data
 			await update_gold()
 			var new_data = {"room_id": room_id}
@@ -153,7 +151,6 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"chose_token":
-			
 			all_info_p_card = data.send_card_data
 			token()
 			var new_data = {"room_id": room_id}
@@ -177,16 +174,13 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			tick("war_time")
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
-			
 		"chose_discard":
-			
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
 			chose_discard()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"draw_left_right":
-			
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
 			draw_left_right()
@@ -199,6 +193,15 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"result_end_game":
+			$nofy/Label.text = "Game End"
+			var fly = preload("res://asset/game_page/fly.png")
+			$nofy/Panel.set_texture(fly)
+			$nofy/Panel.visible = true
+			$nofy.visible = true
+			Sfx.play("tada", -10.0)
+			await get_tree().create_timer(2).timeout
+			$nofy.visible = false
+			$nofy/Panel.visible = false
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
 			await end_game_show()
@@ -283,7 +286,22 @@ func end_game_show():
 	#new_panel.position = Vector2(250,200)
 	var back_button = new_panel.get_node("lobby")
 	back_button.pressed.connect(func(): back_room())
-	
+	var hide_board = new_panel.get_node("hide_board")
+	hide_board.pressed.connect(func(): hide_re())
+	$leave.visible = false
+	$time_set.visible = false
+
+func hide_re():
+	var end_game = get_node("/root/main/scene_holder/game/end_game")
+	end_game.visible = false
+	$score_board.visible = true
+
+func _on_score_board_pressed() -> void:
+	var end_game = get_node("/root/main/scene_holder/game/end_game")
+	end_game.visible = true
+	$score_board.visible = false
+
+
 func result_end_game():
 	var end_game_panel = get_node("/root/main/scene_holder/game/end_game/VBoxContainer")
 	for order in all_info_p_card["order"]:
@@ -1299,14 +1317,11 @@ func token_status():
 			token_num = 0
 
 func update_score_war():
-	#$war_animation.visible = true
-	#$war_animation.play("war_time")
-	#$war_animation/war_music.play()
-	#await $war_animation.animation_finished
-	#$war_animation.visible = false
 	$nofy/Label.text = "War Time"
-	$nofy.visible = true
+	var horn = preload("res://asset/game_page/horn.png")
+	$nofy/Panel.set_texture(horn)
 	$nofy/Panel.visible = true
+	$nofy.visible = true
 	$nofy/war.play()
 	await get_tree().create_timer(4).timeout
 	$nofy.visible = false

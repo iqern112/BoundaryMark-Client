@@ -77,7 +77,26 @@ func _exit_tree():
 func _on_setting_buttom_pressed() -> void:
 	$CanvasLayer/blur_backgound.visible = true
 	$CanvasLayer/setting_buttom.visible = false
+	$game_info/g_info.visible = false
 
 func _on_back_pressed() -> void:
 	$CanvasLayer/blur_backgound.visible = false
 	$CanvasLayer/setting_buttom.visible = true
+	$game_info/g_info.visible = true
+
+
+func _on_g_info_pressed() -> void:
+	$game_info/g_inforoot.visible = true
+	$game_info/g_info.visible = false
+	$CanvasLayer/setting_buttom.visible = false
+
+
+
+func _on_info_allclose_pressed() -> void:
+	$game_info/g_inforoot.visible = false
+	$game_info/g_info.visible = true
+	$CanvasLayer/setting_buttom.visible = true
+	var sc := $game_info/g_inforoot.get_node_or_null("ScrollContainer") 
+	if sc:
+		sc.scroll_vertical = 0
+		sc.scroll_horizontal = 0

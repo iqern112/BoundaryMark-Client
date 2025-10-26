@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://bnm5w7bxuc1rs" path="res://asset/room_page/frame.png" id="2_ebfrm"]
 [ext_resource type="Texture2D" uid="uid://etwiwisd88k0" path="res://asset/room_page/num.png" id="3_vf72s"]
 [ext_resource type="Texture2D" uid="uid://1h6b7kjxxd7p" path="res://asset/room_page/shape_tag.png" id="4_fr51e"]
-[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="5_ym5xi"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="5_ym5xi"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qquy3"]
 texture = ExtResource("4_fr51e")

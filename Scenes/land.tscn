@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://c1gnctjc02qfd"]
+[gd_scene load_steps=5 format=3 uid="uid://c1gnctjc02qfd"]
 
 [ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="1_6t82i"]
 [ext_resource type="FontFile" uid="uid://n8ebf6pcc7m1" path="res://fonts/eraser/erasdust.ttf" id="2_cthhe"]
+[ext_resource type="Texture2D" uid="uid://0q0d65uq5u0v" path="res://asset/room_page/cross.png" id="3_84fu1"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="4_0ybx1"]
 
 [node name="land" type="Control"]
 z_index = 1000
@@ -60,10 +62,12 @@ grow_vertical = 2
 theme_override_constants/separation = 50
 alignment = 1
 
-[node name="close" type="Button" parent="."]
+[node name="close" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = 1314.0
-offset_top = 252.252
-offset_right = 1363.0
-offset_bottom = 283.252
-text = "close"
+offset_left = 1318.0
+offset_top = 248.279
+offset_right = 1361.0
+offset_bottom = 292.279
+pivot_offset = Vector2(21.5, 22)
+texture_normal = ExtResource("3_84fu1")
+script = ExtResource("4_0ybx1")

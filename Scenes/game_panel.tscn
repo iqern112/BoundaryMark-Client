@@ -1,4 +1,4 @@
-[gd_scene load_steps=23 format=3 uid="uid://dmyf4y3ugp2wv"]
+[gd_scene load_steps=25 format=3 uid="uid://dmyf4y3ugp2wv"]
 
 [ext_resource type="Texture2D" uid="uid://t51t18wkm88k" path="res://asset/game_page/drum.png" id="1_nphug"]
 [ext_resource type="Texture2D" uid="uid://utf3ocoy6sw8" path="res://asset/game_page/card_panel.png" id="2_07x2p"]
@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://eihywek5j8jo" path="res://asset/32.png" id="7_lorr5"]
 [ext_resource type="AudioStream" uid="uid://bq0mm1jf3h7ro" path="res://asset/sfx/box.mp3" id="8_07x2p"]
 [ext_resource type="Texture2D" uid="uid://c3so8jbeaquem" path="res://asset/31.png" id="8_f0w4i"]
+[ext_resource type="AudioStream" uid="uid://becmi6o3g8w4d" path="res://asset/sfx/wap1.mp3" id="12_n23fl"]
+[ext_resource type="AudioStream" uid="uid://c53lo4bov2liu" path="res://asset/sfx/cat.mp3" id="13_x85hg"]
 
 [sub_resource type="Animation" id="Animation_b4jcv"]
 length = 0.001
@@ -272,6 +274,30 @@ tracks/7/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("w1:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("w2:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_alops"]
 resource_name = "fade_come"
@@ -372,6 +398,30 @@ tracks/7/keys = {
 "update": 1,
 "values": [true, false]
 }
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("w1:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/9/type = "value"
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/path = NodePath("w2:playing")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/keys = {
+"times": PackedFloat32Array(1.9),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="Animation" id="Animation_ws72o"]
 resource_name = "fade_out"
@@ -471,6 +521,18 @@ tracks/7/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [true, false]
+}
+tracks/8/type = "value"
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/path = NodePath("w1:playing")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_itsu0"]
@@ -676,15 +738,24 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_alops")
 
 [node name="cat" type="TextureRect" parent="HBoxContainer2/Panel5"]
 layout_mode = 0
-offset_top = 158.0
-offset_right = 120.0
-offset_bottom = 278.0
+offset_left = 62.0
+offset_top = 134.0
+offset_right = 182.0
+offset_bottom = 254.0
 texture = ExtResource("8_f0w4i")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="HBoxContainer2/Panel5/cat"]
 libraries = {
 &"": SubResource("AnimationLibrary_itsu0")
 }
+
+[node name="w1" type="AudioStreamPlayer2D" parent="HBoxContainer2/Panel5/cat"]
+stream = ExtResource("12_n23fl")
+volume_db = -10.0
+
+[node name="w2" type="AudioStreamPlayer2D" parent="HBoxContainer2/Panel5/cat"]
+stream = ExtResource("13_x85hg")
+volume_db = -10.0
 
 [node name="gold" type="Panel" parent="."]
 visible = false
