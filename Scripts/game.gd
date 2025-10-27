@@ -198,8 +198,8 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			$nofy/Panel.set_texture(fly)
 			$nofy/Panel.visible = true
 			$nofy.visible = true
-			Sfx.play("tada", -10.0)
-			await get_tree().create_timer(2).timeout
+			Sfx.play("ah", -5.0)
+			await get_tree().create_timer(5).timeout
 			$nofy.visible = false
 			$nofy/Panel.visible = false
 			all_info_p_card = data.send_card_data
@@ -1613,7 +1613,7 @@ func update_token(state):
 	var no = int(all_info_p_card["players"][player_key]["token"])
 	
 	if all_info_p_card.has("count_token"):
-			var new_count_deck = get_node("/root/main/scene_holder/game/cards/4/count_token/count")
+			var new_count_deck = get_node("/root/main/scene_holder/game/cards/4/count_deck/count")
 			new_count_deck.text = str(int(all_info_p_card["count_token"]))
 	
 	

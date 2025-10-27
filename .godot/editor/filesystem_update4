@@ -1,4 +1,11 @@
 res://main.tscn
+res://scenes/theme/basic_theme.tres
+res://Scripts/box.gd
 res://Scripts/game.gd
-res://Scenes/theme/basic_theme.tres
 res://Scenes/card_token.tscn
+res://scenes/end_game.tscn
+res://scenes/game.tscn
+res://scripts/sfx.gd
+res://scripts/narmol_hover_buttom.gd
+res://scripts/texture_buttom.gd
+res://scenes/auth_page.tscn
