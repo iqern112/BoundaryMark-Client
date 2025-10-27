@@ -1,9 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://bxr2kl863b4jx"]
+[gd_scene load_steps=14 format=3 uid="uid://bxr2kl863b4jx"]
 
 [ext_resource type="Texture2D" uid="uid://b6cthhmvovwy2" path="res://asset/black_card.png" id="1_0qqmn"]
 [ext_resource type="Texture2D" uid="uid://cisvol24tkky7" path="res://asset/for_build/41.png" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://djp1elb531yhc" path="res://asset/for_build/40.png" id="3_eumee"]
 [ext_resource type="AudioStream" uid="uid://bthgr5obiwldj" path="res://asset/sfx/h1.mp3" id="4_kg30u"]
+[ext_resource type="PackedScene" uid="uid://4mkv84x1j0oy" path="res://Scenes/count_deck.tscn" id="5_6ligt"]
+[ext_resource type="Texture2D" uid="uid://dhthja3jsn6xs" path="res://asset/game_page/eye_open.png" id="6_8w5pg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0qqmn"]
 bg_color = Color(1, 0.285786, 0.556523, 1)
@@ -305,3 +307,20 @@ libraries = {
 stream = ExtResource("4_kg30u")
 volume_db = 15.0
 bus = &"SFX"
+
+[node name="count_deck" parent="." instance=ExtResource("5_6ligt")]
+visible = false
+offset_left = -12.0
+offset_top = 123.0
+offset_right = 35.0
+offset_bottom = 168.0
+
+[node name="moew_click" type="TextureButton" parent="."]
+visible = false
+z_index = 1
+layout_mode = 0
+offset_left = -19.0
+offset_top = -18.0
+offset_right = 21.0
+offset_bottom = 22.0
+texture_normal = ExtResource("6_8w5pg")

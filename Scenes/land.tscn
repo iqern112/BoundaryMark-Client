@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="1_6t82i"]
 [ext_resource type="FontFile" uid="uid://n8ebf6pcc7m1" path="res://fonts/eraser/erasdust.ttf" id="2_cthhe"]
 [ext_resource type="Texture2D" uid="uid://0q0d65uq5u0v" path="res://asset/room_page/cross.png" id="3_84fu1"]
-[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="4_0ybx1"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://Scripts/texture_buttom.gd" id="4_0ybx1"]
 
 [node name="land" type="Control"]
 z_index = 1000

@@ -6,7 +6,7 @@ const player_land_panel_path = "res://scenes/land.tscn"
 const player_gold_panel_path = "res://scenes/golden.tscn"
 const leader_template = "res://scenes/leader_template.tscn"
 const log_info = "res://scenes/log_info.tscn"
-const count_deck = "res://scenes/count_deck.tscn"
+#const count_deck = "res://scenes/count_deck.tscn"
 const moew_click = "res://scenes/moew_click.tscn"
 const end_game = "res://scenes/end_game.tscn"
 const player_board = "res://scenes/player_score.tscn"
@@ -243,16 +243,17 @@ func tick(what):
 	elif  what == "war_time":
 		for player_key in all_info_p_card.players:
 			if all_info_p_card["players"][player_key].has("player_warScore"):
-				var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
-				var control = tick.get_node("Control")
-				var anime = tick.get_node("AnimationPlayer")
-				var texture_path = card_texture_path + "token/victory.png"
-				
-				
-				tick.rotation_degrees = 0
-				control.texture = load(texture_path)
-				tick.visible = true
-				anime.play("fade_out")
+				if player_warScore[player_key] != all_info_p_card["players"][player_key]["player_warScore"]:
+					var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
+					var control = tick.get_node("Control")
+					var anime = tick.get_node("AnimationPlayer")
+					var texture_path = card_texture_path + "token/victory.png"
+					
+					
+					tick.rotation_degrees = 0
+					control.texture = load(texture_path)
+					tick.visible = true
+					anime.play("fade_out")
 
 func update_token_can():
 	for player_key in all_info_p_card.players:
@@ -272,10 +273,10 @@ func update_token_can():
 				token.y_sort_enabled = false
 		
 func end_game_show():
-	var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
-	black_gold.visible = true
-	var parent = black_gold.get_parent()
-	parent.move_child(black_gold, parent.get_child_count() - 1)
+	#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
+	#black_gold.visible = true
+	#var parent = black_gold.get_parent()
+	#parent.move_child(black_gold, parent.get_child_count() - 1)
 	
 	var game = get_node("/root/main/scene_holder/game")
 	
@@ -290,7 +291,7 @@ func end_game_show():
 	hide_board.pressed.connect(func(): hide_re())
 	$leave.visible = false
 	$time_set.visible = false
-
+#gg
 func hide_re():
 	var end_game = get_node("/root/main/scene_holder/game/end_game")
 	end_game.visible = false
@@ -386,7 +387,7 @@ func setup_first(data):
 	for player_key in all_info_p_card.players: player_orders.append(player_key)
 	if num_p == 2:
 		player_deck_position = [Vector2(505, 460), Vector2(1315, 460)]
-		player_penal_position = [Vector2(660,670), Vector2(660,10)]
+		#player_penal_position = [Vector2(660,670), Vector2(660,10)]
 		penal_rotation = [0,180]
 		for i in range(3):
 			var token_status = get_node("/root/main/scene_holder/game/token_status"+str(i+1))
@@ -396,7 +397,7 @@ func setup_first(data):
 		token_status4.visible = false
 	elif num_p == 3:
 		player_deck_position = [Vector2(555, 870), Vector2(1340, 870), Vector2(875, 50)]
-		player_penal_position = [Vector2(660,670), Vector2(1340,340), Vector2(5,340)]
+		#player_penal_position = [Vector2(660,670), Vector2(1340,340), Vector2(5,340)]
 		penal_rotation = [0,270,90]
 		for i in range(4):
 			var token_status = get_node("/root/main/scene_holder/game/token_status"+str(i+1))
@@ -404,7 +405,7 @@ func setup_first(data):
 			token_status.visible = true
 	elif num_p == 4:
 		player_deck_position = [Vector2(555, 870), Vector2(1340, 870), Vector2(1340, 45), Vector2(555, 45)]
-		player_penal_position = [Vector2(660,670), Vector2(1340,340), Vector2(660,10), Vector2(5,340)]
+		#player_penal_position = [Vector2(660,670), Vector2(1340,340), Vector2(660,10), Vector2(5,340)]
 		penal_rotation = [0,270,180,90]
 		for i in range(4):
 			var token_status = get_node("/root/main/scene_holder/game/token_status"+str(i+1))
@@ -458,38 +459,17 @@ func set_leader():
 
 func setup_decks():
 	var game = get_node("/root/main/scene_holder/game")
-	var count_deck_bg = preload(count_deck)
-	var moew_c = preload(moew_click)
+	
 	center_token["central_token"] = {}
 	create_card_buttons(str(0), central_deck_position,0,0)
-	var new_count_deck_bg = count_deck_bg.instantiate()
-	var new_moew_c = moew_c.instantiate()
-	new_moew_c.name = "moew_click"
-	new_count_deck_bg.name = str("count_"+str(str(0)))
-	game.add_child(new_count_deck_bg)
-	game.add_child(new_moew_c)
-	var new_central_deck_position = central_deck_position
-	new_central_deck_position -= Vector2(25,25)
-	new_count_deck_bg.position = new_central_deck_position
-	new_central_deck_position += Vector2(0,159)
-	new_moew_c.position = new_central_deck_position
-	new_moew_c.pressed.connect(func(): _on_player_moew_pressed())
-	new_moew_c.visible = true
-	new_moew_c.disabled = true
-	var new_count_deck = new_count_deck_bg.get_node("count")
-	new_count_deck.text = str(int(all_info_p_card["count_cen"]))
+	
+	
+	
 	
 	for i in range(4):
 		create_token_buttons(i+1,0)
 	
-	var position_token = get_node("/root/main/scene_holder/game/token_location").global_position
-	new_count_deck_bg = count_deck_bg.instantiate()
-	new_count_deck_bg.name = str("count_token")
-	game.add_child(new_count_deck_bg)
-	position_token -= Vector2(20,20)
-	new_count_deck_bg.position = position_token
-	new_count_deck = new_count_deck_bg.get_node("count")
-	new_count_deck.text = str(int(all_info_p_card["count_token"]))
+	
 	
 	var my_index = player_orders.find(my_player_id)
 	if my_index == -1:
@@ -511,20 +491,11 @@ func setup_decks():
 		no_curet[next_player_id] = 1
 		player_orders_new.append(next_player_id)
 		create_card_buttons(next_player_id, player_deck_position[i],0,0) # สร้างการ์ดในตำแหน่งที่เหมาะสม
-		create_p_panel(next_player_id,player_penal_position[i],penal_rotation[i])
+		create_p_panel(next_player_id,penal_rotation[i])
 		
 		
 		
-		new_count_deck_bg = count_deck_bg.instantiate()
-		new_count_deck_bg.name = str("count_"+str(next_player_id))
-		game.add_child(new_count_deck_bg)
 		
-		var new_player_deck_position = player_deck_position[i]
-		new_player_deck_position -= Vector2(25,25)
-		new_count_deck_bg.position = new_player_deck_position
-		
-		new_count_deck = new_count_deck_bg.get_node("count")
-		new_count_deck.text = str(int(all_info_p_card["players"][next_player_id]["count_deck"]))
 		
 
 
@@ -535,17 +506,17 @@ func start_turn():
 	#black_gold.visible = true#แผ่นใส
 	#var parent = black_gold.get_parent()
 	#parent.move_child(black_gold, parent.get_child_count() - 1)
-	var moew_c = get_node("/root/main/scene_holder/game/moew_click")
+	var moew_c = get_node("/root/main/scene_holder/game/cards/0/moew_click")
 	if p_turn == my_player_id:
 		print("moew_can: ",moew_can)
 		
 		if moew_can == "can":
-			moew_c.disabled = false
+			moew_c.visible = true
 		else:
-			moew_c.disabled = true
+			moew_c.visible = false
 		#black_gold.visible = false
 	else:
-		moew_c.disabled = true
+		moew_c.visible = false
 	for player_key in player_orders_new:
 		if player_token.has(player_key):
 			if turn_old != p_turn:
@@ -594,6 +565,11 @@ func create_token_buttons(i,staus):
 	token_button.set_meta("Stage",i)
 	token_button.name = str(i)
 	token_button.pressed.connect(func(): _on_player_deck_pressed(token_button))
+	if all_info_p_card.has("count_token"):
+		var new_count = token_button.get_node("count_deck")
+		var new_count_deck = token_button.get_node("count_deck/count")
+		new_count_deck.text = str(int(all_info_p_card["count_token"]))
+		new_count.visible = true
 
 	$cards.add_child(token_button)
 	token_button.position = position_token
@@ -612,6 +588,9 @@ func create_token_buttons(i,staus):
 		var new_position_token = position_token
 		new_position_token += Vector2(100+(100*j),0)
 		token_button = center_token["central_token"][j+1]
+		var new_count1 = token_button.get_node("count_deck")
+		var new_count_deck1 = token_button.get_node("count_deck")
+		new_count1.visible = false
 		token_name = token_button.get_meta("card_name",token_button)
 		texture_path1 = card_texture_path + "token/" + token_name + ".png"
 		var tween = create_tween()
@@ -749,6 +728,16 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 			texture_path = card_texture_path + "black_card.png"
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+			if all_info_p_card.has("count_cen"):
+				var new_count = card_control.get_node("count_deck")
+				var new_count_deck = card_control.get_node("count_deck/count")
+				new_count_deck.text = str(int(all_info_p_card["count_cen"]))
+				new_count.visible = true
+			var new_moew_c = card_control.get_node("moew_click")
+			
+			new_moew_c.pressed.connect(func(): _on_player_moew_pressed())
+			
+			
 			#texture_path = card_texture_path + card_name + ".png"
 		else:
 			card_name = all_info_p_card["players"][p_id]["old_deck"]
@@ -758,12 +747,25 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+			if all_info_p_card["players"][p_id].has("count_deck"):
+				var new_count = card_control.get_node("count_deck")
+				var new_count_deck = card_control.get_node("count_deck/count")
+				new_count.text = str(int(all_info_p_card["players"][p_id]["count_deck"]))
+				new_count_deck.visible = true
 	else:
 		if int(p_id) == 0:
 			card_name = all_info_p_card["show_central_deck"]
 			texture_path = card_texture_path + "black_card.png"
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+			if all_info_p_card.has("count_cen"):
+				var new_count = card_control.get_node("count_deck")
+				var new_count_deck = card_control.get_node("count_deck/count")
+				new_count_deck.text = str(int(all_info_p_card["count_cen"]))
+				new_count.visible = true
+			var new_moew_c = card_control.get_node("moew_click")
+			
+			new_moew_c.pressed.connect(func(): _on_player_moew_pressed())
 			#texture_path = card_texture_path + card_name + ".png"
 		else:
 			card_name = all_info_p_card["players"][p_id]["deck"]
@@ -773,6 +775,11 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+			if all_info_p_card["players"][p_id].has("count_deck"):
+				var new_count = card_control.get_node("count_deck")
+				var new_count_deck = card_control.get_node("count_deck/count")
+				new_count_deck.text = str(int(all_info_p_card["players"][p_id]["count_deck"]))
+				new_count.visible = true
 	card_button.texture_normal = load(texture_path)
 	var type = card_database.CARDS[card_name][1]
 	print("name:",card_name)
@@ -811,11 +818,33 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	$cards.add_child(card_control)
 
 
-func create_p_panel(next_player_id,penal_position,rotation_i):
+func create_p_panel(next_player_id,rotation_i):
 	var panel = preload(player_panel_path)
 	var new_panel = panel.instantiate()
-	new_panel.position = penal_position
+	var posi = new_panel.global_position
+	var panel_size = new_panel.size
+	var screen_size = get_viewport().get_visible_rect().size
 	new_panel.rotation_degrees = rotation_i
+	if rotation_i == 0.0:
+		
+		posi += Vector2(0,1000)
+		posi.x = clamp(posi.x, 0, screen_size.x - panel_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - panel_size.y)
+		print("new::",posi)
+	elif rotation_i == 90:
+		posi -= Vector2(1000,0)
+		posi.x = clamp(posi.x, 0, screen_size.x - panel_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - panel_size.y)
+	elif rotation_i == 180:
+		posi -= Vector2(0,1000)
+		posi.x = clamp(posi.x, 0, screen_size.x - panel_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - panel_size.y)
+	elif rotation_i == 270:
+		posi += Vector2(1000,0)
+		posi.x = clamp(posi.x, 0, screen_size.x - panel_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - panel_size.y)
+	new_panel.position = posi
+	
 	new_panel.set_meta("owner",next_player_id)
 	new_panel.name = str(next_player_id)
 	var box = new_panel.get_node("HBoxContainer2/Panel5/box")
@@ -1199,15 +1228,10 @@ func update(Stage):
 											create_card_buttons(form, deck_posi,1,0)
 										else:
 											create_card_buttons(form, deck_posi,0,0)
-		if all_info_p_card.has("count_cen"):
-			var new_count_deck = get_node("/root/main/scene_holder/game/count_0/count")
-			new_count_deck.text = str(int(all_info_p_card["count_cen"]))
-		if all_info_p_card["players"][player_key].has("count_deck"):
-			var new_count_deck = get_node("/root/main/scene_holder/game/count_"+str(player_key)+"/count")
-			new_count_deck.text = str(int(all_info_p_card["players"][player_key]["count_deck"]))
+		
 		if all_info_p_card.has("moew"):
 			var moew
-			var moew_c = get_node("/root/main/scene_holder/game/moew_click")
+			var moew_c = get_node("/root/main/scene_holder/game/cards/0/moew_click")
 			for player in player_orders_new:
 				if all_info_p_card["moew"] == player:
 					moew = get_node("/root/main/scene_holder/game/"+str(player)+"/HBoxContainer2/Panel5/cat")
@@ -1336,7 +1360,7 @@ func update_score_war():
 			
 			num = num.get_node("Label")
 			num.text = str(all_info_p_card["players"][player_key]["player_warScore"])
-
+			player_warScore[player_key] = all_info_p_card["players"][player_key]["player_warScore"]
 
 
 
@@ -1472,6 +1496,10 @@ func landmark():
 
 func update_hand(peer_id,O_id,card_control):
 	var card_button = card_control.get_node("card")
+	var count = card_control.get_node("count_deck")
+	var meow = card_control.get_node("moew_click")
+	count.visible = false
+	meow.visible = false
 	_on_player_hover_not_scale(card_button)
 	var high_max = 100
 	var max = 50
@@ -1585,7 +1613,7 @@ func update_token(state):
 	var no = int(all_info_p_card["players"][player_key]["token"])
 	
 	if all_info_p_card.has("count_token"):
-			var new_count_deck = get_node("/root/main/scene_holder/game/count_token/count")
+			var new_count_deck = get_node("/root/main/scene_holder/game/cards/4/count_token/count")
 			new_count_deck.text = str(int(all_info_p_card["count_token"]))
 	
 	
@@ -1694,7 +1722,7 @@ func out_hand(peer_id,O_id,no):
 	var high = card_button.get_node("highlight")
 	high.visible = false
 	card_button.disabled = true
-	old_discard.append(card_button)
+	old_discard.append(card_control)
 	var type = card_button.get_meta("type")
 	var posi = get_node("/root/main/scene_holder/game/" +str(peer_id)+"/HBoxContainer2/"+str(type)).global_position
 	discard_slot = get_node("/root/main/scene_holder/game/discard_slot").global_position
@@ -1729,8 +1757,8 @@ func _on_tween_finished(card_button,texture_path):
 
 
 func _on_player_deck_pressed(card_button: TextureButton):
-	var moew_c = get_node("/root/main/scene_holder/game/moew_click")
-	moew_c.disabled = true
+	var moew_c = get_node("/root/main/scene_holder/game/cards/0/moew_click")
+	moew_c.visible = false
 	moew_click_cout = 0
 	var card_cen_control = get_node("/root/main/scene_holder/game/cards/0")
 	var card_cen
