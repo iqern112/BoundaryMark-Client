@@ -308,14 +308,14 @@ stream = ExtResource("4_kg30u")
 volume_db = 15.0
 bus = &"SFX"
 
-[node name="count_deck" parent="." instance=ExtResource("5_6ligt")]
+[node name="count_deck" parent="card" instance=ExtResource("5_6ligt")]
 visible = false
 offset_left = -12.0
 offset_top = 123.0
 offset_right = 35.0
 offset_bottom = 168.0
 
-[node name="moew_click" type="TextureButton" parent="."]
+[node name="moew_click" type="TextureButton" parent="card"]
 visible = false
 z_index = 1
 layout_mode = 0

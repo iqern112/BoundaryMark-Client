@@ -6,9 +6,7 @@ var cache := {
 	"hover": preload("res://asset/sfx/c2.mp3"),
 	"draw_card": preload("res://asset/sfx/card-sounds-35956.mp3"),
 	"box_open": preload("res://asset/sfx/box.mp3"),
-	"tada": preload("res://asset/sfx/tada.mp3"),
-	"ah": preload("res://asset/sfx/ah.mp3"),
-	"epic": preload("res://asset/sfx/epic.mp3")
+	"tada": preload("res://asset/sfx/tada.mp3")
 }
 
 # ตั้งค่าพูลลดการ new/delete บ่อยๆ

@@ -45,7 +45,7 @@ func _on_focus_exited() -> void:
 	_play_scale_tween(_base_scale, true)
 
 func _on_pressed() -> void:
-	Sfx.play("click", -3.0)
+	Sfx.play("click", -6.0)
 	# ถ้าอยากให้เด้งกลับไวตอนกด ให้ปลดคอมเมนต์สองบรรทัดนี้
 	# _play_scale_tween(_base_scale, true)
 
