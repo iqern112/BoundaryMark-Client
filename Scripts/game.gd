@@ -222,6 +222,20 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			tick("token")
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
+		"update_leader_use":
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			await update_leader_use()
+			
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("ready_con", new_data)
+		"update_land_use":
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			await update_land_use()
+			
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("ready_con", new_data)
 
 	
 	
@@ -254,6 +268,18 @@ func tick(what):
 					control.texture = load(texture_path)
 					tick.visible = true
 					anime.play("fade_out")
+	else:
+		for player_key in all_info_p_card.players:
+			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
+			var control = tick.get_node("Control")
+			var anime = tick.get_node("AnimationPlayer")
+			var texture_path = card_texture_path +"for_tick/"+str(what) +".png"
+			
+			print("lear:",what)
+			tick.rotation_degrees = 0
+			control.texture = load(texture_path)
+			tick.visible = true
+			anime.play("fade_out")
 
 func update_token_can():
 	for player_key in all_info_p_card.players:
@@ -271,6 +297,25 @@ func update_token_can():
 				high.add_theme_stylebox_override("panel", stylebox)
 				high.visible = true
 				token.y_sort_enabled = false
+				
+func update_leader_use():
+	for player_key in all_info_p_card.players:
+		var leader_name =  all_info_p_card["players"][player_key]
+		if leader_name == "Emperor_Caesar":
+			tick(leader_name)
+		elif leader_name == "King_Ashoka":
+			tick(leader_name)
+		elif leader_name == "King_Ramesses":
+			tick(leader_name)
+		elif leader_name == "Qin_Shi_Huang":
+			tick(leader_name)
+			
+func update_land_use():
+	for player_key in all_info_p_card.players:
+		var land_name =  all_info_p_card["players"][player_key]
+		
+		tick(land_name)
+		
 		
 func end_game_show():
 	#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
@@ -511,20 +556,26 @@ func start_turn():
 		print("moew_can: ",moew_can)
 		
 		if moew_can == "can":
-			moew_c.visible = true
+			if moew_c != null:
+				moew_c.visible = true
 		else:
-			moew_c.visible = false
+			if moew_c != null:
+				moew_c.visible = false
 		#black_gold.visible = false
 	else:
-		moew_c.visible = false
+		if moew_c != null:
+			moew_c.visible = false
 	for player_key in player_orders_new:
 		if player_token.has(player_key):
 			if turn_old != p_turn:
 				for token in player_token[player_key]:
 						var t_name = token.get_meta("card_name",token)
-						var high = token.get_node("highlight")
-						
-						high.visible = false
+						if t_name == "peaceful":
+							pass
+						else:
+							var high = token.get_node("highlight")
+							
+							high.visible = false
 	turn_old = p_turn
 	time_count = all_info_p_card["time_set"]
 	$Timer.start()
@@ -1620,7 +1671,7 @@ func update_token(state):
 	var no = int(all_info_p_card["players"][player_key]["token"])
 	
 	if all_info_p_card.has("count_token"):
-			var new_count_deck = get_node("/root/main/scene_holder/game/cards/4/count_token/count")
+			var new_count_deck = get_node("/root/main/scene_holder/game/cards/4/count_deck/count")
 			new_count_deck.text = str(int(all_info_p_card["count_token"]))
 	
 	
@@ -1765,7 +1816,8 @@ func _on_tween_finished(card_button,texture_path):
 
 func _on_player_deck_pressed(card_button: TextureButton):
 	var moew_c = get_node("/root/main/scene_holder/game/cards/0/card/moew_click")
-	moew_c.visible = false
+	if moew_c != null:
+		moew_c.visible = false
 	moew_click_cout = 0
 	var card_cen_control = get_node("/root/main/scene_holder/game/cards/0")
 	var card_cen
