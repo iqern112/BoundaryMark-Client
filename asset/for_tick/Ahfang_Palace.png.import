@@ -2,15 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/Ahfang_Palace.png-c826d4cb3e36e2fcad91feef91e68534.ctex"
+uid="uid://ctjpsfad270t5"
+path="res://.godot/imported/Ahfang_Palace.png-0645fc4e7b3624a69614c45f72bf01a2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/landmark/Qin_Shi_Huang/mid/Ahfang_Palace.png"
-dest_files=["res://.godot/imported/Ahfang_Palace.png-c826d4cb3e36e2fcad91feef91e68534.ctex"]
+source_file="res://asset/for_tick/Ahfang_Palace.png"
+dest_files=["res://.godot/imported/Ahfang_Palace.png-0645fc4e7b3624a69614c45f72bf01a2.ctex"]
 
 [params]
 

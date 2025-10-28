@@ -2,15 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/Changan_Arch.png-e94700d00dce445826d678b6510760a1.ctex"
+uid="uid://bwbj1uwhadpd3"
+path="res://.godot/imported/Changan_Arch.png-cfe7c4d69766011da2ae00e05e79dc73.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/landmark/Qin_Shi_Huang/up/Changan_Arch.png"
-dest_files=["res://.godot/imported/Changan_Arch.png-e94700d00dce445826d678b6510760a1.ctex"]
+source_file="res://asset/for_tick/Changan_Arch.png"
+dest_files=["res://.godot/imported/Changan_Arch.png-cfe7c4d69766011da2ae00e05e79dc73.ctex"]
 
 [params]
 

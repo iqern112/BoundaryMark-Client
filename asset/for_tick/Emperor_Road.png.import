@@ -2,15 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/Emperor_Road.png-46e65f9ed9bec74981dcd3a996f36951.ctex"
+uid="uid://c8kkjwodwoa27"
+path="res://.godot/imported/Emperor_Road.png-4d96c5b47436437be10c0a5ba743af1c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/landmark/Qin_Shi_Huang/mid/Emperor_Road.png"
-dest_files=["res://.godot/imported/Emperor_Road.png-46e65f9ed9bec74981dcd3a996f36951.ctex"]
+source_file="res://asset/for_tick/Emperor_Road.png"
+dest_files=["res://.godot/imported/Emperor_Road.png-4d96c5b47436437be10c0a5ba743af1c.ctex"]
 
 [params]
 

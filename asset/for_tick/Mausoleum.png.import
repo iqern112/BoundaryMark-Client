@@ -2,15 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/Mausoleum.png-641f59dac3b81d42e3f8bb713378c7a5.ctex"
+uid="uid://c75dqxjl1v5u6"
+path="res://.godot/imported/Mausoleum.png-45e8e824fcc86b12cdcf91270c00a737.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/landmark/Qin_Shi_Huang/down/Mausoleum.png"
-dest_files=["res://.godot/imported/Mausoleum.png-641f59dac3b81d42e3f8bb713378c7a5.ctex"]
+source_file="res://asset/for_tick/Mausoleum.png"
+dest_files=["res://.godot/imported/Mausoleum.png-45e8e824fcc86b12cdcf91270c00a737.ctex"]
 
 [params]
 

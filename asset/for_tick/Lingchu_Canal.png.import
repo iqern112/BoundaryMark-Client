@@ -2,15 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/Lingchu_Canal.png-25473cc5d86074923a305822b27cb704.ctex"
+uid="uid://cvxtjqp2naoie"
+path="res://.godot/imported/Lingchu_Canal.png-c65105af321b7f154be7464a6e78819e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/landmark/Qin_Shi_Huang/mid/Lingchu_Canal.png"
-dest_files=["res://.godot/imported/Lingchu_Canal.png-25473cc5d86074923a305822b27cb704.ctex"]
+source_file="res://asset/for_tick/Lingchu_Canal.png"
+dest_files=["res://.godot/imported/Lingchu_Canal.png-c65105af321b7f154be7464a6e78819e.ctex"]
 
 [params]
 

@@ -2,15 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-path="res://.godot/imported/Great_Wall.png-7e30ac4e12374d7a9e2104b691c10115.ctex"
+uid="uid://2rmcj5r1dtef"
+path="res://.godot/imported/Great_Wall.png-26c9de56eeb75d48797de4b8bf1c7a0d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/landmark/Qin_Shi_Huang/down/Great_Wall.png"
-dest_files=["res://.godot/imported/Great_Wall.png-7e30ac4e12374d7a9e2104b691c10115.ctex"]
+source_file="res://asset/for_tick/Great_Wall.png"
+dest_files=["res://.godot/imported/Great_Wall.png-26c9de56eeb75d48797de4b8bf1c7a0d.ctex"]
 
 [params]
 
