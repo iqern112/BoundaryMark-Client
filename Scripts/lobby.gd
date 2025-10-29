@@ -387,5 +387,5 @@ func _on_close_leader_pressed() -> void:
 
 
 func _on_turn_time_item_selected(index: int) -> void:
-	turn_time = [5,10,20,30][index]
+	turn_time = [5,10,20,30,40,50,60][index]
 	print(turn_time)

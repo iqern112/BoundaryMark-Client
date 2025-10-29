@@ -302,18 +302,35 @@ func update_leader_use():
 	for player_key in all_info_p_card.players:
 		var leader_name =  all_info_p_card["players"][player_key]
 		if leader_name == "Emperor_Caesar":
-			tick(leader_name)
+			await leaderAbility("Caesar_ability",6,3)
 		elif leader_name == "King_Ashoka":
-			tick(leader_name)
+			await leaderAbility("Ashoka_ability",6,-10)
 		elif leader_name == "King_Ramesses":
-			tick(leader_name)
+			await leaderAbility("Ramesses_ability",5,-10)
 		elif leader_name == "Qin_Shi_Huang":
-			tick(leader_name)
-			
+			await leaderAbility("Qin_ability",6,-10)
+
+
+func leaderAbility(leader:String,time:int,sound:int):
+	var im 
+	if leader == "Caesar_ability":
+		im = preload("res://asset/game_page/Caesar_ability.png")
+	elif leader == "Ashoka_ability":
+		im = preload("res://asset/game_page/Ashoka_ability.png")
+	elif leader == "Ramesses_ability":
+		im = preload("res://asset/game_page/Ramesses_ability.png")
+	elif leader == "Qin_ability":
+		im = preload("res://asset/game_page/Qin_ability.png")
+	
+	$leaderAb.set_texture(im)
+	$leaderAb.visible = true
+	Sfx.play(leader)
+	await get_tree().create_timer(time).timeout
+	$leaderAb.visible = false
+
 func update_land_use():
 	for player_key in all_info_p_card.players:
 		var land_name =  all_info_p_card["players"][player_key]
-		
 		tick(land_name)
 		
 		

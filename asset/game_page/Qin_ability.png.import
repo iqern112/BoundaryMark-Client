@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crjqdjb8lcgwf"
-path="res://.godot/imported/eye_cloase.png-bb87f6f0595847a6ef3581b27da61880.ctex"
+uid="uid://b8g6kvriidwjy"
+path="res://.godot/imported/Qin_ability.png-7c7f39ab3b1b53370e25793cac4f750e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/game_page/eye_cloase.png"
-dest_files=["res://.godot/imported/eye_cloase.png-bb87f6f0595847a6ef3581b27da61880.ctex"]
+source_file="res://asset/game_page/Qin_ability.png"
+dest_files=["res://.godot/imported/Qin_ability.png-7c7f39ab3b1b53370e25793cac4f750e.ctex"]
 
 [params]
 

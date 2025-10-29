@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dhthja3jsn6xs"
-path="res://.godot/imported/eye_open.png-90b27ddb89a18b1c4b8ea88009d47a8b.ctex"
+uid="uid://dvjiapnmodmoe"
+path="res://.godot/imported/Caesar_ability.png-2c0ded13b4059cd734de1d0b62fd6c18.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/game_page/eye_open.png"
-dest_files=["res://.godot/imported/eye_open.png-90b27ddb89a18b1c4b8ea88009d47a8b.ctex"]
+source_file="res://asset/game_page/Caesar_ability.png"
+dest_files=["res://.godot/imported/Caesar_ability.png-2c0ded13b4059cd734de1d0b62fd6c18.ctex"]
 
 [params]
 
