@@ -1,9 +1,6 @@
-res://scenes/game.tscn
-res://scenes/theme/basic_theme.tres
-res://Scripts/game.gd
 res://main.tscn
+res://Scripts/game.gd
+res://Scenes/theme/basic_theme.tres
 res://Scenes/card_token.tscn
 res://Scenes/card.tscn
-res://scripts/sfx.gd
-res://scenes/lobby.tscn
-res://scenes/room.tscn
+res://Scenes/room.tscn
