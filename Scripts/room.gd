@@ -230,7 +230,8 @@ func update_room_ui(room_state: Dictionary):
 	# แสดง/ซ่อนส่วนควบคุมการตั้งค่าสำหรับเจ้าของห้อง
 	var settings_container = $TabContainer/Settings/VBoxContainer
 	settings_container.visible = room_state["owner_uid"] == my_uid
-
+	var add_bot = settings_container.get_node("add_bot")
+	add_bot.pressed.connect(_on_add_bot_pressed.bind(room_state["mode"], players_array))
 	# ล้างรายชื่อผู้เล่นเดิม
 	for child in player_list_container.get_children():
 		child.queue_free()
@@ -248,6 +249,8 @@ func update_room_ui(room_state: Dictionary):
 		
 		if player["uid"] == my_uid:
 			$select_leader_info/color.texture = load(color_path)
+			
+				
 			var my_leader_path = "res://asset/room_page/" + player["leader_avatar"] + ".png" if player["leader_avatar"] != "" else "res://asset/room_page/num.png"
 			var tex: Texture2D = load(my_leader_path)
 			var btn: TextureButton = $avatar
@@ -259,8 +262,14 @@ func update_room_ui(room_state: Dictionary):
 				btn.disabled = false
 				if btn.pressed.is_connected(_on_avatar_pressed):
 					btn.pressed.disconnect(_on_avatar_pressed)
-				btn.pressed.connect(_on_avatar_pressed.bind(room_state["mode"], players_array))
-		
+				btn.pressed.connect(_on_avatar_pressed.bind(room_state["mode"], players_array, "human"))
+				
+		if room_state["owner_uid"] == my_uid:
+			if player["title"] == "bot":
+				var kick = player_instance.get_node("HBoxContainer/Panel/kick")
+				kick.visible = true
+				
+				kick.pressed.connect(_on_kick_bot_pressed.bind(player["uid"]))
 
 		player_list_container.add_child(player_instance)
 
@@ -295,7 +304,7 @@ func _on_cancel_settings_pressed():
 		password_input.text = ""
 		current_password = ""
 
-func _on_avatar_pressed(mode: String, all_players: Array) -> void:
+func _on_avatar_pressed(mode: String, all_players: Array , what) -> void:
 	var count = min(leader_options.size(), buttons.size())
 
 	for i in count:
@@ -316,12 +325,13 @@ func _on_avatar_pressed(mode: String, all_players: Array) -> void:
 		# ล้างการเชื่อมต่อเก่า แล้วเชื่อมใหม่ โดย bind ปุ่มเข้ามาใน handler
 		if btn.pressed.is_connected(_on_meta_pressed):
 			btn.pressed.disconnect(_on_meta_pressed)
-		btn.pressed.connect(_on_meta_pressed.bind(btn))
+		btn.pressed.connect(_on_meta_pressed.bind(btn, what))
 
 	# เปิด popup ให้เลือก
 	leader_popup.popup_centered()
 
-func _on_meta_pressed(btn: BaseButton) -> void:
+func _on_meta_pressed(btn: BaseButton, what) -> void:
+	var type
 	if not btn.has_meta("leader_name"):
 		push_warning("Button missing 'leader_name' metadata")
 		return
@@ -330,9 +340,13 @@ func _on_meta_pressed(btn: BaseButton) -> void:
 	my_leader_avatar = new_leader
 
 	var ws_manager = get_node("/root/main/ws_manager")
-	ws_manager.send_message("change-leader", {
+	if what == "human":
+		type = "change-leader"
+	elif what == "bot":
+		type = "add-bot"
+	ws_manager.send_message(type, {
 		"room_id": room_id,
-		"new_leader": new_leader  # ← จะได้เป็น "Emperor_Caesar" ฯลฯ
+		"new_leader": new_leader,  # ← จะได้เป็น "Emperor_Caesar" ฯลฯ
 	})
 
 	leader_popup.hide()
@@ -412,12 +426,19 @@ func _on_close_leader_popup_pressed() -> void:
 	leader_popup.hide()
 
 
-func _on_add_bot_pressed() -> void:
-	var ws_manager = get_node("/root/main/ws_manager")
-	ws_manager.send_message("add-bot", {
-		"room_id": room_id
-	})
+func _on_add_bot_pressed(mode: String, all_players: Array) -> void:
+	_on_avatar_pressed(mode, all_players, "bot")
+	#var ws_manager = get_node("/root/main/ws_manager")
+	#ws_manager.send_message("add-bot", {
+		#"room_id": room_id
+	#})
 
+func _on_kick_bot_pressed(uid) -> void:
+	var ws_manager = get_node("/root/main/ws_manager")
+	ws_manager.send_message("kick-bot", {
+		"room_id": room_id,
+		"uid": uid
+	})
 
 func _on_turn_time_item_selected(index: int) -> void:
 	turn_time = [5,10,20,30][index]
