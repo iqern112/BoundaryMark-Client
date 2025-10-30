@@ -1,4 +1,4 @@
-extends PopupPanel
+extends Control
 @onready var main_node = get_node("/root/main")
 
 func _on_yes_pressed() -> void:
@@ -15,5 +15,6 @@ func _on_yes_pressed() -> void:
 
 
 func _on_no_pressed() -> void:
-	$".".hide()
-	$"../leave".show()
+	$".".visible = false
+	$"../leave".visible = true
+	

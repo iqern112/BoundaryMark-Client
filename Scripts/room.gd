@@ -52,7 +52,7 @@ var original_mode: String = "Repeatable"
 var original_status: String = "Public"
 var original_t_time: int = 5
 var my_leader_avatar: String = ""  # ตัวแปรเก็บ leader ปัจจุบันของผู้เล่น
-var turn_time: int = 5
+var turn_time: int = 60
 
 
 func _ready():
@@ -157,7 +157,7 @@ func update_room_ui(room_state: Dictionary):
 	original_max_players = int(room_state.get("max_players", 2))
 	original_mode = str(room_state.get("mode", "Repeatable"))
 	original_status = str(room_state.get("status", "Public"))
-	original_t_time = int(room_state.get("turn_time",5))
+	original_t_time = int(room_state.get("turn_time",60))
 	
 	room_id = str(room_state["room_id"])
 	room_label.text = room_id
@@ -441,4 +441,4 @@ func _on_kick_bot_pressed(uid) -> void:
 	})
 
 func _on_turn_time_item_selected(index: int) -> void:
-	turn_time = [5,10,20,30][index]
+	turn_time = [5,10,20,30,40,50,60][index]

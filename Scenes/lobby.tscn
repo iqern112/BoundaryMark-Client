@@ -1,21 +1,21 @@
 [gd_scene load_steps=41 format=3 uid="uid://b6ic2qd2w50j1"]
 
-[ext_resource type="Script" uid="uid://dgca2301ab7dm" path="res://Scripts/lobby.gd" id="1_5gu6x"]
+[ext_resource type="Script" uid="uid://dgca2301ab7dm" path="res://scripts/lobby.gd" id="1_5gu6x"]
 [ext_resource type="Texture2D" uid="uid://2jt42v18jyrw" path="res://asset/lobby_page/lobby_bg1.png" id="2_nqcc7"]
 [ext_resource type="Texture2D" uid="uid://cbcohmint1f4a" path="res://asset/lobby_page/name_card1.png" id="4_apkv3"]
 [ext_resource type="Texture2D" uid="uid://cgmel7h30g40x" path="res://asset/lobby_page/ironlobby2.png" id="5_07nfq"]
 [ext_resource type="Texture2D" uid="uid://x17hl6w6iocm" path="res://asset/lobby_page/room1.png" id="5_oipnb"]
 [ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="5_omrgh"]
 [ext_resource type="Texture2D" uid="uid://campa7gpvsa58" path="res://asset/lobby_page/ironlobby1.png" id="6_ncsg4"]
-[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://Scripts/narmol_hover_buttom.gd" id="7_dyhay"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="7_dyhay"]
 [ext_resource type="Texture2D" uid="uid://boyl3ta6s8rdf" path="res://asset/lobby_page/mid_tag.png" id="8_07nfq"]
 [ext_resource type="Texture2D" uid="uid://bo54sqj6b3818" path="res://asset/lobby_page/cross.png" id="8_lqo1b"]
 [ext_resource type="Texture2D" uid="uid://blk8jpib5etd5" path="res://asset/lobby_page/rename.png" id="8_yad6j"]
 [ext_resource type="Texture2D" uid="uid://dku52nkfwhixl" path="res://asset/lobby_page/ranking1.png" id="9_oipnb"]
 [ext_resource type="Texture2D" uid="uid://bfojqtw6pbiod" path="res://asset/lobby_page/iron_panel1.png" id="10_lqo1b"]
-[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="13_o2i1r"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="13_o2i1r"]
 [ext_resource type="FontFile" uid="uid://ny4ugfut738i" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Bold.ttf" id="16_0gjkf"]
-[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://Scripts/texture_buttom.gd" id="16_o2i1r"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="16_o2i1r"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iulku"]
 texture = ExtResource("8_07nfq")
@@ -367,7 +367,7 @@ horizontal_alignment = 1
 [node name="turn_time" type="OptionButton" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("13_o2i1r")
-selected = 3
+selected = 6
 item_count = 7
 popup/item_0/text = "5"
 popup/item_0/id = 0

@@ -458,7 +458,7 @@ func setup_first(data):
 		var token_status4 = get_node("/root/main/scene_holder/game/token_status4")
 		token_status4.visible = false
 	elif num_p == 3:
-		player_deck_position = [Vector2(555, 870), Vector2(1340, 870), Vector2(875, 50)]
+		player_deck_position = [Vector2(505, 870), Vector2(1315, 870), Vector2(910, 50)]
 		#player_penal_position = [Vector2(660,670), Vector2(1340,340), Vector2(5,340)]
 		penal_rotation = [0,270,90]
 		for i in range(4):
@@ -466,7 +466,7 @@ func setup_first(data):
 			token_status.set_meta("status","bird")
 			token_status.visible = true
 	elif num_p == 4:
-		player_deck_position = [Vector2(555, 870), Vector2(1340, 870), Vector2(1340, 45), Vector2(555, 45)]
+		player_deck_position = [Vector2(505, 870), Vector2(1315, 870), Vector2(1315, 45), Vector2(505, 45)]
 		#player_penal_position = [Vector2(660,670), Vector2(1340,340), Vector2(660,10), Vector2(5,340)]
 		penal_rotation = [0,270,180,90]
 		for i in range(4):

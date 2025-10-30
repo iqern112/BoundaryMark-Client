@@ -41,7 +41,7 @@ var selected_status: String = "Public"
 var my_room_id: String = ""
 var my_uid: String = ""
 var pending_room_id: String = ""
-var turn_time: int = 5
+var turn_time: int = 60
 
 func _ready() -> void:
 	# ตรวจสอบว่า node ไม่เป็น null

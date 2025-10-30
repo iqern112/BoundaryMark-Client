@@ -1,27 +1,24 @@
-[gd_scene load_steps=19 format=3 uid="uid://wautfleel1kr"]
+[gd_scene load_steps=18 format=3 uid="uid://wautfleel1kr"]
 
-[ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://Scripts/game.gd" id="1_753oq"]
+[ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
 [ext_resource type="Texture2D" uid="uid://bvx4tyaf5nxc6" path="res://asset/arena.png" id="2_3x338"]
 [ext_resource type="Texture2D" uid="uid://ed3ma3v60r3o" path="res://asset/dis_slot.png" id="3_1yg85"]
 [ext_resource type="Texture2D" uid="uid://bnwutu85qvf05" path="res://asset/token/back_token.png" id="4_s0g06"]
 [ext_resource type="Texture2D" uid="uid://c3b83jspi8a7r" path="res://asset/token/peace.png" id="5_2gnni"]
 [ext_resource type="Texture2D" uid="uid://cipkyqgx4q4tp" path="res://asset/33.png" id="6_lknxd"]
-[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://Scenes/theme/them2.tres" id="7_ckj55"]
-[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://Scenes/theme/basic_theme.tres" id="79_aujhx"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="7_ckj55"]
+[ext_resource type="Texture2D" uid="uid://cophdjv85n4sw" path="res://asset/game_page/error_01.png" id="15_ca42v"]
+[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
 [ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/noty.png" id="80_7sqp1"]
 [ext_resource type="FontFile" uid="uid://cvmcw4wi3jnby" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Regular.ttf" id="80_ifeo7"]
 [ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
-[ext_resource type="Texture2D" uid="uid://c2hrdim1wibp7" path="res://asset/auth_page/error_01.png" id="81_qj5kr"]
 [ext_resource type="AudioStream" uid="uid://p1hd7uk7f160" path="res://asset/sfx/mega-horn-398654.mp3" id="82_7sqp1"]
 [ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="82_d5jaa"]
-[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://Scripts/narmol_hover_buttom.gd" id="83_d5jaa"]
-[ext_resource type="Script" uid="uid://cbff7lk3nk054" path="res://Scripts/leave_panel.gd" id="83_k8ojv"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="83_d5jaa"]
+[ext_resource type="Script" uid="uid://cbff7lk3nk054" path="res://scripts/leave_panel.gd" id="83_k8ojv"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkw88"]
 bg_color = Color(0.6, 0.6, 0.6, 0.415686)
-
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k8ojv"]
-texture = ExtResource("81_qj5kr")
 
 [node name="game" type="Control"]
 layout_mode = 3
@@ -222,18 +219,29 @@ autowrap_mode = 3
 stream = ExtResource("82_7sqp1")
 bus = &"SFX"
 
-[node name="leave_panel" type="PopupPanel" parent="."]
+[node name="leave_panel" type="Control" parent="."]
 auto_translate_mode = 1
-initial_position = 2
-size = Vector2i(300, 300)
-theme_override_styles/panel = SubResource("StyleBoxTexture_k8ojv")
+visible = false
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
 script = ExtResource("83_k8ojv")
 
-[node name="Control" type="Control" parent="leave_panel"]
-layout_mode = 3
-anchors_preset = 0
-offset_right = 300.0
-offset_bottom = 300.0
+[node name="Control" type="TextureRect" parent="leave_panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_ca42v")
+expand_mode = 1
 
 [node name="message" type="Label" parent="leave_panel/Control"]
 layout_mode = 1
