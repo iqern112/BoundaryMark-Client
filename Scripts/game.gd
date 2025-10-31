@@ -1689,7 +1689,8 @@ func update_token(state):
 	
 	if all_info_p_card.has("count_token"):
 			var new_count_deck = get_node("/root/main/scene_holder/game/cards/4/count_deck/count")
-			new_count_deck.text = str(int(all_info_p_card["count_token"]))
+			if new_count_deck != null:
+				new_count_deck.text = str(int(all_info_p_card["count_token"]))
 	
 	
 	if center_token["central_token"].size() < 3:
@@ -1762,15 +1763,17 @@ func update_token(state):
 				var new_position_token = position_token
 				new_position_token += Vector2(100+(100*j),0)
 				token_button = center_token["central_token"][j+1]
+				var new_count_deck = token_button.get_node("count_deck")
 				
+				new_count_deck.visible = false
 				tween = create_tween()
 				tween.tween_property(token_button, "global_position", new_position_token, 0.5)
 			
 			create_token_buttons(4,1)
 		else:
 			create_token_buttons(no,1)
-		for j in range(center_token["central_token"].size()):
-			token_button = center_token["central_token"][j+1]
+		for j in center_token["central_token"]:
+			token_button = center_token["central_token"][j]
 			high = token_button.get_node("highlight")
 			token_button.disabled = true
 			high.visible = false

@@ -1,5 +1,6 @@
 res://main.tscn
-res://scenes/theme/basic_theme.tres
+res://Scripts/box.gd
+res://Scenes/theme/basic_theme.tres
 res://Scripts/game.gd
 res://Scenes/card_token.tscn
 res://Scenes/card.tscn
@@ -11,7 +12,3 @@ res://scenes/lobby.tscn
 res://Scenes/leader_template.tscn
 res://Scenes/player_board.tscn
 res://Scenes/player_template.tscn
-res://scripts/leave_panel.gd
-res://scripts/lobby.gd
-res://scripts/room.gd
-res://scripts/game.gd
