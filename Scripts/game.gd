@@ -2194,5 +2194,5 @@ func open_and_close(card_button):
 		what_the_close.visible = !what_the_close.visible
 
 func _on_leave_pressed() -> void:
-	$leave_panel.popup()
-	$leave.hide()
+	$leave_panel.visible = true
+	$leave.visible = false
