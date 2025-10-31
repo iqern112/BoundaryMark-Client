@@ -1218,7 +1218,7 @@ func update(Stage):
 							#var form = playerHands_type_key[no_card][card_in_hand[0]]
 							var card_dis = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+"_"+str(no_card))
 							print("❌", no_card)
-							out_hand(player_key,player_key,no_card)
+							await out_hand(player_key,player_key,no_card)
 						else:
 							var name_card_old = player_hand_key[no_card].get_node("card").get_meta("card_name")
 							player_hand_key[no_card].get_node("card").set_meta("left",all_info_p_card["players"][player_key]["player_hand"][playerHands_type][no_card][name_card_old][1])
