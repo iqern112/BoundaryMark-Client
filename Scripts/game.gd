@@ -147,7 +147,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 		"update_land":
 			all_info_p_card = data.send_card_data
 			await update_land()
-			update(2)
+			await update(2)
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"chose_token":
@@ -158,7 +158,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 		"update_token":
 			all_info_p_card = data.send_card_data
 			await update_token(0)
-			update(2)
+			await update(2)
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"token_status":
@@ -1683,16 +1683,18 @@ func update_hand(peer_id,O_id,card_control):
 				print("❌❌❌:draw_cen:", O_id)
 		
 		#await anime.animation_finished
+		if i == key.size()-1:
+			if O_id == str(0):
+				var tween2 = create_tween()
+				var texture_path = card_texture_path + name + ".png"
+				tween2.tween_property(card_button, "scale", Vector2(0,1), 0.1)
+				tween2.connect("finished", Callable(self, "_on_tween_finished").bind(card_button,texture_path))
 		tween.tween_property(player_hand[peer_id]["%s"%type][j], "global_position", posi_O, 0.5)  # 0.5 วินาที
 		if i == key.size()-1:
 			await tween.finished 
 		
 	
-	if O_id == str(0):
-		var tween2 = create_tween()
-		var texture_path = card_texture_path + name + ".png"
-		tween2.tween_property(card_button, "scale", Vector2(0,1), 0.1)
-		tween2.connect("finished", Callable(self, "_on_tween_finished").bind(card_button,texture_path))
+	
 		
 	print("❌❌❌:dis:", old_discard.size())
 	if old_discard.size() > 0:
@@ -1852,7 +1854,7 @@ func out_hand(peer_id,O_id,no):
 	print("aaaa:",card_button)
 	
 	player_hand[peer_id]["%s"%type].erase(no)
-	update_hand(peer_id,O_id,card_control)
+	await update_hand(peer_id,O_id,card_control)
 	card_button = get_node("/root/main/scene_holder/game/cards/"+str(peer_id)+"_"+str(no))
 	var name = card_button.get_meta("card_name",card_button)
 	print("aaaa:",card_button)
