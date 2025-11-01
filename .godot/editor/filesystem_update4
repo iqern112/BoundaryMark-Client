@@ -1,5 +1,5 @@
 res://main.tscn
-res://scenes/theme/basic_theme.tres
+res://Scenes/theme/basic_theme.tres
 res://Scripts/game.gd
 res://Scenes/card_token.tscn
 res://Scenes/card.tscn

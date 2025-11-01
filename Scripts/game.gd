@@ -119,6 +119,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 		"update_game":
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
+			#tick("test")
 			await update(0)
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
@@ -170,8 +171,9 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
 			await update(2)
-			await update_score_war()
 			tick("war_time")
+			await update_score_war()
+			
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"chose_discard":
@@ -262,9 +264,11 @@ func tick(what):
 			anime.play("fade_out")
 			
 	elif  what == "war_time":
+		
 		for player_key in all_info_p_card.players:
 			if all_info_p_card["players"][player_key].has("player_warScore"):
 				if player_warScore[player_key] != all_info_p_card["players"][player_key]["player_warScore"]:
+					print("❌❌❌❌❌ tick_war")
 					var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
 					var control = tick.get_node("Control")
 					var anime = tick.get_node("AnimationPlayer")
@@ -275,6 +279,19 @@ func tick(what):
 					control.texture = load(texture_path)
 					tick.visible = true
 					anime.play("fade_out")
+	elif  what == "test":
+		for player_key in all_info_p_card.players:
+			
+			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
+			var control = tick.get_node("Control")
+			var anime = tick.get_node("AnimationPlayer")
+			var texture_path = card_texture_path + "token/victory.png"
+			
+			
+			tick.rotation_degrees = 0
+			control.texture = load(texture_path)
+			tick.visible = true
+			anime.play("fade_out")
 	else:
 		for player_key in all_info_p_card.players:
 			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
@@ -861,6 +878,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	card_button.set_meta("card_name",card_name)
 	card_button.set_meta("owner",p_id)
 	card_button.set_meta("type",type)
+	card_button.set_meta("left",2)
 
 	card_control.name = str(p_id)
 	card_control.position = position_card
@@ -1287,7 +1305,6 @@ func update(Stage):
 						high.visible = false
 						var name_card_old = card_button.get_meta("card_name")
 						card_button.set_meta("left",all_info_p_card["players"][player_key]["player_hand"][playerHands_type][card_in_hand_no][name_card_old][1])
-						await update_hand(player_key,form,card_control)
 						O_index = player_orders_new.find(form)
 						deck_posi = player_deck_position[O_index]
 						if (Stage != 2 and Stage != 1):
@@ -1310,6 +1327,10 @@ func update(Stage):
 											create_card_buttons(form, deck_posi,1,0)
 										else:
 											create_card_buttons(form, deck_posi,0,0)
+											
+											
+						await update_hand(player_key,form,card_control)
+						
 		
 		if all_info_p_card.has("moew"):
 			var moew
@@ -1670,17 +1691,17 @@ func update_hand(peer_id,O_id,card_control):
 			var next_index = (w_index + 1) % num_p  # หา index ของผู้เล่นถัดไป
 			var next_player_id = player_orders_new[next_index]  # ดึง player_id ของผู้เล่นถัดไป
 			
-			var anime = player_hand[peer_id]["%s"%type][j].get_node("card").get_node("AnimationPlayer")
-			print("❌❌❌:draw_right:", next_player_id)
-			if O_id == peer_id:
-				anime.play("draw_left")
-				print("❌❌❌:draw_left:", peer_id)
-			elif O_id == next_player_id:
-				anime.play("draw_right")
-				print("❌❌❌:draw_right:", next_player_id)
-			elif O_id == str(0):
-				anime.play("draw_cen")
-				print("❌❌❌:draw_cen:", O_id)
+			#var anime = player_hand[peer_id]["%s"%type][j].get_node("card").get_node("AnimationPlayer")
+			#print("❌❌❌:draw_right:", next_player_id)
+			#if O_id == peer_id:
+				#anime.play("draw_left")
+				#print("❌❌❌:draw_left:", peer_id)
+			#elif O_id == next_player_id:
+				#anime.play("draw_right")
+				#print("❌❌❌:draw_right:", next_player_id)
+			#elif O_id == str(0):
+				#anime.play("draw_cen")
+				#print("❌❌❌:draw_cen:", O_id)
 		
 		#await anime.animation_finished
 		if i == key.size()-1:
@@ -1754,10 +1775,14 @@ func update_token(state):
 		var tween2 = create_tween()
 		var texture_path = card_texture_path + "token/" + token_name + ".png"
 		tween2.tween_property(token_button, "scale", Vector2(0,1), 0.1)
-		tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path))
+		#tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path))
 		token_button.mouse_entered.connect(_on_player_hover.bind(token_button))
 		token_button.mouse_exited.connect(_on_player_not_hover.bind(token_button))
-		await tween2.finished  
+		await tween2.finished
+		tween2 = create_tween()
+		token_button.texture_normal = load(texture_path)
+		tween2.tween_property(token_button, "scale", Vector2(1,1), 0.1)
+		await tween2.finished
 	
 	var tween = create_tween()
 	var tween3 = create_tween()
