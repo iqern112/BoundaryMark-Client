@@ -222,6 +222,7 @@ bus = &"SFX"
 [node name="leave_panel" type="Control" parent="."]
 auto_translate_mode = 1
 visible = false
+z_index = 50
 anchors_preset = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
