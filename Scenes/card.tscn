@@ -3,7 +3,7 @@
 [ext_resource type="Texture2D" uid="uid://ma247otghy3i" path="res://asset/black_card.png" id="1_0qqmn"]
 [ext_resource type="Texture2D" uid="uid://cisvol24tkky7" path="res://asset/for_build/41.png" id="2_brehn"]
 [ext_resource type="Texture2D" uid="uid://djp1elb531yhc" path="res://asset/for_build/40.png" id="3_eumee"]
-[ext_resource type="AudioStream" uid="uid://bthgr5obiwldj" path="res://asset/sfx/h1.mp3" id="4_kg30u"]
+[ext_resource type="AudioStream" uid="uid://ca81y8wbbn16i" path="res://asset/sfx/h3.mp3" id="4_bnspj"]
 [ext_resource type="PackedScene" uid="uid://4mkv84x1j0oy" path="res://Scenes/count_deck.tscn" id="5_6ligt"]
 [ext_resource type="Texture2D" uid="uid://jw1cv3vpdr33" path="res://asset/game_page/eye01.png" id="6_xnv4g"]
 
@@ -304,8 +304,8 @@ libraries = {
 }
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="card"]
-stream = ExtResource("4_kg30u")
-volume_db = 15.0
+stream = ExtResource("4_bnspj")
+volume_db = -20.0
 bus = &"SFX"
 
 [node name="count_deck" parent="card" instance=ExtResource("5_6ligt")]

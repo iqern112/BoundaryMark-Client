@@ -1,10 +1,10 @@
+Label
 TextureRect
 Control
 TextureButton
 Panel
 ScrollContainer
 VScrollBar
-Label
 Button
 HBoxContainer
 VBoxContainer

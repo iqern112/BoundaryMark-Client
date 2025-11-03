@@ -44,6 +44,7 @@ func send_token_to_server(token: String):
 	print("⏱️ Start sending token")
 	request_start_time = Time.get_ticks_msec()
 	var url = "http://localhost:8000/verify"
+	#var url = "https://node-auth-server-1.onrender.com/verify"
 	var headers = ["Content-Type: application/json"]
 	var body = JSON.stringify({"idtoken": token})
 	request.request_completed.connect(_on_token_verified, CONNECT_ONE_SHOT)

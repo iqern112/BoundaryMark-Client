@@ -5,7 +5,7 @@ var cache := {
 	"click": preload("res://asset/sfx/c3.mp3"),
 	"hover": preload("res://asset/sfx/c2.mp3"),
 	"draw_card": preload("res://asset/sfx/card-sounds-35956.mp3"),
-	"box_open": preload("res://asset/sfx/box.mp3"),
+	"box_open": preload("res://asset/sfx/box2.mp3"),
 	"tada": preload("res://asset/sfx/tada.mp3"),
 	"Qin_ability": preload("res://asset/sfx/Qin_ability.wav"),
 	"Ashoka_ability": preload("res://asset/sfx/Ashoka_ability.wav"),

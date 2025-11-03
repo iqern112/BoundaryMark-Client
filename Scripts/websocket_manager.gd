@@ -54,6 +54,7 @@ func connect_to_websocket(token: String):
 	id_token = token
 	has_sent_auth = false
 	var url = "ws://localhost:8000"
+	#var url = "wss://node-auth-server-1.onrender.com"
 	print("🔗 Attempting WebSocket connection to: %s" % url)
 	var err = ws_client.connect_to_url(url)
 	if err != OK:
