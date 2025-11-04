@@ -1086,7 +1086,7 @@ func update_land():
 	card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 	card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 	card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
-	update(0)
+	#update(0)
 	await card_button.get_node("AnimationPlayer").animation_finished
 
 
@@ -1856,7 +1856,7 @@ func update_token(state):
 			
 			create_token_buttons(4,1)
 		else:
-			
+			var size_t = center_token["central_token"].size() + 1
 			for no_token in range(center_token["central_token"].size() + 1  - no):
 				token_button = center_token["central_token"][no_token + no + 1]
 				
@@ -1864,7 +1864,8 @@ func update_token(state):
 				center_token["central_token"][no_token + no] = token_button
 				token_button.name = str(no_token + no)
 				token_button.set_meta("Stage",no_token + no)
-			center_token["central_token"].erase(center_token["central_token"].size())
+			
+			center_token["central_token"].erase(size_t)
 			print("size_cen_token:",center_token["central_token"])
 			print("size_cen_token:",center_token["central_token"].size())
 			for j in range(center_token["central_token"].size()):
@@ -1920,6 +1921,7 @@ func out_hand(peer_id,O_id,no):
 	
 	player_hand[peer_id]["%s"%type].erase(no)
 	await tween.finished 
+	card_button.z_index = 1
 	await update_hand(peer_id,O_id,card_control)
 	card_button = get_node("/root/main/scene_holder/game/cards/"+str(peer_id)+"_"+str(no))
 	var name = card_button.get_meta("card_name",card_button)
