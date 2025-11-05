@@ -361,7 +361,7 @@ func update_land_use():
 		var land_name =  all_info_p_card["players"][player_key]
 		tick(land_name)
 		
-		
+			
 func end_game_show():
 	#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
 	#black_gold.visible = true
@@ -685,7 +685,6 @@ func create_token_buttons(i,staus):
 		new_position_token += Vector2(100+(100*j),0)
 		token_button = center_token["central_token"][j+1]
 		var new_count1 = token_button.get_node("count_deck")
-		var new_count_deck1 = token_button.get_node("count_deck")
 		new_count1.visible = false
 		token_name = token_button.get_meta("card_name",token_button)
 		texture_path1 = card_texture_path + "token/" + token_name + ".png"
@@ -1705,6 +1704,9 @@ func update_hand(peer_id,O_id,card_control):
 		#index = index+1
 		player_hand[peer_id]["%s"%type][j].get_node("card").z_index = i + 2
 		player_hand[peer_id]["%s"%type][j].rotation_degrees = penal_rotation[w_index]
+		var card = player_hand[peer_id]["%s"%type][j]
+		var parent = card.get_parent()
+		parent.move_child(card, parent.get_child_count() - 1)
 		if i == key.size()-1:
 			var next_index = (w_index + 1) % num_p  # หา index ของผู้เล่นถัดไป
 			var next_player_id = player_orders_new[next_index]  # ดึง player_id ของผู้เล่นถัดไป
@@ -1789,7 +1791,8 @@ func update_token(state):
 	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/token").global_position
 	if no == 4:
 		token_name = token_button.get_meta("card_name",token_button)
-		
+		var new_count = token_button.get_node("count_deck")
+		new_count.visible = false
 		var tween2 = create_tween()
 		var texture_path = card_texture_path + "token/" + token_name + ".png"
 		tween2.tween_property(token_button, "scale", Vector2(0,1), 0.1)
