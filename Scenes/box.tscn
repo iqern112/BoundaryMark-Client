@@ -30,6 +30,23 @@ grow_horizontal = 2
 scale = Vector2(0.6, 0.6)
 theme_override_constants/separation = 20
 
+[node name="prototype" type="HBoxContainer" parent="box/VBoxContainer"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="token1" type="TextureButton" parent="box/VBoxContainer/prototype"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token2" type="TextureButton" parent="box/VBoxContainer/prototype"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
+[node name="token3" type="TextureButton" parent="box/VBoxContainer/prototype"]
+layout_mode = 2
+texture_normal = ExtResource("2_c2ln5")
+
 [node name="row1" type="HBoxContainer" parent="box/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/separation = 20
@@ -89,6 +106,23 @@ offset_bottom = 514.0
 grow_horizontal = 2
 scale = Vector2(0.6, 0.6)
 theme_override_constants/separation = 20
+
+[node name="prototype" type="HBoxContainer" parent="box/VBoxContainer2"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="war1" type="TextureButton" parent="box/VBoxContainer2/prototype"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war2" type="TextureButton" parent="box/VBoxContainer2/prototype"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
+
+[node name="war3" type="TextureButton" parent="box/VBoxContainer2/prototype"]
+layout_mode = 2
+texture_normal = ExtResource("3_c2ln5")
 
 [node name="row1" type="HBoxContainer" parent="box/VBoxContainer2"]
 layout_mode = 2

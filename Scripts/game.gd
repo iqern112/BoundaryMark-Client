@@ -617,6 +617,8 @@ func start_turn():
 						var t_name = token.get_meta("card_name",token)
 						if t_name == "peaceful":
 							pass
+						elif t_name == "sneak_attack":
+							pass
 						else:
 							var high = token.get_node("highlight")
 							
@@ -2207,7 +2209,20 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 				if count == 0:
 					count = 1
 					row = row + 1
-					h_con = vbox.get_node("row"+str(row))
+					if row < 4:
+						h_con = vbox.get_node("row"+str(row))
+					elif row >= 4:
+						var high_max = 100
+						var hight
+						var max = 50
+						var ro = vbox.get_node("prototype").duplicate()
+						ro.name = "row"+str(row)
+						ro.visible = true
+						vbox.add_child(ro)
+						if (vbox.get_child_count() -1) * max > high_max:
+							hight = min(max, high_max / ((vbox.get_child_count() -1) - 1))
+						ro.separation = ro.separation - hight
+						h_con = ro
 					
 		vbox = new_box_s.get_node("VBoxContainer2")
 		h_con = vbox.get_node("row1")
@@ -2231,7 +2246,20 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 			if count == 0:
 				count = 1
 				row = row + 1
-				h_con = vbox.get_node("row"+str(row))
+				if row < 5:
+						h_con = vbox.get_node("row"+str(row))
+				elif row >= 5:
+					var high_max = 100
+					var hight
+					var max = 50
+					var ro = vbox.get_node("prototype").duplicate()
+					ro.name = "row"+str(row)
+					ro.visible = true
+					vbox.add_child(ro)
+					if (vbox.get_child_count() -1) * max > high_max:
+						hight = min(max, high_max / ((vbox.get_child_count() -1) - 1))
+					ro.separation = ro.separation - hight
+					h_con = ro
 		
 	else:
 		print("❌❌❌❌❌❌❌❌_on_player_notpressed_box:")

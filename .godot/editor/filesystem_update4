@@ -2,3 +2,4 @@ res://Scenes/game_panel.tscn
 res://Scripts/game.gd
 res://Scenes/theme/basic_theme.tres
 res://Scenes/card.tscn
+res://Scenes/box.tscn
