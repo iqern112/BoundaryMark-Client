@@ -1259,6 +1259,8 @@ func update(Stage):
 							card_control = get_node("/root/main/scene_holder/game/cards/"+str(form)+"_gold")
 							if card_control != null:
 								card_button = card_control.get_node("card")
+								card_button.pressed.disconnect(open_and_close)
+								card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 						else:
 							card_control = get_node("/root/main/scene_holder/game/cards/"+str(form))
 							card_button = card_control.get_node("card")
@@ -1273,6 +1275,9 @@ func update(Stage):
 							card_button.set_meta("card_name",card_in_hand[0])
 							card_button.set_meta("owner",form)
 							card_button.set_meta("type",type)
+							card_button.pressed.disconnect(open_and_close)
+							card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+							
 							$cards.add_child(card_control)
 							#await card_control.tree_entered
 							var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel3").global_position
