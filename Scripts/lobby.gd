@@ -190,6 +190,10 @@ func _on_ws_message_received(data: Dictionary) -> void:
 		"game-ended":
 			update_profile(data.profile)
 			ws_manager.send_message("request-leaderboard", {})
+		"re_connext":
+			my_room_id = data.room_id
+			join_password_popup.hide()
+			get_node("/root/main")._load_scene("game", {"room_id": my_room_id})
 
 func update_profile(profile: Dictionary) -> void:
 	if not is_instance_valid(username_label) or not is_instance_valid(title_label) or \
@@ -389,3 +393,6 @@ func _on_close_leader_pressed() -> void:
 func _on_turn_time_item_selected(index: int) -> void:
 	turn_time = [5,10,20,30,40,50,60][index]
 	print(turn_time)
+	
+func re_join(roomid) -> void:
+	ws_manager.send_message("re_connext", {"room_id": roomid})

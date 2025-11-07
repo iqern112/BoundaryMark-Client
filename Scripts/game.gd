@@ -245,7 +245,40 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			open_cen_deck()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
+		"re_connext":
+			
+			all_info_p_card = data.send_card_data
+			print("what: ",all_info_p_card)
+			await setup_first(data)
+			await re_evertihng()
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("ready_con", new_data)
 
+func re_evertihng():
+	for player_key in all_info_p_card["players"]:
+		if all_info_p_card["players"][player_key].has("player_hand"):
+			for type in all_info_p_card["players"][player_key]["player_hand"]:
+				for no_card in all_info_p_card["players"][player_key]["player_hand"][type]:
+					var card_name = all_info_p_card["players"][player_key]["player_hand"][type][no_card]
+					var form = all_info_p_card["players"][player_key]["player_hand"][type][no_card][card_name][0]
+					var card = preload(card_scenes)
+					var card_control = card.instantiate()
+					var card_button = card_control.get_node("card")
+					card_button.get_node("AnimationPlayer").play("RESET")
+					
+					card_button.set_meta("card_name",card_name)
+					card_button.set_meta("owner",form)
+					card_button.set_meta("type",type)
+					card_button.pressed.disconnect(open_and_close)
+					card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+					
+					$cards.add_child(card_control)
+					#await card_control.tree_entered
+					var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel3").global_position
+					posi -= Vector2(0,200)
+					card_control.position = posi
+					player_hand[player_key]["%s"%type][no_card] = card_control
+	
 	
 	
 func tick(what):
@@ -254,7 +287,7 @@ func tick(what):
 			var token_name =  all_info_p_card["players"][player_key]
 			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
 			var control = tick.get_node("Control")
-			var anime = tick.get_node("AnimationPlayer")
+			var anime = tick.get_node("tick")
 			var texture_path = card_texture_path + "token/"+str(token_name)+".png"
 			
 			
@@ -271,7 +304,7 @@ func tick(what):
 					print("❌❌❌❌❌ tick_war")
 					var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
 					var control = tick.get_node("Control")
-					var anime = tick.get_node("AnimationPlayer")
+					var anime = tick.get_node("tick")
 					var texture_path = card_texture_path + "token/victory.png"
 					var how = all_info_p_card["players"][player_key]["player_warScore"] - player_warScore[player_key]
 					if how > 1:
@@ -288,7 +321,7 @@ func tick(what):
 			
 			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
 			var control = tick.get_node("Control")
-			var anime = tick.get_node("AnimationPlayer")
+			var anime = tick.get_node("tick")
 			var texture_path = card_texture_path + "token/victory.png"
 			
 			
@@ -300,7 +333,7 @@ func tick(what):
 		for player_key in all_info_p_card.players:
 			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
 			var control = tick.get_node("Control")
-			var anime = tick.get_node("AnimationPlayer")
+			var anime = tick.get_node("tick")
 			var texture_path = card_texture_path +"for_tick/"+str(what) +".png"
 			
 			print("lear:",what)
@@ -1816,7 +1849,7 @@ func update_token(state):
 	var tween3 = create_tween()
 	token_button.z_index = 2
 	var button = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/box")
-	var anima = button.get_node("tick/AnimationPlayer")
+	var anima = button.get_node("tick/box")
 	#button.texture_normal = load(texture_path1)
 	anima.play("bos_s")
 	tween.tween_property(token_button, "global_position", posi, 0.5)  # 0.5 วินาที

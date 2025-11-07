@@ -3,3 +3,8 @@ res://Scripts/game.gd
 res://Scenes/theme/basic_theme.tres
 res://Scenes/card.tscn
 res://Scenes/box.tscn
+res://Scenes/lobby.tscn
+res://Scripts/leave_panel.gd
+res://Scenes/game.tscn
+res://Scripts/lobby.gd
+res://Scenes/room.tscn

@@ -645,6 +645,41 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_o2i1r")
 text = "Leader board"
 script = ExtResource("7_dyhay")
 
+[node name="re_join" type="Button" parent="."]
+visible = false
+layout_mode = 2
+offset_left = -761.0
+offset_top = 2.0
+offset_right = -541.0
+offset_bottom = 102.0
+pivot_offset = Vector2(110, 50)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("16_0gjkf")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/focus = SubResource("StyleBoxTexture_oipnb")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_yad6j")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_m1sns")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_dyhay")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q6qq2")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_rgcd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lqo1b")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_0gjkf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_o2i1r")
+text = "Re_Join"
+script = ExtResource("7_dyhay")
+
 [node name="ChangeUsernamePopup" type="PopupPanel" parent="."]
 initial_position = 1
 size = Vector2i(378, 300)
