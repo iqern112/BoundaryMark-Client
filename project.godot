@@ -26,6 +26,7 @@ window/size/viewport_width=1920
 window/size/viewport_height=1080
 window/size/mode=3
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://7gmnc1uw6pt"
 
 [editor_plugins]
 

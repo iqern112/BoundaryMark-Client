@@ -392,13 +392,13 @@ func _on_ready_pressed():
 	if is_ready and original_mode != "Random":
 		if my_leader_avatar == "":
 			is_ready = false
-			autoclose_popup.show_error_autoclose("Please choose a leader first.")
+			noautoclose_popup.show_error("Please choose a leader first.")
 			return
 	
 	ready_button.text = "Waiting" if is_ready else "Ready"
 	var ws_manager = get_node("/root/main/ws_manager")
 	ws_manager.send_message("mark-ready", {"room_id": room_id, "ready": is_ready})
-
+ 
 
 func _on_leave_room_pressed():
 	my_leader_avatar = ""
