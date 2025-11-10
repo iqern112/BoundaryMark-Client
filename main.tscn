@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://cm7hx0jbehigg"]
+[gd_scene load_steps=77 format=3 uid="uid://cm7hx0jbehigg"]
 
 [ext_resource type="Script" uid="uid://bdg1wvokojl1k" path="res://Scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dtb27h7bs645w" path="res://Scripts/ws_handle.gd" id="2_0xm2m"]
@@ -65,6 +65,9 @@
 [ext_resource type="Texture2D" uid="uid://btl5qtii2wg66" path="res://asset/token/tactics.png" id="62_c2n8d"]
 [ext_resource type="Texture2D" uid="uid://dxagia4mqelku" path="res://asset/token/urbanism.png" id="63_wy5fy"]
 [ext_resource type="Texture2D" uid="uid://cq08iuk06vjbp" path="res://asset/token/warfare_efficiency.png" id="64_gx4rg"]
+[ext_resource type="Texture2D" uid="uid://dlmsgk6kg601i" path="res://asset/loading/328505875_500931245529335_1372329949859550027_n.jpg" id="66_1vm84"]
+[ext_resource type="Script" uid="uid://bh8har7sg1bfq" path="res://loading.gd" id="67_wu3dr"]
+[ext_resource type="AudioStream" uid="uid://dnhqlwarb1vhi" path="res://asset/loading/Wii Shop Channel Main Theme (HQ).mp3" id="68_cyx1q"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_5vw27"]
 color = Color(1, 1, 1, 1)
@@ -83,6 +86,68 @@ texture = ExtResource("10_ycdy4")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycdy4"]
 texture = ExtResource("10_ycdy4")
+
+[sub_resource type="Animation" id="Animation_0dhbp"]
+resource_name = "loop"
+length = 5.7
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/text:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.03333, 2.1, 3.23333, 4.48),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": ["Loading", "Loading .", "Loading ..", "Loading ...", "Loading ... > <"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/emo:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 4.48),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_jx0wj"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control/text:text")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": ["Loading"]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/emo:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_kkkcx"]
+_data = {
+&"RESET": SubResource("Animation_jx0wj"),
+&"loop": SubResource("Animation_0dhbp")
+}
 
 [node name="main" type="Node2D"]
 script = ExtResource("1_ig7tw")
@@ -943,6 +1008,51 @@ pivot_offset = Vector2(40, 40)
 texture_normal = ExtResource("64_gx4rg")
 metadata/type = "token"
 metadata/card_name = "warfare_efficiency"
+
+[node name="superloading" type="CanvasLayer" parent="."]
+
+[node name="loading" type="TextureRect" parent="superloading"]
+visible = false
+z_index = 4096
+offset_right = 1926.0
+offset_bottom = 1082.0
+mouse_filter = 0
+texture = ExtResource("66_1vm84")
+expand_mode = 1
+script = ExtResource("67_wu3dr")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="superloading/loading"]
+stream = ExtResource("68_cyx1q")
+
+[node name="Control" type="Control" parent="superloading/loading"]
+anchors_preset = 0
+offset_left = 98.0
+offset_top = 229.0
+offset_right = 1174.0
+offset_bottom = 490.0
+
+[node name="text" type="Label" parent="superloading/loading/Control"]
+layout_mode = 0
+offset_right = 1026.0
+offset_bottom = 213.0
+theme_override_font_sizes/font_size = 156
+text = "Loading"
+
+[node name="emo" type="Label" parent="superloading/loading/Control"]
+visible = false
+layout_mode = 0
+offset_left = 875.0
+offset_top = 88.0
+offset_right = 959.0
+offset_bottom = 301.0
+theme_override_font_sizes/font_size = 156
+text = "^"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="superloading/loading"]
+libraries = {
+&"": SubResource("AnimationLibrary_kkkcx")
+}
+autoplay = "loop"
 
 [connection signal="pressed" from="CanvasLayer/setting_buttom" to="." method="_on_setting_buttom_pressed"]
 [connection signal="value_changed" from="CanvasLayer/blur_backgound/setting/VBoxContainer/music_control" to="CanvasLayer/blur_backgound/setting/VBoxContainer/music_control" method="_on_value_changed"]

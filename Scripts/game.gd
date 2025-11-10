@@ -113,7 +113,12 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 		"error":
 			print("❌ Error: %s" % data.error)
 		"game-state":
+			var lo = get_node("/root/main/superloading/loading")
+			lo.stat()
 			setup_first(data)
+			
+			await get_tree().create_timer(30).timeout
+			lo.stop()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("finish", new_data)
 		"update_game":
@@ -264,9 +269,13 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			all_info_p_card = data.send_card_data
 			print("what: ",all_info_p_card)
 			if all_info_p_card["who"] == my_player_id:
+				var lo = get_node("/root/main/superloading/loading")
+				lo.stat()
 				await setup_first(data)
 				await re_evertihng()
 				await token_status()
+				await get_tree().create_timer(30).timeout
+				lo.stop()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 

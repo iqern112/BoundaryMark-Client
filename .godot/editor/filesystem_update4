@@ -12,3 +12,4 @@ res://Scenes/leader_template.tscn
 res://main.tscn
 res://scenes/auth_page.tscn
 res://Scenes/ingot.tscn
+res://loading.gd

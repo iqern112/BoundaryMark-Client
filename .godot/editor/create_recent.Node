@@ -1,6 +1,9 @@
-Label
-TextureRect
+CanvasLayer
+AnimationPlayer
 Control
+Label
+AudioStreamPlayer2D
+TextureRect
 TextureButton
 Panel
 ScrollContainer
@@ -8,7 +11,4 @@ VScrollBar
 Button
 HBoxContainer
 VBoxContainer
-CanvasLayer
-AudioStreamPlayer2D
 PopupPanel
-PopupMenu
