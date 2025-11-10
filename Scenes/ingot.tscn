@@ -123,10 +123,10 @@ grow_vertical = 2
 
 [node name="anvi" type="TextureRect" parent="."]
 layout_mode = 0
-offset_left = 856.0
-offset_top = 372.0
-offset_right = 1063.0
-offset_bottom = 722.0
+offset_left = 1614.0
+offset_top = -1297.0
+offset_right = 1821.0
+offset_bottom = -947.0
 scale = Vector2(6.68, 6.68)
 pivot_offset = Vector2(103.5, 175)
 mouse_filter = 2

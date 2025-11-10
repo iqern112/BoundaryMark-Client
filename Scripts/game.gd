@@ -123,6 +123,20 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			await update(0)
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
+		"update_gold_fix_science":
+			all_info_p_card = data.send_card_data
+			var p = all_info_p_card["players"].keys()
+			if p[0] == my_player_id:
+				await update_gold_fix("science")
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("ready_con", new_data)
+		"chose_gold_fix_asset":
+			all_info_p_card = data.send_card_data
+			var p = all_info_p_card["players"].keys()
+			if p[0] == my_player_id:
+				await update_gold_fix("asset")
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("ready_con", new_data)
 		"update_gold":
 			all_info_p_card = data.send_card_data
 			await update_gold()
@@ -266,6 +280,7 @@ func re_evertihng():
 					var card_name_key = all_info_p_card["players"][player_key]["player_hand"][type][no_card].keys()
 					var card_name = card_name_key[0]
 					var form = all_info_p_card["players"][player_key]["player_hand"][type][no_card][card_name][0]
+					var left = all_info_p_card["players"][player_key]["player_hand"][type][no_card][card_name][1]
 					var card = preload(card_scenes)
 					card_control = card.instantiate()
 					card_button = card_control.get_node("card")
@@ -277,7 +292,8 @@ func re_evertihng():
 					card_button.set_meta("card_name",card_name)
 					card_button.set_meta("owner",form)
 					card_button.set_meta("type",type)
-					card_button.pressed.disconnect(open_and_close)
+					card_button.set_meta("left",left)
+					
 					card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 					player_hand[player_key]["%s"%type][no_card] = card_control
 					var min = card_button.size / 2 
@@ -428,6 +444,37 @@ func re_evertihng():
 					card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 					card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 					card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+					
+					
+		if all_info_p_card.has("del_discard_no"): #dis_cardpart
+			var no_card = all_info_p_card["del_discard_no"].keys()[0]
+			var name_c = all_info_p_card["del_discard_no"][no_card]
+			var discard_slot = get_node("/root/main/scene_holder/game/discard_slot").global_position
+			var card = preload(card_scenes)
+			var card_control = card.instantiate()
+			var card_button = card_control.get_node("card")
+			card_button.get_node("AnimationPlayer").play("RESET")
+			
+			card_control.name = str(str(player_key)+"_"+str(no_card))
+			var texture_path = card_texture_path + name_c + ".png"
+			card_button.texture_normal = load(texture_path)
+			card_button.set_meta("card_name",name_c)
+			
+			card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
+			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
+			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
+			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+			
+			var min = card_button.size / 2 
+			card_button.pivot_offset = min
+			card_control.position = discard_slot
+			card_button.disabled = true
+			old_discard.append(card_control)
+			$cards.add_child(card_control)
+					
+					
+					
+					
 		if all_info_p_card["players"][player_key].has("player_warScore"): #war_scorepart
 			var score = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/score")
 			var num = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/score/num")
@@ -796,7 +843,8 @@ func setup_decks():
 		player_warScore[next_player_id] = 0
 		no_curet[next_player_id] = 1
 		player_orders_new.append(next_player_id)
-		create_card_buttons(next_player_id, player_deck_position[i],0,0) # สร้างการ์ดในตำแหน่งที่เหมาะสม
+		if all_info_p_card["players"][next_player_id].has("deck"):
+			create_card_buttons(next_player_id, player_deck_position[i],0,0) # สร้างการ์ดในตำแหน่งที่เหมาะสม
 		create_p_panel(next_player_id,penal_rotation[i])
 		
 		
@@ -1326,7 +1374,77 @@ func update_land():
 	#update(0)
 	await card_button.get_node("AnimationPlayer").animation_finished
 
-
+func update_gold_fix(type):
+	var game = get_node("/root/main/scene_holder/game")
+	var intgot_sence = preload(ingot)
+	var intgot_sence_new = intgot_sence.instantiate()
+	for player_key in all_info_p_card["players"]:
+		var who = all_info_p_card["players"][player_key]
+		game.add_child(intgot_sence_new)
+		var anvi_card = intgot_sence_new.get_node("anvi/card")
+		var anime = intgot_sence_new.get_node("AnimationPlayer")
+		anime.play("drop")
+		await anime.animation_finished
+		var posi = anvi_card.global_position
+		
+		var card_control
+		var card_button
+		
+		var card_name
+		if type == "asset":
+			card_name = "asset_gold"
+		elif type == "science":
+			card_name = "science_gold"
+		
+		for no in player_hand[who]["%s"%type]:
+			card_control = player_hand[who]["%s"%type][no]
+			card_button = card_control.get_node("card")
+			var n_c = card_button.get_meta("card_name",card_button)
+			if n_c == card_name:
+				player_hand[who]["%s"%type].erase(no)
+				break
+	
+		card_control.name = str(who) +"_gold"
+		card_button.set_meta("owner",who)
+		
+		
+		
+		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+		
+		var tween = create_tween()
+		tween.tween_property(card_control, "global_position", posi, 0.5)  # 0.5 วินาที
+		card_button.z_index = 2
+		
+		
+		
+		if who == my_player_id:
+			var panel = preload(player_gold_panel_path)
+			var new_panel = panel.instantiate()
+			new_panel.set_meta("owner",player_key)
+			game.add_child(new_panel)
+			card_button.pressed.disconnect(_on_player_deck_pressed)
+			card_button.pressed.connect(open_and_close.bind(card_button))
+			var close = new_panel.get_node("close")
+			close.set_meta("card_name","gold")
+			close.pressed.connect(open_and_close.bind(close))
+			#new_panel.z_index = index
+			new_panel.visible = true
+			count_glod = 0
+			hight_gold_count = 0
+			
+			if card_button.get_meta("card_name",card_button) == "science_gold":
+				card_name = science_gold_var
+			elif card_button.get_meta("card_name",card_button) == "asset_gold":
+				card_name = asset_gold_var
+			for i in range(card_name.size()):
+				var card_name_name = card_name[i]
+				create_card_buttons_gold(player_key,who,card_name_name,game.get_node("golden/HBoxContainer"),0,i)
+			no_finit = 2
+		else:
+			card_button.disabled = true
+		card_control.rotation_degrees = 0
+	
+	
 func update_gold():
 	var card_button
 	var card_control
