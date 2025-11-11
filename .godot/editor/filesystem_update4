@@ -11,3 +11,5 @@ res://Scenes/leader_template.tscn
 res://main.tscn
 res://scenes/auth_page.tscn
 res://Scenes/ingot.tscn
+res://Scripts/leave_panel.gd
+res://Scripts/lobby.gd

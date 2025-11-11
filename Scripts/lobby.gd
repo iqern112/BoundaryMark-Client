@@ -194,6 +194,13 @@ func _on_ws_message_received(data: Dictionary) -> void:
 			my_room_id = data.room_id
 			join_password_popup.hide()
 			get_node("/root/main")._load_scene("game", {"room_id": my_room_id})
+		"can_re_join":
+			var room_id = data.room_id
+			var lobby = get_node("/root/main/scene_holder/lobby")
+			var re_join = lobby.get_node("re_join")
+			re_join.visible = true
+			re_join.pressed.connect(lobby.re_join.bind(room_id))
+			
 
 func update_profile(profile: Dictionary) -> void:
 	if not is_instance_valid(username_label) or not is_instance_valid(title_label) or \
