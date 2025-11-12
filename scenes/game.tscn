@@ -9,7 +9,7 @@
 [ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="7_ckj55"]
 [ext_resource type="Texture2D" uid="uid://cophdjv85n4sw" path="res://asset/game_page/error_01.png" id="15_ca42v"]
 [ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
-[ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/noty.png" id="80_7sqp1"]
+[ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/notify.png" id="80_7sqp1"]
 [ext_resource type="FontFile" uid="uid://cvmcw4wi3jnby" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Regular.ttf" id="80_ifeo7"]
 [ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
 [ext_resource type="AudioStream" uid="uid://p1hd7uk7f160" path="res://asset/sfx/mega-horn-398654.mp3" id="82_7sqp1"]

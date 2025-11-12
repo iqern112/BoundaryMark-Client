@@ -1461,7 +1461,23 @@ func update_gold_fix(type):
 			for i in range(card_name.size()):
 				var card_name_name = card_name[i]
 				create_card_buttons_gold(player_key,who,card_name_name,game.get_node("golden/HBoxContainer"),0,i)
-			no_finit = 2
+			var card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(0))
+			var card_cen
+			if card_cen_control != null:
+				card_cen = card_cen_control.get_node("card")
+				var highlight = card_cen.get_node("highlight")
+				card_cen.disabled = true
+				highlight.visible = false
+			
+			for no_p in player_orders_new:
+				card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
+				
+				
+				if card_cen_control != null:
+					card_cen = card_cen_control.get_node("card")
+					var highlight = card_cen.get_node("highlight")
+					card_cen.disabled = true
+					highlight.visible = false
 		else:
 			card_button.disabled = true
 		card_control.rotation_degrees = 0
@@ -1548,6 +1564,23 @@ func update_gold():
 								var card_name_name = card_name[i]
 								create_card_buttons_gold(player_key,form,card_name_name,game.get_node("golden/HBoxContainer"),0,i)
 							no_finit = 2
+							var card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(0))
+							var card_cen
+							if card_cen_control != null:
+								card_cen = card_cen_control.get_node("card")
+								var highlight = card_cen.get_node("highlight")
+								card_cen.disabled = true
+								highlight.visible = false
+							
+							for no_p in player_orders_new:
+								card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
+								
+								
+								if card_cen_control != null:
+									card_cen = card_cen_control.get_node("card")
+									var highlight = card_cen.get_node("highlight")
+									card_cen.disabled = true
+									highlight.visible = false
 						else:
 							card_button.disabled = true
 						card_control.rotation_degrees = 0
