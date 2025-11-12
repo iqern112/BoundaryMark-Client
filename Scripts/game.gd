@@ -117,7 +117,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			lo.stat()
 			setup_first(data)
 			
-			await get_tree().create_timer(30).timeout
+			await get_tree().create_timer(1).timeout
 			lo.stop()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("finish", new_data)
@@ -393,7 +393,18 @@ func re_evertihng():
 				var min = token_button.size / 2 
 				token_button.pivot_offset = min
 				$cards.add_child(token_button)
-				
+				for token_c in player_token[player_key]:
+					var t_name = token.get_meta("card_name",token)
+					var high = token.get_node("highlight")
+					var stylebox = StyleBoxFlat.new()
+					stylebox.bg_color = Color.hex(51525957)
+					stylebox.corner_radius_top_left = 40
+					stylebox.corner_radius_top_right = 40
+					stylebox.corner_radius_bottom_left = 40
+					stylebox.corner_radius_bottom_right = 40
+					high.add_theme_stylebox_override("panel", stylebox)
+					high.visible = true
+					token.y_sort_enabled = false
 				
 		if all_info_p_card["players"][player_key].has("land"): #landpart
 			for foor in all_info_p_card["players"][player_key]["land"]:
@@ -1392,8 +1403,10 @@ func update_gold_fix(type):
 		game.add_child(intgot_sence_new)
 		var anvi_card = intgot_sence_new.get_node("anvi/card")
 		var anime = intgot_sence_new.get_node("AnimationPlayer")
+		var anime2 = game.get_node("AnimationPlayer")
 		anime.play("drop")
 		await anime.animation_finished
+		anime2.play("shak")
 		var posi = anvi_card.global_position
 		
 		var card_control
@@ -1479,8 +1492,10 @@ func update_gold():
 						game.add_child(intgot_sence_new)
 						var anvi_card = intgot_sence_new.get_node("anvi/card")
 						var anime = intgot_sence_new.get_node("AnimationPlayer")
+						var anime2 = game.get_node("AnimationPlayer")
 						anime.play("drop")
 						await anime.animation_finished
+						anime2.play("shak")
 						var posi = anvi_card.global_position
 						var posi_gold_new = get_node("/root/main/scene_holder/game/" +str(player_key)+"/gold").global_position
 						var gold_new = get_node("/root/main/scene_holder/game/" +str(player_key)+"/gold")
