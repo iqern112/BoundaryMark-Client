@@ -103,6 +103,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 				if player_c == null:
 					var le_player = get_node("/root/main/scene_holder/game/leader_info/" +str(current_turn))
 					player_c = le_player.duplicate()
+					player_c.visible = false
 					time_load.add_child(player_c)
 					print("adwadasdwadasdwadasdawdsadwad")
 				player_c.get_node("AnimationPlayer").play("fade_come")
@@ -115,7 +116,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 		"game-state":
 			var lo = get_node("/root/main/superloading/loading")
 			lo.stat()
-			setup_first(data)
+			await setup_first(data)
 			
 			await get_tree().create_timer(1).timeout
 			lo.stop()
@@ -780,8 +781,15 @@ func setup_first(data):
 			var token_status = get_node("/root/main/scene_holder/game/token_status"+str(i+1))
 			token_status.set_meta("status","bird")
 			token_status.visible = true
+	await get_tree().create_timer(10).timeout
+	var lo = get_node("/root/main/superloading/loading")
+	lo.finit()
 	setup_decks()
+	await get_tree().create_timer(5).timeout
+	lo.finit()
 	await set_leader()
+	await get_tree().create_timer(15).timeout
+	lo.finit()
 
 
 func set_leader():

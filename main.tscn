@@ -1,4 +1,4 @@
-[gd_scene load_steps=77 format=3 uid="uid://cm7hx0jbehigg"]
+[gd_scene load_steps=80 format=3 uid="uid://cm7hx0jbehigg"]
 
 [ext_resource type="Script" uid="uid://bdg1wvokojl1k" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dtb27h7bs645w" path="res://scripts/ws_handle.gd" id="2_0xm2m"]
@@ -66,8 +66,10 @@
 [ext_resource type="Texture2D" uid="uid://dxagia4mqelku" path="res://asset/token/urbanism.png" id="63_wy5fy"]
 [ext_resource type="Texture2D" uid="uid://cq08iuk06vjbp" path="res://asset/token/warfare_efficiency.png" id="64_gx4rg"]
 [ext_resource type="Texture2D" uid="uid://dlmsgk6kg601i" path="res://asset/loading/328505875_500931245529335_1372329949859550027_n.jpg" id="66_1vm84"]
+[ext_resource type="Texture2D" uid="uid://bt5fkydvqcnvs" path="res://asset/asset_4.png" id="67_cyx1q"]
 [ext_resource type="Script" uid="uid://bh8har7sg1bfq" path="res://loading.gd" id="67_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://dnhqlwarb1vhi" path="res://asset/loading/Wii Shop Channel Main Theme (HQ).mp3" id="68_cyx1q"]
+[ext_resource type="Texture2D" uid="uid://b47ne1tp0052k" path="res://asset/for_build/36.png" id="69_wu3dr"]
 
 [sub_resource type="StyleBoxLine" id="StyleBoxLine_5vw27"]
 color = Color(1, 1, 1, 1)
@@ -92,55 +94,72 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/text:text")
+tracks/0/path = NodePath("../Secen1:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": ["Loading"]
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Control/emo:visible")
+tracks/1/path = NodePath("../Secen2:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
-"update": 1,
-"values": [false]
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_0dhbp"]
 resource_name = "loop"
-length = 5.7
+length = 7.0
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Control/text:text")
+tracks/0/path = NodePath("../Secen1:modulate")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 1.03333, 2.1, 3.23333, 4.48),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
-"update": 1,
-"values": ["Loading", "Loading .", "Loading ..", "Loading ...", "Loading ... > <"]
+"times": PackedFloat32Array(0, 3, 3.5, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 0), Color(1, 1, 1, 0)]
 }
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Control/emo:visible")
+tracks/1/path = NodePath("../Secen2:modulate")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(0, 4.48),
+"times": PackedFloat32Array(0, 3, 3.5, 6.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+}
+tracks/2/type = "method"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(3.76667, 7),
 "transitions": PackedFloat32Array(1, 1),
-"update": 1,
-"values": [false, true]
+"values": [{
+"args": [],
+"method": &"chan"
+}, {
+"args": [],
+"method": &"chan"
+}]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_kkkcx"]
@@ -148,6 +167,13 @@ _data = {
 &"RESET": SubResource("Animation_jx0wj"),
 &"loop": SubResource("Animation_0dhbp")
 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cyx1q"]
+bg_color = Color(0.0785337, 0.671743, 0.769065, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
 
 [node name="main" type="Node2D"]
 script = ExtResource("1_ig7tw")
@@ -1010,14 +1036,26 @@ metadata/type = "token"
 metadata/card_name = "warfare_efficiency"
 
 [node name="superloading" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="Secen1" type="TextureRect" parent="superloading"]
+offset_right = 1925.0
+offset_bottom = 1081.0
+texture = ExtResource("66_1vm84")
+expand_mode = 1
+
+[node name="Secen2" type="TextureRect" parent="superloading"]
+modulate = Color(1, 1, 1, 0)
+offset_right = 1925.0
+offset_bottom = 1081.0
+texture = ExtResource("67_cyx1q")
+expand_mode = 1
 
 [node name="loading" type="TextureRect" parent="superloading"]
-visible = false
 z_index = 4096
 offset_right = 1926.0
 offset_bottom = 1082.0
 mouse_filter = 0
-texture = ExtResource("66_1vm84")
 expand_mode = 1
 script = ExtResource("67_wu3dr")
 
@@ -1036,17 +1074,16 @@ layout_mode = 0
 offset_right = 1026.0
 offset_bottom = 213.0
 theme_override_font_sizes/font_size = 156
-text = "Loading"
+text = "Tip"
 
 [node name="emo" type="Label" parent="superloading/loading/Control"]
-visible = false
 layout_mode = 0
-offset_left = 875.0
-offset_top = 88.0
-offset_right = 959.0
-offset_bottom = 301.0
-theme_override_font_sizes/font_size = 156
-text = "^"
+offset_left = 35.0
+offset_top = 199.0
+offset_right = 1147.0
+offset_bottom = 628.0
+theme_override_font_sizes/font_size = 120
+autowrap_mode = 3
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="superloading/loading"]
 libraries = {
@@ -1054,9 +1091,27 @@ libraries = {
 }
 autoplay = "loop"
 
+[node name="bar" type="TextureRect" parent="superloading/loading"]
+offset_left = 375.0
+offset_top = 716.0
+offset_right = 1367.0
+offset_bottom = 1423.0
+texture = ExtResource("69_wu3dr")
+
+[node name="progate" type="Panel" parent="superloading/loading/bar"]
+layout_mode = 0
+offset_left = 85.0
+offset_top = 303.0
+offset_right = 85.0
+offset_bottom = 335.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_cyx1q")
+
+[node name="Timer" type="Timer" parent="superloading/loading"]
+
 [connection signal="pressed" from="CanvasLayer/setting_buttom" to="." method="_on_setting_buttom_pressed"]
 [connection signal="value_changed" from="CanvasLayer/blur_backgound/setting/VBoxContainer/music_control" to="CanvasLayer/blur_backgound/setting/VBoxContainer/music_control" method="_on_value_changed"]
 [connection signal="item_selected" from="CanvasLayer/blur_backgound/setting/VBoxContainer/DisplayModeButton" to="CanvasLayer/blur_backgound/setting/VBoxContainer/DisplayModeButton" method="_on_item_selected"]
 [connection signal="pressed" from="CanvasLayer/blur_backgound/setting/back" to="." method="_on_back_pressed"]
 [connection signal="pressed" from="game_info/g_info" to="." method="_on_g_info_pressed"]
 [connection signal="pressed" from="game_info/g_inforoot/info_allclose" to="." method="_on_info_allclose_pressed"]
+[connection signal="timeout" from="superloading/loading/Timer" to="superloading/loading" method="_on_timer_timeout"]

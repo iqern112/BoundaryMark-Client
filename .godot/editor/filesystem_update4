@@ -13,3 +13,4 @@ res://main.tscn
 res://scenes/auth_page.tscn
 res://Scenes/ingot.tscn
 res://Scenes/log_info.tscn
+res://loading.gd
