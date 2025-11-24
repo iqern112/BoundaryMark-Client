@@ -374,6 +374,7 @@ libraries = {
 &"": SubResource("AnimationLibrary_85qyi")
 }
 
+[connection signal="gui_input" from="." to="." method="_on_gui_input"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="leave" to="." method="_on_leave_pressed"]
 [connection signal="pressed" from="score_board" to="." method="_on_score_board_pressed"]

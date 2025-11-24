@@ -1,3 +1,4 @@
+res://scripts/game.gd
 res://Scenes/card.tscn
 res://scenes/theme/basic_theme.tres
 res://Scenes/popup_scale.gd
@@ -12,5 +13,4 @@ res://main.tscn
 res://scenes/auth_page.tscn
 res://Scenes/ingot.tscn
 res://Scenes/log_info.tscn
-res://scripts/game.gd
-res://scripts/lobby.gd
+res://Scenes/log_info.gd

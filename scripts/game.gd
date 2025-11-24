@@ -17,7 +17,7 @@ const box_scenes = "res://scenes/box.tscn"
 const ingot = "res://scenes/ingot.tscn"
 const leave = "res://scenes/leave_sure.tscn"
 
-
+var focus = false
 var ignore_toggle = true
 var moew_can
 var moew_click_cout = 0
@@ -2420,6 +2420,7 @@ func _on_player_hover_not_scale(card_button: TextureButton):
 		
 
 func _on_player_focused(card_button: TextureButton):
+	focus = true
 	_on_player_hover(card_button)
 	
 func _on_player_hover(card_button: TextureButton):
@@ -2572,7 +2573,9 @@ func _on_player_hover(card_button: TextureButton):
 
 
 func _on_player_not_hover(card_button: TextureButton):
-	
+	print("focus::",focus)
+	if focus == true:
+		return
 	var my_log_panel = get_node("/root/main/scene_holder/game/log")
 	if my_log_panel != null:
 		for child in my_log_panel.get_children():
@@ -2739,3 +2742,10 @@ func open_and_close(card_button):
 func _on_leave_pressed() -> void:
 	$leave_panel.visible = true
 	$leave.visible = false
+
+
+func _on_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		get_viewport().gui_release_focus()
+		focus = false
+	
