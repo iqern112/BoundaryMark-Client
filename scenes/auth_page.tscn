@@ -1,5 +1,6 @@
-[gd_scene load_steps=27 format=3 uid="uid://dmbm4q5u518ga"]
+[gd_scene load_steps=28 format=3 uid="uid://dmbm4q5u518ga"]
 
+[ext_resource type="Script" uid="uid://bolidia4g5wnh" path="res://scripts/auth_page.gd" id="1_l5wkr"]
 [ext_resource type="Texture2D" uid="uid://b7676ots72s2v" path="res://asset/auth_page/auth_bg01.png" id="2_bswa5"]
 [ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="3_orwcm"]
 [ext_resource type="Texture2D" uid="uid://l01mc1ap7r81" path="res://asset/auth_page/shape_tag.png" id="4_l5wkr"]
@@ -145,6 +146,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_l5wkr")
 
 [node name="backgound" type="TextureRect" parent="."]
 layout_mode = 1
