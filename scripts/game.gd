@@ -364,6 +364,7 @@ func re_evertihng():
 					var parent = card_control.get_parent()
 					parent.move_child(card_control, parent.get_child_count() - 1)
 					card_control.position = posi_O
+					card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 					card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 					card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 					card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -461,6 +462,7 @@ func re_evertihng():
 					card_button.name = str(str(player_key)+"_land_"+str(card_name))
 					card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
 					$cards.add_child(card_button)
+					card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 					card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 					card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 					card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -480,7 +482,7 @@ func re_evertihng():
 			var texture_path = card_texture_path + name_c + ".png"
 			card_button.texture_normal = load(texture_path)
 			card_button.set_meta("card_name",name_c)
-			
+			card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -816,6 +818,7 @@ func set_leader():
 		
 		leader_image.set_meta("card_name",all_info_p_card["players"][i]["leader"])
 		leader_image.set_meta("type","leader")
+		leader_image.focus_entered.connect(_on_player_focused.bind(leader_image))
 		leader_image.mouse_entered.connect(_on_player_hover.bind(leader_image))
 		leader_image.mouse_exited.connect(_on_player_not_hover.bind(leader_image))
 		if w_index == 1:
@@ -988,6 +991,7 @@ func create_token_buttons(i,staus):
 			var tween2 = create_tween()
 			tween2.tween_property(token_button, "scale", Vector2(0,1), 0.2)
 			tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path1))
+			token_button.focus_entered.connect(_on_player_focused.bind(token_button))
 			token_button.mouse_entered.connect(_on_player_hover.bind(token_button))
 			token_button.mouse_exited.connect(_on_player_not_hover.bind(token_button))
 			if not token_button.pressed.is_connected(func(): Sfx.play("draw_card")):
@@ -1007,6 +1011,7 @@ func create_token_buttons(i,staus):
 			var tween2 = create_tween()
 			tween2.tween_property(token_button, "scale", Vector2(0,1), 0.2)
 			tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path1))
+			token_button.focus_entered.connect(_on_player_focused.bind(token_button))
 			token_button.mouse_entered.connect(_on_player_hover.bind(token_button))
 			token_button.mouse_exited.connect(_on_player_not_hover.bind(token_button))
 			if not token_button.pressed.is_connected(func(): Sfx.play("draw_card")):
@@ -1036,6 +1041,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
 		card_button.get_node("bar").visible = true
 		card_button.self_modulate = Color(1,1,1,0.5)
+		card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 		card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 		card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 		card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -1110,6 +1116,7 @@ func create_card_buttons_gold(p_id,O_id,card_name, node_gold,rotation_i,i):
 	#card_button.z_index = index
 	node_gold.add_child(card_button)
 	card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
+	card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 	card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 	card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 	card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -1135,6 +1142,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 		if int(p_id) == 0:
 			card_name = all_info_p_card["old_central_deck"]
 			texture_path = card_texture_path + "black_card.png"
+			
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
 			if all_info_p_card.has("count_cen"):
@@ -1152,11 +1160,11 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 			card_name = all_info_p_card["players"][p_id]["old_deck"]
 			texture_path = card_texture_path + card_name + ".png"
 			O_index = player_orders_new.find(p_id)
+			card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
-			_attach_touch_hover(card_button)
 			if all_info_p_card["players"][p_id].has("count_deck"):
 				var new_count = card_button.get_node("count_deck")
 				var new_count_deck = card_button.get_node("count_deck/count")
@@ -1181,6 +1189,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 			card_name = all_info_p_card["players"][p_id]["deck"]
 			texture_path = card_texture_path + card_name + ".png"
 			O_index = player_orders_new.find(p_id)
+			card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -1204,16 +1213,16 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 		if O_index == 2:
 			print("not")
 		else:
-			card_button.pressed.connect(_on_player_deck_pressed_wrapper.bind(card_button))
+			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 	elif  num_p == 4:
 		if O_index == 2:
 			print("not")
 		elif O_index == 3:
 			print("not")
 		else:
-			card_button.pressed.connect(_on_player_deck_pressed_wrapper.bind(card_button))
+			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 	else:
-		card_button.pressed.connect(_on_player_deck_pressed_wrapper.bind(card_button))
+		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 	card_button.custom_minimum_size = Vector2(100, 159)  # กำหนดขนาดปุ่มการ์ด
 	card_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวนอน
 	card_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวตั้ง
@@ -1396,6 +1405,7 @@ func update_land():
 		#black_gold.visible = false
 		player_turn_num += 1
 		no_finit = 1
+	card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 	card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 	card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 	card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -2184,6 +2194,7 @@ func update_hand(peer_id,O_id,card_control):
 			old_discard.erase(new_old_discard[card])
 			new_old_discard[card].queue_free()
 	if card_button not in old_discard:
+		card_button.focus_entered.connect(_on_player_focused.bind(card_button))
 		card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
 		card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 		card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
@@ -2224,6 +2235,7 @@ func update_token(state):
 		var texture_path = card_texture_path + "token/" + token_name + ".png"
 		tween2.tween_property(token_button, "scale", Vector2(0,1), 0.1)
 		#tween2.connect("finished", Callable(self, "_on_tween_finished").bind(token_button,texture_path))
+		token_button.focus_entered.connect(_on_player_focused.bind(token_button))
 		token_button.mouse_entered.connect(_on_player_hover.bind(token_button))
 		token_button.mouse_exited.connect(_on_player_not_hover.bind(token_button))
 		await tween2.finished
@@ -2406,9 +2418,14 @@ func _on_player_hover_not_scale(card_button: TextureButton):
 		#card_button.scale = Vector2(0.8,0.8)
 	#else:
 		
-	
+
+func _on_player_focused(card_button: TextureButton):
+	_on_player_hover(card_button)
 	
 func _on_player_hover(card_button: TextureButton):
+	var my_log_panel = get_node("/root/main/scene_holder/game/log")
+	for child in my_log_panel.get_children():
+		return
 	var _size
 	var log_info_panel = preload(log_info)
 	var new_log_info_panel = log_info_panel.instantiate()
@@ -2619,6 +2636,7 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 				token_button.visible = true
 				token_button.mouse_entered.connect(_on_player_hover_scale.bind(token_button))
 				token_button.mouse_exited.connect(_on_player_hover_not_scale.bind(token_button))
+				token_button.focus_entered.connect(_on_player_focused.bind(token_button))
 				token_button.mouse_entered.connect(_on_player_hover.bind(token_button))
 				token_button.mouse_exited.connect(_on_player_not_hover.bind(token_button))
 				h_con.add_child(token_button)
@@ -2659,6 +2677,7 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 			old_war.pivot_offset = min
 			old_war.mouse_entered.connect(_on_player_hover_scale.bind(old_war))
 			old_war.mouse_exited.connect(_on_player_hover_not_scale.bind(old_war))
+			old_war.focus_entered.connect(_on_player_focused.bind(old_war))
 			old_war.mouse_entered.connect(_on_player_hover.bind(old_war))
 			old_war.mouse_exited.connect(_on_player_not_hover.bind(old_war))
 			
@@ -2720,58 +2739,3 @@ func open_and_close(card_button):
 func _on_leave_pressed() -> void:
 	$leave_panel.visible = true
 	$leave.visible = false
-
-#--------------------------------------------------------
-#hover toch
-const LONG_PRESS_HOVER_TIME := 1.0  # ค้าง 1 วิ
-
-func _attach_touch_hover(card_button: TextureButton) -> void:
-	# ตัวแปรสถานะเก็บใน meta (ไม่ต้องทำสคริปต์ใหม่)
-	card_button.set_meta("touch_pressed", false)
-	card_button.set_meta("touch_hover_active", false)
-	card_button.set_meta("skip_next_press", false)
-
-	# ต่อ gui_input เพื่อจับทัช
-	if not card_button.gui_input.is_connected(_on_card_gui_input.bind(card_button)):
-		card_button.gui_input.connect(_on_card_gui_input.bind(card_button))
-
-
-func _on_card_gui_input(event: InputEvent, card_button: TextureButton) -> void:
-	# ใช้เฉพาะจอสัมผัส (iPad/tablet/มือถือ)
-	if not (DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")):
-		return
-
-	if event is InputEventScreenTouch:
-		if event.pressed:
-			# เริ่มค้าง
-			card_button.set_meta("touch_pressed", true)
-
-			# ตั้ง timer ค้าง 1 วิ
-			var t := get_tree().create_timer(LONG_PRESS_HOVER_TIME)
-			t.timeout.connect(func():
-				# ถ้ายังนิ้วค้างอยู่ = ถือว่า hover
-				if card_button.get_meta("touch_pressed", false):
-					card_button.set_meta("touch_hover_active", true)
-					card_button.set_meta("skip_next_press", true) # กันไม่ให้ปล่อยแล้วจั่ว
-					_on_player_hover(card_button)
-			)
-
-		else:
-			# ปล่อยนิ้ว
-			card_button.set_meta("touch_pressed", false)
-
-			if card_button.get_meta("touch_hover_active", false):
-				card_button.set_meta("touch_hover_active", false)
-				_on_player_not_hover(card_button)
-
-
-func _on_player_deck_pressed_wrapper(card_button: TextureButton) -> void:
-	# ถ้าเพิ่ง long-press เพื่อดูข้อมูล → ไม่ให้จั่วตอนปล่อย
-	if card_button.get_meta("skip_next_press", false):
-		card_button.set_meta("skip_next_press", false)
-		return
-
-	# ไม่งั้น = ทำงานเดิม
-	_on_player_deck_pressed(card_button)
-
-#--------------------------------------------------------

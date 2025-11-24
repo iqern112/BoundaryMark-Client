@@ -1089,7 +1089,6 @@ autowrap_mode = 3
 libraries = {
 &"": SubResource("AnimationLibrary_kkkcx")
 }
-autoplay = "loop"
 
 [node name="bar" type="TextureRect" parent="superloading/loading"]
 layout_mode = 0

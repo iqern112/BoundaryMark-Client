@@ -1,11 +1,115 @@
 [gd_scene load_steps=28 format=3 uid="uid://dmbm4q5u518ga"]
 
-[ext_resource type="Script" uid="uid://bolidia4g5wnh" path="res://scripts/auth_page.gd" id="1_l5wkr"]
 [ext_resource type="Texture2D" uid="uid://b7676ots72s2v" path="res://asset/auth_page/auth_bg01.png" id="2_bswa5"]
 [ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="3_orwcm"]
 [ext_resource type="Texture2D" uid="uid://l01mc1ap7r81" path="res://asset/auth_page/shape_tag.png" id="4_l5wkr"]
 [ext_resource type="Texture2D" uid="uid://dqnto2i14l5mt" path="res://asset/auth_page/mid_tag.png" id="5_1rjpw"]
 [ext_resource type="Texture2D" uid="uid://587l3r65fjk2" path="res://asset/auth_page/shape_tag2.png" id="5_l5wkr"]
+
+[sub_resource type="GDScript" id="GDScript_orwcm"]
+script/source = "extends Control
+
+@onready var main_node = get_node(\"/root/main\")
+@onready var autoclose_popup = get_node(\"/root/main/autoclose_popup\")
+@onready var noautoclose_popup = get_node(\"/root/main/noautoclose_popup\")
+@onready var request: HTTPRequest = $HTTPVerify
+
+var request_start_time: int
+var id_token = null
+
+func _ready():
+	Firebase.Auth.login_succeeded.connect(on_login_succeeded)
+	Firebase.Auth.signup_succeeded.connect(on_signup_succeeded)
+	Firebase.Auth.login_failed.connect(on_login_failed)
+	Firebase.Auth.signup_failed.connect(on_signup_failed)
+
+func on_login_succeeded(auth: Dictionary):
+	if auth.has(\"idtoken\"):
+		id_token = auth.idtoken
+		print(\"✅ ID Token: %s\" % id_token)
+		send_token_to_server(id_token)
+	else:
+		autoclose_popup.show_errorautoclose(\"id_token not found in auth\")
+
+func on_signup_succeeded(auth: Dictionary):
+	print(\"✅ Signup Auth Object: %s\" % auth)
+	if auth.has(\"idtoken\"):
+		id_token = auth.idtoken
+		print(\"✅ ID Token: %s\" % id_token)
+		Firebase.Auth.save_auth(auth)
+		send_token_to_server(id_token)
+	else:
+		autoclose_popup.show_errorautoclose(\"❌ id_token not found in auth\")
+
+func on_login_failed(_code: int, message: String):
+	print(\"❌ Login failed: %s (Code: %d)\" % [message, _code])
+	noautoclose_popup.show_error(\"❌ Login failed: %s (Code: %d)\" % [message, _code])
+
+func on_signup_failed(_code: int, message: String):
+	print(\"❌ Signup failed: %s (Code: %d)\" % [message, _code])
+	noautoclose_popup.show_error(\"❌ Signup failed: %s (Code: %d)\" % [message, _code])
+
+func send_token_to_server(token: String):
+	print(\"⏱️ Start sending token\")
+	request_start_time = Time.get_ticks_msec()
+	var url = \"http://localhost:8000/verify\"
+	#var url = \"https://node-auth-server-1.onrender.com/verify\"
+	var headers = [\"Content-Type: application/json\"]
+	var body = JSON.stringify({\"idtoken\": token})
+	request.request_completed.connect(_on_token_verified, CONNECT_ONE_SHOT)
+	var err = request.request(url, headers, HTTPClient.METHOD_POST, body)
+	if err != OK:
+		noautoclose_popup.show_error(\"❌ Failed to send request: %s\" % error_to_string(err))
+
+# auth_page.gd
+func _on_token_verified(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray):
+	var duration = Time.get_ticks_msec() - request_start_time
+	print(\"✅ Token verified in %d ms\" % duration)
+	var response_text = body.get_string_from_utf8()
+	print(\"📦 Response: %s\" % response_text)
+	var response = JSON.parse_string(response_text)
+	if response_code == 200 && response.success:
+		if id_token:
+			print(\"🔗 Connecting to WebSocket with token\")
+			var ws_manager = get_node(\"/root/main/ws_manager\")
+			ws_manager.connect_to_websocket(id_token)
+			ws_manager.ws_connected.connect(_on_ws_connected, CONNECT_ONE_SHOT)
+			ws_manager.ws_error.connect(_on_ws_error, CONNECT_ONE_SHOT)
+		else:
+			print(\"❌ No id_token available\")
+			noautoclose_popup.show_error(\"❌ No id_token available\")
+	else:
+		print(\"❌ Auth failed: %s\" % response.error)
+		noautoclose_popup.show_error(\"❌ Auth failed: %s\" % response.error)
+
+func _on_ws_connected():
+	print(\"✅ WebSocket connected and authenticated\")
+	main_node._load_scene(\"lobby\")
+
+func _on_ws_error(error: String):
+	print(\"❌ WebSocket connection failed: %s\" % error)
+	noautoclose_popup.show_error(\"❌ WebSocket connection failed: %s\" % error)
+
+func error_to_string(err: int) -> String:
+	match err:
+		ERR_CANT_CONNECT:
+			return \"Cannot connect to host\"
+		ERR_CANT_RESOLVE:
+			return \"Cannot resolve hostname\"
+		ERR_TIMEOUT:
+			return \"Connection timed out\"
+		_:
+			return \"Unknown error: %d\" % err
+
+func _on_anonymous_pressed() -> void:
+	Firebase.Auth.login_anonymous()
+
+func _on_go_login_pressed() -> void:
+	main_node._load_scene(\"login\")
+
+func _on_go_register_pressed() -> void:
+	main_node._load_scene(\"register\")
+"
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0cau"]
 texture = ExtResource("4_l5wkr")
@@ -146,7 +250,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_l5wkr")
+script = SubResource("GDScript_orwcm")
 
 [node name="backgound" type="TextureRect" parent="."]
 layout_mode = 1

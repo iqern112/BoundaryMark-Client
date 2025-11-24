@@ -160,6 +160,8 @@ func _on_ws_message_received(data: Dictionary) -> void:
 		"error":
 			if error_popup:
 				error_popup.show_error("❌ Error: %s" % data.error)
+				if(data.error == "No room_id"):
+					$re_join.visible = false
 			else:
 				print("❌ Error: %s" % data.error)
 		"lobby-state":
