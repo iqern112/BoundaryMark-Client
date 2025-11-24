@@ -1156,6 +1156,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+			_attach_touch_hover(card_button)
 			if all_info_p_card["players"][p_id].has("count_deck"):
 				var new_count = card_button.get_node("count_deck")
 				var new_count_deck = card_button.get_node("count_deck/count")
@@ -1203,16 +1204,16 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 		if O_index == 2:
 			print("not")
 		else:
-			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+			card_button.pressed.connect(_on_player_deck_pressed_wrapper.bind(card_button))
 	elif  num_p == 4:
 		if O_index == 2:
 			print("not")
 		elif O_index == 3:
 			print("not")
 		else:
-			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+			card_button.pressed.connect(_on_player_deck_pressed_wrapper.bind(card_button))
 	else:
-		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+		card_button.pressed.connect(_on_player_deck_pressed_wrapper.bind(card_button))
 	card_button.custom_minimum_size = Vector2(100, 159)  # กำหนดขนาดปุ่มการ์ด
 	card_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวนอน
 	card_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวตั้ง
@@ -2719,3 +2720,58 @@ func open_and_close(card_button):
 func _on_leave_pressed() -> void:
 	$leave_panel.visible = true
 	$leave.visible = false
+
+#--------------------------------------------------------
+#hover toch
+const LONG_PRESS_HOVER_TIME := 1.0  # ค้าง 1 วิ
+
+func _attach_touch_hover(card_button: TextureButton) -> void:
+	# ตัวแปรสถานะเก็บใน meta (ไม่ต้องทำสคริปต์ใหม่)
+	card_button.set_meta("touch_pressed", false)
+	card_button.set_meta("touch_hover_active", false)
+	card_button.set_meta("skip_next_press", false)
+
+	# ต่อ gui_input เพื่อจับทัช
+	if not card_button.gui_input.is_connected(_on_card_gui_input.bind(card_button)):
+		card_button.gui_input.connect(_on_card_gui_input.bind(card_button))
+
+
+func _on_card_gui_input(event: InputEvent, card_button: TextureButton) -> void:
+	# ใช้เฉพาะจอสัมผัส (iPad/tablet/มือถือ)
+	if not (DisplayServer.is_touchscreen_available() or OS.has_feature("mobile")):
+		return
+
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			# เริ่มค้าง
+			card_button.set_meta("touch_pressed", true)
+
+			# ตั้ง timer ค้าง 1 วิ
+			var t := get_tree().create_timer(LONG_PRESS_HOVER_TIME)
+			t.timeout.connect(func():
+				# ถ้ายังนิ้วค้างอยู่ = ถือว่า hover
+				if card_button.get_meta("touch_pressed", false):
+					card_button.set_meta("touch_hover_active", true)
+					card_button.set_meta("skip_next_press", true) # กันไม่ให้ปล่อยแล้วจั่ว
+					_on_player_hover(card_button)
+			)
+
+		else:
+			# ปล่อยนิ้ว
+			card_button.set_meta("touch_pressed", false)
+
+			if card_button.get_meta("touch_hover_active", false):
+				card_button.set_meta("touch_hover_active", false)
+				_on_player_not_hover(card_button)
+
+
+func _on_player_deck_pressed_wrapper(card_button: TextureButton) -> void:
+	# ถ้าเพิ่ง long-press เพื่อดูข้อมูล → ไม่ให้จั่วตอนปล่อย
+	if card_button.get_meta("skip_next_press", false):
+		card_button.set_meta("skip_next_press", false)
+		return
+
+	# ไม่งั้น = ทำงานเดิม
+	_on_player_deck_pressed(card_button)
+
+#--------------------------------------------------------

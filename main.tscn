@@ -1092,6 +1092,7 @@ libraries = {
 autoplay = "loop"
 
 [node name="bar" type="TextureRect" parent="superloading/loading"]
+layout_mode = 0
 offset_left = 375.0
 offset_top = 716.0
 offset_right = 1367.0

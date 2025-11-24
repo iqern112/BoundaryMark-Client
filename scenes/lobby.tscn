@@ -286,7 +286,6 @@ size_flags_vertical = 3
 [node name="create_room" type="PopupPanel" parent="."]
 initial_position = 1
 size = Vector2i(350, 500)
-visible = true
 theme_override_styles/panel = SubResource("StyleBoxTexture_jhtcy")
 script = ExtResource("12_a2vla")
 
