@@ -2420,8 +2420,151 @@ func _on_player_hover_not_scale(card_button: TextureButton):
 		
 
 func _on_player_focused(card_button: TextureButton):
-	focus = true
-	_on_player_hover(card_button)
+	var my_log_panel = get_node("/root/main/scene_holder/game/log")
+	for child in my_log_panel.get_children():
+		child.queue_free()
+	var _size
+	var log_info_panel = preload(log_info)
+	var new_log_info_panel = log_info_panel.instantiate()
+	var log = get_node("/root/main/scene_holder/game/log")
+	var type = card_button.get_meta("type",card_button)
+	var posi
+	var rotation_card
+	log.add_child(new_log_info_panel)
+	log.z_index = 999999
+	print("❌❌❌❌❌❌❌❌❌❌hover", card_button.get_meta("card_name",card_button))
+	if type == "land":
+		var card_name = card_button.get_meta("card_name",card_button)
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
+		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
+		var card_name_new = all_in_box.WONDER_INFO[card_name][0]
+		var ability = all_in_box.WONDER_INFO[card_name][1]
+		var description = all_in_box.WONDER_INFO[card_name][2]
+		log_name.text = str(card_name_new)
+		ability_text.text = str(ability)
+		description_text.text = str(description)
+		posi = card_button.global_position
+		rotation_card = card_button.rotation_degrees
+		_size = card_button.size
+		
+	elif type == "token":
+		var what = card_button.get_meta("what",card_button)
+		var card_name = card_button.get_meta("card_name",card_button)
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
+		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
+		var card_name_new = all_in_box.TOKEN_INFO[card_name][0]
+		var ability = all_in_box.TOKEN_INFO[card_name][1]
+		var description = all_in_box.TOKEN_INFO[card_name][2]
+		log_name.text = str(card_name_new)
+		ability_text.text = str(ability)
+		description_text.text = str(description)
+		_size = card_button.size
+		if str(what) == "box":
+			
+			print("box")
+			posi = card_button.get_screen_position()
+		else:
+			posi = card_button.global_position
+		
+		rotation_card = card_button.rotation_degrees
+		
+	elif type == "leader":
+		var card_name = card_button.get_meta("card_name",card_button)
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
+		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
+		var card_name_new = all_in_box.LEADER_INFO[card_name][0]
+		var ability = all_in_box.LEADER_INFO[card_name][1]
+		var description = all_in_box.LEADER_INFO[card_name][2]
+		log_name.text = str(card_name_new)
+		ability_text.text = str(ability)
+		description_text.text = str(description)
+		posi = card_button.global_position
+		rotation_card = card_button.rotation_degrees
+		_size = card_button.size
+	elif type == "war":
+		var card_name = "war"
+		var what = card_button.get_meta("what",card_button)
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
+		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
+		var card_name_new = all_in_box.war[card_name][0]
+		var ability = all_in_box.war[card_name][1]
+		var description = all_in_box.war[card_name][2]
+		log_name.text = str(card_name_new)
+		ability_text.text = str(ability)
+		description_text.text = str(description)
+		if str(what) == "box":
+			
+			print("box")
+			posi = card_button.get_screen_position()
+		else:
+			posi = card_button.global_position
+		
+		rotation_card = card_button.rotation_degrees
+		_size = card_button.size
+		
+	else:
+		var card_name = card_button.get_meta("card_name",card_button)
+		var left = card_button.get_meta("left",card_button)
+		var what = card_button.get_meta("what",card_button)
+		var value = card_database.CARDS[card_name][0]
+		_size = card_button.size
+		
+		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
+		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
+		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
+		var card_name_new = all_in_box.CARDS_INFO[card_name][0]
+		var ability = all_in_box.CARDS_INFO[card_name][1]
+		var description = all_in_box.CARDS_INFO[card_name][2]
+		log_name.text = str(card_name_new)
+		if (card_name == "asset_3" || card_name == "science_3"):
+			ability_text.text = str(ability) + "(Can Use "+str(left)+" Time)"
+		else:
+			ability_text.text = str(ability)
+		description_text.text = str(description)
+		if str(what) == "gold":
+			posi = card_button.global_position
+		elif str(what) == "box":
+			
+			print("box")
+			posi = card_button.get_screen_position()
+		else:
+			posi = card_button.get_parent().global_position
+		rotation_card = card_button.get_parent().rotation_degrees
+	#await get_tree().process_frame
+	var size_info = new_log_info_panel.get_node("VBoxContainer").size
+	#new_log_info_panel.size = Vector2(size_info.x+100,size_info.y+128)
+	#await get_tree().process_frame
+	#new_log_info_panel.reset_size()
+	var log_size = new_log_info_panel.size
+	var screen_size = get_viewport().get_visible_rect().size
+	print("roto:",rotation_card)
+	print("screen_size:",screen_size)
+	print("posi:",posi)
+	print("size:",size_info)
+	print("log",log_size)
+	if rotation_card == 0.0:
+		posi += Vector2(_size.x,0)
+		posi -= Vector2(0,200)
+		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
+		print("new::",posi)
+	elif rotation_card == 90:
+		posi += Vector2(_size.y,0)
+		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
+	elif rotation_card == 180:
+		posi -= Vector2(0,_size.y)
+		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
+	elif rotation_card == 270:
+		posi += Vector2(_size.x,0)
+		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
+		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
+	new_log_info_panel.position = posi
 	
 func _on_player_hover(card_button: TextureButton):
 	var my_log_panel = get_node("/root/main/scene_holder/game/log")
@@ -2745,10 +2888,24 @@ func _on_leave_pressed() -> void:
 
 
 func _on_gui_input(event: InputEvent, card_button) -> void:
-	if event is InputEventScreenTouch  and event.pressed:
-		focus = true
-		_on_player_hover(card_button)
+	if event is InputEventMouseButton   and event.pressed:
+		if event.button_index == MOUSE_BUTTON_RIGHT:
+			focus = true
+			print("focus:",focus)
+			_on_player_hover(card_button)
+			var box = get_node("/root/main/scene_holder/game/box")
+			if box != null:
+					for child in box.get_children():
+							child.visible = true
 	elif event is InputEventScreenTouch  and not event.pressed:
 		focus = false
+		print("focus:1",focus)
 		_on_player_not_hover(card_button)
 	
+
+
+func _on_gui_input_game(event: InputEvent) -> void:
+	if event is InputEventMouseButton   and not event.pressed:
+		focus = false
+	elif event is InputEventScreenTouch  and not event.pressed:
+		focus = false

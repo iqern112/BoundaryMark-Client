@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://dy1nrvcj8gxif"]
 
 [ext_resource type="Texture2D" uid="uid://balu63g17nw1f" path="res://asset/game_page/info.png" id="1_lli0j"]
-[ext_resource type="Script" uid="uid://f8x0ivgih12x" path="res://Scenes/log_info.gd" id="2_7orry"]
+[ext_resource type="Script" uid="uid://f8x0ivgih12x" path="res://scenes/log_info.gd" id="2_7orry"]
 [ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="2_feoc2"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_feoc2"]
