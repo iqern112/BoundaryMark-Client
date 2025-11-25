@@ -2886,18 +2886,15 @@ func _on_leave_pressed() -> void:
 	$leave_panel.visible = true
 	$leave.visible = false
 
-
+var c_ppp
 func _on_gui_input(event: InputEvent, card_button) -> void:
-	if event is InputEventMouseButton   and event.pressed:
-		if event.button_index == MOUSE_BUTTON_RIGHT:
+	if event is InputEventScreenTouch:
+		if event.pressed:
 			focus = true
-			print("focus:",focus)
-			_on_player_hover(card_button)
-			var box = get_node("/root/main/scene_holder/game/box")
-			if box != null:
-					for child in box.get_children():
-							child.visible = true
+			c_ppp = card_button
+			$Timer_tap.start()
 	elif event is InputEventScreenTouch  and not event.pressed:
+		$Timer_tap.stop()
 		focus = false
 		print("focus:1",focus)
 		_on_player_not_hover(card_button)
@@ -2906,6 +2903,18 @@ func _on_gui_input(event: InputEvent, card_button) -> void:
 
 func _on_gui_input_game(event: InputEvent) -> void:
 	if event is InputEventMouseButton   and not event.pressed:
+		$Timer_tap.stop()
 		focus = false
 	elif event is InputEventScreenTouch  and not event.pressed:
+		$Timer_tap.stop()
 		focus = false
+
+
+func _on_timer_tap_timeout() -> void:
+	if focus:
+		_on_player_hover(c_ppp)
+		var box = get_node("/root/main/scene_holder/game/box")
+		if box != null:
+			for child in box.get_children():
+				child.visible = true
+		$Timer_tap.stop()

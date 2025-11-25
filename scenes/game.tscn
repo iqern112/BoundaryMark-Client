@@ -374,9 +374,13 @@ libraries = {
 &"": SubResource("AnimationLibrary_85qyi")
 }
 
+[node name="Timer_tap" type="Timer" parent="."]
+wait_time = 0.5
+
 [connection signal="gui_input" from="." to="." method="_on_gui_input_game"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="leave" to="." method="_on_leave_pressed"]
 [connection signal="pressed" from="score_board" to="." method="_on_score_board_pressed"]
 [connection signal="pressed" from="leave_panel/Control/no" to="leave_panel" method="_on_no_pressed"]
 [connection signal="pressed" from="leave_panel/Control/yes" to="leave_panel" method="_on_yes_pressed"]
+[connection signal="timeout" from="Timer_tap" to="." method="_on_timer_tap_timeout"]
