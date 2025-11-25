@@ -1,5 +1,5 @@
 extends PopupPanel
 
 
-func _on_popup_hide() -> void:
-	pass
+func _ready():
+	$".".exclusive = false

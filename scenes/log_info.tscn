@@ -14,6 +14,8 @@ texture_margin_bottom = 50.0
 [node name="log_info" type="PopupPanel"]
 size = Vector2i(350, 274)
 visible = true
+mouse_passthrough = true
+exclude_from_capture = true
 theme_override_styles/panel = SubResource("StyleBoxTexture_feoc2")
 script = ExtResource("2_7orry")
 

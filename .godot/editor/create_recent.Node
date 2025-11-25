@@ -1,7 +1,8 @@
+TouchScreenButton
+CanvasLayer
 Timer
 TextureRect
 AnimationPlayer
-CanvasLayer
 Control
 Label
 AudioStreamPlayer2D
@@ -11,4 +12,3 @@ ScrollContainer
 VScrollBar
 Button
 HBoxContainer
-VBoxContainer

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://wautfleel1kr"]
+[gd_scene load_steps=22 format=3 uid="uid://wautfleel1kr"]
 
 [ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
 [ext_resource type="Texture2D" uid="uid://cqusy55r5nwra" path="res://asset/game_page/game_UI (4).png" id="2_nnt18"]
@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://cipkyqgx4q4tp" path="res://asset/33.png" id="6_lknxd"]
 [ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="7_ckj55"]
 [ext_resource type="Texture2D" uid="uid://cophdjv85n4sw" path="res://asset/game_page/error_01.png" id="15_ca42v"]
+[ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="17_ewbju"]
 [ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
 [ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/notify.png" id="80_7sqp1"]
 [ext_resource type="FontFile" uid="uid://cvmcw4wi3jnby" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Regular.ttf" id="80_ifeo7"]
@@ -377,6 +378,11 @@ libraries = {
 [node name="Timer_tap" type="Timer" parent="."]
 wait_time = 0.5
 
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+scale = Vector2(2.13556, 1.54571)
+texture_normal = ExtResource("17_ewbju")
+
 [connection signal="gui_input" from="." to="." method="_on_gui_input_game"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
 [connection signal="pressed" from="leave" to="." method="_on_leave_pressed"]
@@ -384,3 +390,4 @@ wait_time = 0.5
 [connection signal="pressed" from="leave_panel/Control/no" to="leave_panel" method="_on_no_pressed"]
 [connection signal="pressed" from="leave_panel/Control/yes" to="leave_panel" method="_on_yes_pressed"]
 [connection signal="timeout" from="Timer_tap" to="." method="_on_timer_tap_timeout"]
+[connection signal="released" from="TouchScreenButton" to="." method="_on_touch_screen_button_released"]

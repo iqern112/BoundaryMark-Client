@@ -2918,3 +2918,9 @@ func _on_timer_tap_timeout() -> void:
 			for child in box.get_children():
 				child.visible = true
 		$Timer_tap.stop()
+
+
+func _on_touch_screen_button_released() -> void:
+	print("focus:12",focus)
+	$Timer_tap.stop()
+	focus = false
