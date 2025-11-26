@@ -1,0 +1,101 @@
+[gd_scene load_steps=7 format=3 uid="uid://iythmmi6261b"]
+
+[ext_resource type="Texture2D" uid="uid://di621qfo7bcr7" path="res://asset/room_page/brown.png" id="1_6bmen"]
+[ext_resource type="Texture2D" uid="uid://bnm5w7bxuc1rs" path="res://asset/room_page/frame.png" id="2_ebfrm"]
+[ext_resource type="Texture2D" uid="uid://etwiwisd88k0" path="res://asset/room_page/num.png" id="3_vf72s"]
+[ext_resource type="Texture2D" uid="uid://1h6b7kjxxd7p" path="res://asset/room_page/shape_tag.png" id="4_fr51e"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="5_ym5xi"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qquy3"]
+texture = ExtResource("4_fr51e")
+
+[node name="PlayerScore" type="Control"]
+custom_minimum_size = Vector2(480, 120)
+layout_mode = 3
+anchors_preset = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 10.0
+offset_right = 465.0
+offset_bottom = 110.0
+theme_override_constants/separation = 5
+
+[node name="Control" type="Control" parent="HBoxContainer"]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+
+[node name="color" type="TextureRect" parent="HBoxContainer/Control"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("1_6bmen")
+
+[node name="frame" type="TextureRect" parent="HBoxContainer/Control"]
+custom_minimum_size = Vector2(120, 120)
+layout_mode = 0
+offset_right = 120.0
+offset_bottom = 120.0
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("2_ebfrm")
+
+[node name="leader" type="TextureRect" parent="HBoxContainer/Control"]
+layout_mode = 0
+offset_left = 7.25
+offset_top = 6.25
+offset_right = 127.25
+offset_bottom = 126.25
+scale = Vector2(0.68, 0.68)
+texture = ExtResource("3_vf72s")
+
+[node name="Panel" type="Panel" parent="HBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_qquy3")
+
+[node name="UsernameLabel" type="Label" parent="HBoxContainer/Panel"]
+layout_mode = 2
+offset_left = 40.0
+offset_top = 16.0
+offset_right = 126.0
+offset_bottom = 49.0
+theme = ExtResource("5_ym5xi")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "name"
+
+[node name="TitleLabel" type="Label" parent="HBoxContainer/Panel"]
+layout_mode = 2
+offset_left = 42.0
+offset_top = 49.0
+offset_right = 121.0
+offset_bottom = 82.0
+theme = ExtResource("5_ym5xi")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "title"
+
+[node name="score" type="Label" parent="HBoxContainer/Panel"]
+layout_mode = 2
+offset_left = 161.0
+offset_top = 17.0
+offset_right = 240.0
+offset_bottom = 50.0
+theme = ExtResource("5_ym5xi")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "score"
+
+[node name="ranking" type="Label" parent="HBoxContainer/Panel"]
+layout_mode = 2
+offset_left = 161.0
+offset_top = 49.0
+offset_right = 267.0
+offset_bottom = 82.0
+theme = ExtResource("5_ym5xi")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "status"

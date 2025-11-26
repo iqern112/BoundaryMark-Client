@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dnhqlwarb1vhi"
+path="res://.godot/imported/Wii Shop Channel Main Theme (HQ).mp3-d23f26da54e3eb8ca02903f267388970.mp3str"
+
+[deps]
+
+source_file="res://asset/loading/Wii Shop Channel Main Theme (HQ).mp3"
+dest_files=["res://.godot/imported/Wii Shop Channel Main Theme (HQ).mp3-d23f26da54e3eb8ca02903f267388970.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
