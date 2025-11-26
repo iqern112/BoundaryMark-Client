@@ -390,5 +390,4 @@ texture_normal = ExtResource("17_ewbju")
 [connection signal="pressed" from="leave_panel/Control/no" to="leave_panel" method="_on_no_pressed"]
 [connection signal="pressed" from="leave_panel/Control/yes" to="leave_panel" method="_on_yes_pressed"]
 [connection signal="timeout" from="Timer_tap" to="." method="_on_timer_tap_timeout"]
-[connection signal="pressed" from="TouchScreenButton" to="." method="_on_touch_screen_button_pressed"]
 [connection signal="released" from="TouchScreenButton" to="." method="_on_touch_screen_button_released"]
