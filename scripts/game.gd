@@ -17,6 +17,7 @@ const box_scenes = "res://scenes/box.tscn"
 const ingot = "res://scenes/ingot.tscn"
 const leave = "res://scenes/leave_sure.tscn"
 
+var c_ppp
 var focus = false
 var ignore_toggle = true
 var moew_can
@@ -2889,7 +2890,7 @@ func _on_leave_pressed() -> void:
 	$leave_panel.visible = true
 	$leave.visible = false
 
-var c_ppp
+
 func _on_gui_input(event: InputEvent, card_button) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
@@ -2927,10 +2928,14 @@ func _on_touch_screen_button_released() -> void:
 	print("focus:12",focus)
 	$Timer_tap.stop()
 	focus = false
+	
 	var my_log_panel = get_node("/root/main/scene_holder/game/log")
 	if my_log_panel != null:
 		for child in my_log_panel.get_children():
 				child.queue_free()
+	if c_ppp != null:
+		_on_player_hover_not_scale(c_ppp)
+		c_ppp = null
 
 
 func _on_touch_screen_button_pressed() -> void:

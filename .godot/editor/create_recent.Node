@@ -1,3 +1,4 @@
+VideoStreamPlayer
 PanelContainer
 TouchScreenButton
 CanvasLayer
@@ -12,4 +13,3 @@ Panel
 ScrollContainer
 VScrollBar
 Button
-HBoxContainer

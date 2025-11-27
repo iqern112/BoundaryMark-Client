@@ -65,7 +65,7 @@
 [ext_resource type="Texture2D" uid="uid://btl5qtii2wg66" path="res://asset/token/tactics.png" id="62_c2n8d"]
 [ext_resource type="Texture2D" uid="uid://dxagia4mqelku" path="res://asset/token/urbanism.png" id="63_wy5fy"]
 [ext_resource type="Texture2D" uid="uid://cq08iuk06vjbp" path="res://asset/token/warfare_efficiency.png" id="64_gx4rg"]
-[ext_resource type="Texture2D" uid="uid://dlmsgk6kg601i" path="res://asset/loading/328505875_500931245529335_1372329949859550027_n.jpg" id="66_1vm84"]
+[ext_resource type="Texture2D" uid="uid://dlmsgk6kg601i" path="res://asset/loading/5.jpg" id="66_1vm84"]
 [ext_resource type="Texture2D" uid="uid://bt5fkydvqcnvs" path="res://asset/asset_4.png" id="67_cyx1q"]
 [ext_resource type="Script" uid="uid://bh8har7sg1bfq" path="res://loading.gd" id="67_wu3dr"]
 [ext_resource type="AudioStream" uid="uid://dnhqlwarb1vhi" path="res://asset/loading/Wii Shop Channel Main Theme (HQ).mp3" id="68_cyx1q"]
@@ -142,7 +142,7 @@ tracks/1/keys = {
 "times": PackedFloat32Array(0, 3, 3.5, 6.5),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1), Color(1, 1, 1, 1)]
 }
 tracks/2/type = "method"
 tracks/2/imported = false
@@ -1038,17 +1038,17 @@ metadata/card_name = "warfare_efficiency"
 [node name="superloading" type="CanvasLayer" parent="."]
 visible = false
 
-[node name="Secen1" type="TextureRect" parent="superloading"]
-offset_right = 1925.0
-offset_bottom = 1081.0
-texture = ExtResource("66_1vm84")
-expand_mode = 1
-
 [node name="Secen2" type="TextureRect" parent="superloading"]
 modulate = Color(1, 1, 1, 0)
 offset_right = 1925.0
 offset_bottom = 1081.0
 texture = ExtResource("67_cyx1q")
+expand_mode = 1
+
+[node name="Secen1" type="TextureRect" parent="superloading"]
+offset_right = 1925.0
+offset_bottom = 1081.0
+texture = ExtResource("66_1vm84")
 expand_mode = 1
 
 [node name="loading" type="TextureRect" parent="superloading"]
