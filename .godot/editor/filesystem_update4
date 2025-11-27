@@ -1,6 +1,0 @@
-res://Scenes/game.tscn
-res://scenes/theme/basic_theme.tres
-res://Scenes/popup_scale.gd
-res://scenes/auth_page.tscn
-res://scripts/websocket_manager.gd
-res://scenes/game.tscn
