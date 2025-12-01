@@ -1,3 +1,5 @@
+PopupPanel
+TextureButton
 VideoStreamPlayer
 PanelContainer
 TouchScreenButton
@@ -8,8 +10,6 @@ AnimationPlayer
 Control
 Label
 AudioStreamPlayer2D
-TextureButton
 Panel
 ScrollContainer
 VScrollBar
-Button

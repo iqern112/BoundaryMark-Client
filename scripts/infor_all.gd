@@ -27,7 +27,7 @@ const INFO_PANEL_SCENE_PATH := "res://scenes/log_info.tscn"
 ]
 
 @onready var _info_panel_scene: PackedScene = preload(INFO_PANEL_SCENE_PATH)
-var _info_panel_inst: PopupPanel = null
+var _info_panel_inst: PanelContainer = null
 
 func _ready() -> void:
 	_connect_all_buttons()

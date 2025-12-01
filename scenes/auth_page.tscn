@@ -1,10 +1,14 @@
-[gd_scene load_steps=28 format=3 uid="uid://dmbm4q5u518ga"]
+[gd_scene load_steps=32 format=3 uid="uid://dmbm4q5u518ga"]
 
 [ext_resource type="Texture2D" uid="uid://b7676ots72s2v" path="res://asset/auth_page/auth_bg01.png" id="2_bswa5"]
 [ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="3_orwcm"]
 [ext_resource type="Texture2D" uid="uid://l01mc1ap7r81" path="res://asset/auth_page/shape_tag.png" id="4_l5wkr"]
 [ext_resource type="Texture2D" uid="uid://dqnto2i14l5mt" path="res://asset/auth_page/mid_tag.png" id="5_1rjpw"]
 [ext_resource type="Texture2D" uid="uid://587l3r65fjk2" path="res://asset/auth_page/shape_tag2.png" id="5_l5wkr"]
+[ext_resource type="Texture2D" uid="uid://m278ekt30ed6" path="res://asset/auth_page/blur_01.png" id="6_bswa5"]
+[ext_resource type="Texture2D" uid="uid://c6l3i1o0p4dvv" path="res://asset/auth_page/scoll_1.png" id="7_03v3m"]
+[ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="8_p0ji5"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="9_atbg3"]
 
 [sub_resource type="GDScript" id="GDScript_orwcm"]
 script/source = "extends Control
@@ -355,6 +359,92 @@ text = "Login"
 script = SubResource("GDScript_l5wkr")
 
 [node name="HTTPVerify" type="HTTPRequest" parent="."]
+
+[node name="creator" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -909.0
+offset_top = 417.0
+offset_right = -739.0
+offset_bottom = 497.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(85, 40)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_orwcm")
+theme_override_font_sizes/font_size = 35
+theme_override_styles/focus = SubResource("StyleBoxTexture_7rja6")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3bkdu")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6e7gr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wfuwu")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_wfuwu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ckl4u")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vo11a")
+theme_override_styles/normal = SubResource("StyleBoxTexture_bswa5")
+text = "creator"
+script = SubResource("GDScript_l5wkr")
+
+[node name="blur_backgound" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_bswa5")
+
+[node name="setting" type="TextureRect" parent="blur_backgound"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -298.0
+offset_top = -390.5
+offset_right = 298.0
+offset_bottom = 390.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_03v3m")
+
+[node name="setting_Label" type="Label" parent="blur_backgound/setting"]
+layout_mode = 2
+offset_left = 210.0
+offset_top = 57.0
+offset_right = 385.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_orwcm")
+theme_override_font_sizes/font_size = 50
+text = "Creator"
+horizontal_alignment = 1
+
+[node name="back" type="TextureButton" parent="blur_backgound/setting"]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 66.5
+offset_right = 566.0
+offset_bottom = 110.5
+pivot_offset = Vector2(21.5, 22)
+texture_normal = ExtResource("8_p0ji5")
+script = ExtResource("9_atbg3")
 
 [connection signal="pressed" from="anonymous" to="." method="_on_anonymous_pressed"]
 [connection signal="pressed" from="go_register" to="." method="_on_go_register_pressed"]
