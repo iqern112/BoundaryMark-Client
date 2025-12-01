@@ -1,7 +1,8 @@
-res://scenes/auth_page.tscn
+res://Scenes/game_panel.tscn
 res://scenes/theme/basic_theme.tres
 res://Scenes/popup_scale.gd
-res://Scenes/game_panel.tscn
+res://scripts/websocket_manager.gd
+res://scenes/auth_page.tscn
 res://Scenes/card.tscn
 res://Scenes/box.tscn
 res://Scenes/lobby.tscn
@@ -12,5 +13,4 @@ res://main.tscn
 res://Scenes/ingot.tscn
 res://Scenes/log_info.tscn
 res://scenes/game.tscn
-res://loading.gd
-res://scripts/infor_all.gd
+res://scripts/game.gd

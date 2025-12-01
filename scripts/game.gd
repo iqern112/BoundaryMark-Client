@@ -276,7 +276,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 				await setup_first(data)
 				await re_evertihng()
 				await token_status()
-				await get_tree().create_timer(30).timeout
+				#await get_tree().create_timer(30).timeout
 				lo.stop()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
@@ -2388,6 +2388,8 @@ func _on_tween_finished(card_button,texture_path):
 
 
 func _on_player_deck_pressed(card_button: TextureButton):
+	if focus == true:
+		return
 	var moew_c = get_node("/root/main/scene_holder/game/cards/0/card/moew_click")
 	if moew_c != null:
 		moew_c.visible = false
@@ -2905,13 +2907,6 @@ func _on_gui_input(event: InputEvent, card_button) -> void:
 	
 
 
-func _on_gui_input_game(event: InputEvent) -> void:
-	if event is InputEventMouseButton   and not event.pressed:
-		$Timer_tap.stop()
-		focus = false
-	elif event is InputEventScreenTouch  and not event.pressed:
-		$Timer_tap.stop()
-		focus = false
 
 
 func _on_timer_tap_timeout() -> void:
