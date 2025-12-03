@@ -233,10 +233,10 @@ offset_left = 210.0
 offset_top = 124.5
 offset_right = 385.0
 offset_bottom = 187.5
+theme = ExtResource("8_vivmo")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("6_w48qg")
 theme_override_font_sizes/font_size = 50
-text = "setting"
+text = "ตั้งค่า"
 horizontal_alignment = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/blur_backgound/setting"]
@@ -256,7 +256,7 @@ grow_vertical = 2
 [node name="Label" type="Label" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("8_vivmo")
-text = "Music"
+text = "เสียงเพลง"
 horizontal_alignment = 1
 
 [node name="music_control" type="HSlider" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
@@ -273,7 +273,7 @@ audio_bus_name = "music"
 [node name="Label2" type="Label" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]
 layout_mode = 2
 theme = ExtResource("8_vivmo")
-text = "SFX"
+text = "เสียงเอฟเฟค"
 horizontal_alignment = 1
 
 [node name="sfx_control" type="HSlider" parent="CanvasLayer/blur_backgound/setting/VBoxContainer"]

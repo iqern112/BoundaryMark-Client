@@ -1,6 +1,6 @@
 [gd_resource type="Theme" load_steps=7 format=3 uid="uid://danxwg2fwo03y"]
 
-[ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="1_2xhu6"]
+[ext_resource type="FontFile" uid="uid://f4n2r5jhnty8" path="res://fonts/Cinzel_Decorative,Mitr/Mitr/Mitr-Regular.ttf" id="1_2xhu6"]
 [ext_resource type="Texture2D" uid="uid://w4mk1uu48suo" path="res://asset/room_page/mid_tag.png" id="1_emc3l"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_2xhu6"]

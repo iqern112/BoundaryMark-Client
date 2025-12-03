@@ -79,18 +79,18 @@ func _ready() -> void:
 		return
 	
 	# ตั้งค่า OptionButton
-	max_players_option.add_item("max 2 player", 2)
-	max_players_option.add_item("max 3 player", 3)
-	max_players_option.add_item("max 4 player", 4)
+	max_players_option.add_item("สูงสุด 2 คน", 2)
+	max_players_option.add_item("สูงสุด 3 คน", 3)
+	max_players_option.add_item("สูงสุด 4 คน", 4)
 	max_players_option.select(0)
 	
-	mode_option.add_item("Repeatable", 0)
-	mode_option.add_item("Random", 1)
-	mode_option.add_item("Unique", 2)
+	mode_option.add_item("เลือกผู้นำซ้ำได้", 0)
+	mode_option.add_item("สุ่มผู้นำ", 1)
+	mode_option.add_item("เลือกผู้นำซ้ำไม่ได้", 2)
 	mode_option.select(0)
 	
-	status_option.add_item("Public", 0)
-	status_option.add_item("Private", 1)
+	status_option.add_item("สาถารณะ", 0)
+	status_option.add_item("ส่วนตัว", 1)
 	status_option.select(0)
 	
 	room_range_dropdown.add_item("Rooms 21-40", 1)

@@ -1,11 +1,13 @@
-[gd_scene load_steps=32 format=3 uid="uid://dmbm4q5u518ga"]
+[gd_scene load_steps=34 format=3 uid="uid://dmbm4q5u518ga"]
 
+[ext_resource type="FontFile" uid="uid://f4n2r5jhnty8" path="res://fonts/Cinzel_Decorative,Mitr/Mitr/Mitr-Regular.ttf" id="2_03v3m"]
 [ext_resource type="Texture2D" uid="uid://b7676ots72s2v" path="res://asset/auth_page/auth_bg01.png" id="2_bswa5"]
 [ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="3_orwcm"]
 [ext_resource type="Texture2D" uid="uid://l01mc1ap7r81" path="res://asset/auth_page/shape_tag.png" id="4_l5wkr"]
 [ext_resource type="Texture2D" uid="uid://dqnto2i14l5mt" path="res://asset/auth_page/mid_tag.png" id="5_1rjpw"]
 [ext_resource type="Texture2D" uid="uid://587l3r65fjk2" path="res://asset/auth_page/shape_tag2.png" id="5_l5wkr"]
 [ext_resource type="Texture2D" uid="uid://m278ekt30ed6" path="res://asset/auth_page/blur_01.png" id="6_bswa5"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="6_p0ji5"]
 [ext_resource type="Texture2D" uid="uid://c6l3i1o0p4dvv" path="res://asset/auth_page/scoll_1.png" id="7_03v3m"]
 [ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="8_p0ji5"]
 [ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="9_atbg3"]
@@ -284,7 +286,7 @@ theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_orwcm")
+theme_override_fonts/font = ExtResource("2_03v3m")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/focus = SubResource("StyleBoxTexture_p0cau")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3d2yt")
@@ -295,7 +297,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_03v3m")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_03v3m")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_03v3m")
 theme_override_styles/normal = SubResource("StyleBoxTexture_wbnyk")
-text = "guest"
+text = "บัญชีชั่วคราว"
 script = SubResource("GDScript_l5wkr")
 
 [node name="go_register" type="Button" parent="."]
@@ -305,13 +307,13 @@ offset_top = 67.0
 offset_right = -147.0
 offset_bottom = 183.0
 pivot_offset = Vector2(190, 58)
+theme = ExtResource("6_p0ji5")
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_orwcm")
 theme_override_font_sizes/font_size = 40
 theme_override_styles/focus = SubResource("StyleBoxTexture_mcocs")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_s7urh")
@@ -322,7 +324,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_etwca")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_urq0g")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_fok81")
 theme_override_styles/normal = SubResource("StyleBoxTexture_1rjpw")
-text = "register"
+text = "ลงทะเบียน"
 script = SubResource("GDScript_l5wkr")
 
 [node name="go_login" type="Button" parent="."]
@@ -339,13 +341,13 @@ offset_bottom = 190.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(150, 65)
+theme = ExtResource("6_p0ji5")
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_orwcm")
 theme_override_font_sizes/font_size = 50
 theme_override_styles/focus = SubResource("StyleBoxTexture_7rja6")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3bkdu")
@@ -355,7 +357,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_wfuwu")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ckl4u")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vo11a")
 theme_override_styles/normal = SubResource("StyleBoxTexture_bswa5")
-text = "Login"
+text = "ล็อกอิน"
 script = SubResource("GDScript_l5wkr")
 
 [node name="HTTPVerify" type="HTTPRequest" parent="."]
@@ -374,13 +376,13 @@ offset_bottom = 497.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(85, 40)
+theme = ExtResource("6_p0ji5")
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("3_orwcm")
 theme_override_font_sizes/font_size = 35
 theme_override_styles/focus = SubResource("StyleBoxTexture_7rja6")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3bkdu")
@@ -390,7 +392,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_wfuwu")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ckl4u")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vo11a")
 theme_override_styles/normal = SubResource("StyleBoxTexture_bswa5")
-text = "creator"
+text = "ผู้สร้าง"
 script = SubResource("GDScript_l5wkr")
 
 [node name="blur_backgound" type="TextureRect" parent="."]

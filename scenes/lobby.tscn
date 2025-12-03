@@ -163,6 +163,7 @@ offset_bottom = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(120, 50)
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -176,8 +177,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("16_0gjkf")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
 theme_override_styles/focus = SubResource("StyleBoxTexture_iulku")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_dfnwm")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_0jb4q")
@@ -187,7 +187,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_wjff0")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_h1rib")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_kn4i6")
 theme_override_styles/normal = SubResource("StyleBoxTexture_3jc85")
-text = "create room"
+text = "สร้างห้อง"
 script = ExtResource("7_dyhay")
 
 [node name="show_room" type="Button" parent="."]
@@ -204,6 +204,7 @@ offset_bottom = 130.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(95, 40)
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_disabled_color = Color(0.9, 0.9, 0.9, 1)
 theme_override_colors/font_hover_pressed_color = Color(0.9, 0.9, 0.9, 1)
 theme_override_colors/font_hover_color = Color(0.9, 0.9, 0.9, 1)
@@ -217,8 +218,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
 theme_override_colors/font_focus_color = Color(0.9, 0.9, 0.9, 1)
 theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
-theme_override_fonts/font = ExtResource("16_0gjkf")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
 theme_override_styles/focus = SubResource("StyleBoxTexture_6mek4")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_6mek4")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6mek4")
@@ -228,7 +228,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_6mek4")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_6mek4")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_6mek4")
 theme_override_styles/normal = SubResource("StyleBoxTexture_6mek4")
-text = "room list"
+text = "หาห้อง"
 script = ExtResource("7_dyhay")
 
 [node name="room_list" type="TextureRect" parent="."]
@@ -285,7 +285,7 @@ size_flags_vertical = 3
 
 [node name="create_room" type="PopupPanel" parent="."]
 initial_position = 1
-size = Vector2i(350, 500)
+size = Vector2i(400, 600)
 theme_override_styles/panel = SubResource("StyleBoxTexture_jhtcy")
 script = ExtResource("12_a2vla")
 
@@ -296,8 +296,8 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_right = 350.0
-offset_bottom = 500.0
+offset_right = 400.0
+offset_bottom = 600.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(175, 250.005)
@@ -309,10 +309,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -207.0
-offset_right = 100.0
-offset_bottom = 207.0
+offset_left = -96.0
+offset_top = -231.0
+offset_right = 104.0
+offset_bottom = 231.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(100, 127)
@@ -320,11 +320,11 @@ theme_override_constants/separation = 8
 
 [node name="max_player" type="Label" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_omrgh")
 theme_override_font_sizes/font_size = 20
-text = "max player"
+text = "จำนวนผู้เล่นสูงสุด"
 horizontal_alignment = 1
 
 [node name="max_playeropp" type="OptionButton" parent="create_room/Control/VBoxContainer"]
@@ -333,11 +333,11 @@ theme = ExtResource("13_o2i1r")
 
 [node name="Mode" type="Label" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_omrgh")
 theme_override_font_sizes/font_size = 20
-text = "Mode"
+text = "โหมดการเล่น"
 horizontal_alignment = 1
 
 [node name="Mode_opp" type="OptionButton" parent="create_room/Control/VBoxContainer"]
@@ -346,11 +346,11 @@ theme = ExtResource("13_o2i1r")
 
 [node name="Status" type="Label" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_omrgh")
 theme_override_font_sizes/font_size = 20
-text = "Status"
+text = "สถานะห้อง"
 horizontal_alignment = 1
 
 [node name="Statusopp" type="OptionButton" parent="create_room/Control/VBoxContainer"]
@@ -359,11 +359,11 @@ theme = ExtResource("13_o2i1r")
 
 [node name="turn_time_lb" type="Label" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_omrgh")
 theme_override_font_sizes/font_size = 20
-text = "Time Per Turn"
+text = "เวลาเล่นต่อเทิร์น/วินาที"
 horizontal_alignment = 1
 
 [node name="turn_time" type="OptionButton" parent="create_room/Control/VBoxContainer"]
@@ -388,11 +388,11 @@ popup/item_6/id = 6
 
 [node name="PasswordLabel" type="Label" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_omrgh")
 theme_override_font_sizes/font_size = 20
-text = "Password"
+text = "รหัสผ่าน"
 horizontal_alignment = 1
 
 [node name="PasswordInput" type="LineEdit" parent="create_room/Control/VBoxContainer"]
@@ -408,29 +408,17 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_lqo1b")
 alignment = 1
 secret = true
 
-[node name="create" type="Button" parent="create_room/Control"]
+[node name="create" type="Button" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
-offset_left = 75.0
-offset_top = 381.0
-offset_right = 275.0
-offset_bottom = 415.0
-pivot_offset = Vector2(100, 17)
-theme_override_fonts/font = ExtResource("5_omrgh")
+theme = ExtResource("13_o2i1r")
 theme_override_font_sizes/font_size = 20
-text = "Create"
-script = ExtResource("7_dyhay")
+text = "สร้าง"
 
-[node name="cancel_create_room" type="Button" parent="create_room/Control"]
+[node name="cancel_create_room" type="Button" parent="create_room/Control/VBoxContainer"]
 layout_mode = 2
-offset_left = 75.0
-offset_top = 423.0
-offset_right = 275.0
-offset_bottom = 457.0
-pivot_offset = Vector2(100, 17)
-theme_override_fonts/font = ExtResource("5_omrgh")
+theme = ExtResource("13_o2i1r")
 theme_override_font_sizes/font_size = 20
-text = "Cancel"
-script = ExtResource("7_dyhay")
+text = "ยกเลิก"
 
 [node name="JoinPasswordPopup" type="PopupPanel" parent="."]
 auto_translate_mode = 1
@@ -451,9 +439,9 @@ offset_top = 199.0
 offset_right = 250.0
 offset_bottom = 233.0
 pivot_offset = Vector2(100, 17)
-theme_override_fonts/font = ExtResource("5_omrgh")
+theme = ExtResource("13_o2i1r")
 theme_override_font_sizes/font_size = 20
-text = "Join"
+text = "ยืนยัน"
 script = ExtResource("7_dyhay")
 
 [node name="cancel_join" type="Button" parent="JoinPasswordPopup/Control"]
@@ -463,9 +451,9 @@ offset_top = 247.0
 offset_right = 250.0
 offset_bottom = 281.0
 pivot_offset = Vector2(100, 17)
-theme_override_fonts/font = ExtResource("5_omrgh")
+theme = ExtResource("13_o2i1r")
 theme_override_font_sizes/font_size = 20
-text = "Cancel"
+text = "ยกเลิก"
 script = ExtResource("7_dyhay")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="JoinPasswordPopup/Control"]
@@ -485,11 +473,11 @@ theme_override_constants/separation = 15
 
 [node name="PasswordLabel" type="Label" parent="JoinPasswordPopup/Control/VBoxContainer"]
 layout_mode = 2
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("5_omrgh")
 theme_override_font_sizes/font_size = 20
-text = "Password"
+text = "รหัสผ่าน"
 horizontal_alignment = 1
 
 [node name="PasswordInput" type="LineEdit" parent="JoinPasswordPopup/Control/VBoxContainer"]
@@ -620,6 +608,7 @@ offset_top = -127.0
 offset_right = -535.0
 offset_bottom = -27.0
 pivot_offset = Vector2(110, 50)
+theme = ExtResource("13_o2i1r")
 theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
 theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
@@ -633,8 +622,7 @@ theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
 theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("16_0gjkf")
-theme_override_font_sizes/font_size = 20
+theme_override_font_sizes/font_size = 30
 theme_override_styles/focus = SubResource("StyleBoxTexture_oipnb")
 theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_yad6j")
 theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_m1sns")
@@ -644,7 +632,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_rgcd7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_lqo1b")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_0gjkf")
 theme_override_styles/normal = SubResource("StyleBoxTexture_o2i1r")
-text = "Leader board"
+text = "อันดับคะแนน"
 script = ExtResource("7_dyhay")
 
 [node name="re_join" type="Button" parent="."]
@@ -727,8 +715,8 @@ texture = ExtResource("9_oipnb")
 [connection signal="pressed" from="show_room" to="." method="_on_show_room_pressed"]
 [connection signal="pressed" from="room_list/close" to="." method="_on_close_pressed"]
 [connection signal="item_selected" from="create_room/Control/VBoxContainer/turn_time" to="." method="_on_turn_time_item_selected"]
-[connection signal="pressed" from="create_room/Control/create" to="." method="_on_create_pressed"]
-[connection signal="pressed" from="create_room/Control/cancel_create_room" to="." method="_on_cancel_create_room_pressed"]
+[connection signal="pressed" from="create_room/Control/VBoxContainer/create" to="." method="_on_create_pressed"]
+[connection signal="pressed" from="create_room/Control/VBoxContainer/cancel_create_room" to="." method="_on_cancel_create_room_pressed"]
 [connection signal="pressed" from="JoinPasswordPopup/Control/confirm_join" to="." method="_on_confirm_join_pressed"]
 [connection signal="pressed" from="JoinPasswordPopup/Control/cancel_join" to="." method="_on_cancel_join_pressed"]
 [connection signal="pressed" from="LeaderboardPanel/close_leader" to="." method="_on_close_leader_pressed"]
