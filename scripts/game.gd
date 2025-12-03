@@ -2896,7 +2896,7 @@ func _on_leave_pressed() -> void:
 func _on_gui_input(event: InputEvent, card_button) -> void:
 	if event is InputEventScreenTouch:
 		if event.pressed:
-			focus = true
+			
 			c_ppp = card_button
 			$Timer_tap.start()
 	elif event is InputEventScreenTouch  and not event.pressed:
@@ -2910,13 +2910,13 @@ func _on_gui_input(event: InputEvent, card_button) -> void:
 
 
 func _on_timer_tap_timeout() -> void:
-	if focus:
-		_on_player_hover(c_ppp)
-		var box = get_node("/root/main/scene_holder/game/box")
-		if box != null:
-			for child in box.get_children():
-				child.visible = true
-		$Timer_tap.stop()
+	focus = true
+	_on_player_hover(c_ppp)
+	var box = get_node("/root/main/scene_holder/game/box")
+	if box != null:
+		for child in box.get_children():
+			child.visible = true
+	$Timer_tap.stop()
 
 
 func _on_touch_screen_button_released() -> void:

@@ -438,10 +438,12 @@ offset_bottom = 1075.0
 grow_horizontal = 2
 size_flags_horizontal = 5
 size_flags_vertical = 3
+mouse_filter = 0
 
 [node name="infor_all" type="Control" parent="game_info/g_inforoot/ScrollContainer"]
 custom_minimum_size = Vector2(1536, 3200)
 layout_mode = 2
+mouse_filter = 1
 script = ExtResource("18_ntx8l")
 
 [node name="Page" type="TextureRect" parent="game_info/g_inforoot/ScrollContainer/infor_all"]
@@ -463,6 +465,7 @@ offset_top = 2509.0
 offset_right = 410.0
 offset_bottom = 2609.0
 pivot_offset = Vector2(50, 50)
+mouse_filter = 1
 texture_normal = ExtResource("19_cegan")
 metadata/type = "leader"
 metadata/card_name = "Emperor_Caesar"
@@ -473,6 +476,7 @@ offset_left = 456.0
 offset_top = 2524.0
 offset_right = 496.0
 offset_bottom = 2564.0
+mouse_filter = 1
 
 [node name="TextureButton" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/Caesar_land"]
 layout_mode = 0
