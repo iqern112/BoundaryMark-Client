@@ -2749,6 +2749,8 @@ func endturn():pass
 
 func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 	print("❌❌❌_on_player_pressed_box:",player_key)
+	var close
+	close = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer2/Panel5/box/cross")
 	if !ignore_toggle:
 		return
 	var box = get_node("/root/main/scene_holder/game/box")
@@ -2758,16 +2760,19 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 					
 	ignore_toggle = false
 	for p in player_orders_new:
+		
 		if p != player_key:
 			print("❌❌❌p:",p)
 			print("❌❌❌player_key:",player_key)
 			var button = get_node("/root/main/scene_holder/game/" +str(p)+"/HBoxContainer2/Panel5/box")
+			
 			Sfx.play("box_open", -20.0)
 			button.button_pressed = false
 			
 			
 	ignore_toggle = true
 	if toggled_on:
+		
 		Sfx.play("box_open", -10.0)
 		var box_s = preload(box_scenes)
 		var pop_box = box_s.instantiate()
@@ -2777,6 +2782,8 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 		var new_box_s = pop_box.get_node("box")
 		var vbox = new_box_s.get_node("VBoxContainer")
 		var h_con = vbox.get_node("row1")
+		
+		close.visible = true
 		if player_token.has(player_key):
 			for token in player_token[player_key]:
 				var old_token = h_con.get_node("token"+str(count))
@@ -2854,6 +2861,7 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 		
 	else:
 		print("❌❌❌❌❌❌❌❌_on_player_notpressed_box:")
+		close.visible = false
 		if box != null:
 			for child in box.get_children():
 					child.queue_free()

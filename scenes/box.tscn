@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://clttmarphjog6"]
+[gd_scene load_steps=5 format=3 uid="uid://clttmarphjog6"]
 
 [ext_resource type="Texture2D" uid="uid://cmi8hmb16d06e" path="res://asset/game_page/box_in.png" id="1_c2ln5"]
 [ext_resource type="Texture2D" uid="uid://co6rngs2qedur" path="res://asset/game_page/black.png" id="2_c2ln5"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="2_y7274"]
 [ext_resource type="Texture2D" uid="uid://wujq8eonys8m" path="res://asset/game_page/victory.png" id="3_c2ln5"]
 
 [node name="box" type="Control"]
@@ -17,6 +18,26 @@ layout_mode = 0
 offset_right = 810.0
 offset_bottom = 480.0
 texture = ExtResource("1_c2ln5")
+
+[node name="Label" type="Label" parent="box"]
+layout_mode = 0
+offset_left = 212.0
+offset_top = 108.0
+offset_right = 334.0
+offset_bottom = 140.0
+theme = ExtResource("2_y7274")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "เก็บโทเคนเขียว"
+
+[node name="Label2" type="Label" parent="box"]
+layout_mode = 0
+offset_left = 445.0
+offset_top = 80.0
+offset_right = 650.0
+offset_bottom = 112.0
+theme = ExtResource("2_y7274")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "เก็บโทเคนคะแนนสงคราม"
 
 [node name="VBoxContainer" type="VBoxContainer" parent="box"]
 layout_mode = 1

@@ -279,7 +279,8 @@ func update_room_ui(room_state: Dictionary):
 	# แสดง/ซ่อนส่วนควบคุมการตั้งค่าสำหรับเจ้าของห้อง
 	var settings_container = $TabContainer/Settings/VBoxContainer
 	settings_container.visible = room_state["owner_uid"] == my_uid
-	var add_bot = settings_container.get_node("add_bot")
+	var add_bot = $add_bot
+	add_bot.visible = room_state["owner_uid"] == my_uid
 	add_bot.pressed.connect(_on_add_bot_pressed.bind(room_state["mode"], players_array))
 	# ล้างรายชื่อผู้เล่นเดิม
 	for child in player_list_container.get_children():

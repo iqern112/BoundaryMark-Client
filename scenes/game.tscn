@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://wautfleel1kr"]
+[gd_scene load_steps=21 format=3 uid="uid://wautfleel1kr"]
 
 [ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
 [ext_resource type="Texture2D" uid="uid://cqusy55r5nwra" path="res://asset/game_page/game_UI (4).png" id="2_nnt18"]
@@ -14,7 +14,6 @@
 [ext_resource type="FontFile" uid="uid://cvmcw4wi3jnby" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Regular.ttf" id="80_ifeo7"]
 [ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
 [ext_resource type="AudioStream" uid="uid://p1hd7uk7f160" path="res://asset/sfx/mega-horn-398654.mp3" id="82_7sqp1"]
-[ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="82_d5jaa"]
 [ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="83_d5jaa"]
 [ext_resource type="Script" uid="uid://cbff7lk3nk054" path="res://scripts/leave_panel.gd" id="83_k8ojv"]
 
@@ -212,7 +211,7 @@ offset_right = 161.0
 offset_bottom = 1058.0
 pivot_offset = Vector2(60, 30)
 theme = ExtResource("79_aujhx")
-text = "leave"
+text = "ออก"
 script = ExtResource("83_d5jaa")
 
 [node name="score_board" type="Button" parent="."]
@@ -319,11 +318,12 @@ offset_right = 118.0
 offset_bottom = 27.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = ExtResource("7_ckj55")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_fonts/font = ExtResource("82_d5jaa")
 theme_override_font_sizes/font_size = 20
-text = "WARNING!
-If you quit the game now, you will lose rank Points."
+text = "คำเตือน!
+ถ้าคุณออกจากเกมตอนนี้ 
+คุณจะสูญเสียคะแนนแรงค์"
 horizontal_alignment = 1
 autowrap_mode = 3
 
@@ -342,7 +342,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(43, 22)
 theme = ExtResource("79_aujhx")
-text = "NO"
+text = "กลับ"
 script = ExtResource("83_d5jaa")
 
 [node name="yes" type="Button" parent="leave_panel/Control"]
@@ -360,7 +360,7 @@ grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(43, 22)
 theme = ExtResource("79_aujhx")
-text = "YES"
+text = "ยืนยัน"
 script = ExtResource("83_d5jaa")
 
 [node name="leaderAb" type="TextureRect" parent="."]
@@ -379,6 +379,7 @@ libraries = {
 wait_time = 0.5
 
 [node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+visible = false
 self_modulate = Color(1, 1, 1, 0)
 scale = Vector2(2.13556, 1.54571)
 texture_normal = ExtResource("17_ewbju")

@@ -35,14 +35,14 @@ size_flags_vertical = 0
 theme = ExtResource("2_feoc2")
 theme_override_colors/font_color = Color(0.0431373, 0.196078, 0.490196, 1)
 theme_override_font_sizes/font_size = 22
-text = "Ability"
+text = "ความสามารถ"
 
 [node name="ability_text" type="Label" parent="VBoxContainer"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme = ExtResource("2_feoc2")
-theme_override_font_sizes/font_size = 16
-autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
 
 [node name="description" type="Label" parent="VBoxContainer"]
 custom_minimum_size = Vector2(250, 33)
@@ -52,11 +52,11 @@ size_flags_vertical = 0
 theme = ExtResource("2_feoc2")
 theme_override_colors/font_color = Color(0.0431373, 0.196078, 0.490196, 1)
 theme_override_font_sizes/font_size = 22
-text = "Description"
+text = "คำอธิบาย"
 
 [node name="description_text" type="Label" parent="VBoxContainer"]
 custom_minimum_size = Vector2(250, 0)
 layout_mode = 2
 theme = ExtResource("2_feoc2")
-theme_override_font_sizes/font_size = 16
-autowrap_mode = 2
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3

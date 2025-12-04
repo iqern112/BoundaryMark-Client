@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://dmyf4y3ugp2wv"]
+[gd_scene load_steps=27 format=3 uid="uid://dmyf4y3ugp2wv"]
 
 [ext_resource type="Texture2D" uid="uid://t51t18wkm88k" path="res://asset/game_page/drum.png" id="1_nphug"]
 [ext_resource type="Texture2D" uid="uid://utf3ocoy6sw8" path="res://asset/game_page/card_panel.png" id="2_07x2p"]
@@ -11,6 +11,8 @@
 [ext_resource type="Texture2D" uid="uid://eihywek5j8jo" path="res://asset/32.png" id="7_lorr5"]
 [ext_resource type="Texture2D" uid="uid://c3so8jbeaquem" path="res://asset/31.png" id="8_f0w4i"]
 [ext_resource type="AudioStream" uid="uid://cbvfcltwmdvc5" path="res://asset/sfx/box2.mp3" id="8_n23fl"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="9_b4jcv"]
+[ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="10_jqrd7"]
 [ext_resource type="AudioStream" uid="uid://becmi6o3g8w4d" path="res://asset/sfx/wap1.mp3" id="12_n23fl"]
 [ext_resource type="AudioStream" uid="uid://c53lo4bov2liu" path="res://asset/sfx/cat.mp3" id="13_x85hg"]
 
@@ -719,7 +721,7 @@ offset_left = 91.0
 offset_top = 40.0
 offset_right = 148.0
 offset_bottom = 110.0
-theme_override_colors/font_color = Color(3.65794e-06, 0, 0.861968, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 51
 text = "x2"
 
@@ -736,6 +738,17 @@ libraries = {
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="HBoxContainer2/Panel5/box/tick"]
 stream = ExtResource("8_n23fl")
 volume_db = -20.0
+
+[node name="cross" type="TextureRect" parent="HBoxContainer2/Panel5/box"]
+visible = false
+layout_mode = 0
+offset_left = 25.0
+offset_top = 24.0
+offset_right = 68.0
+offset_bottom = 68.0
+pivot_offset = Vector2(21.5, 22)
+theme = ExtResource("9_b4jcv")
+texture = ExtResource("10_jqrd7")
 
 [node name="token" type="TextureButton" parent="HBoxContainer2/Panel5"]
 visible = false

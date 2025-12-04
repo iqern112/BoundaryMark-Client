@@ -375,6 +375,26 @@ offset_right = 922.0
 offset_bottom = 386.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_1wmww")
 
+[node name="add_bot" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -697.0
+offset_top = 183.0
+offset_right = -537.0
+offset_bottom = 249.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.998113, 1)
+pivot_offset = Vector2(80, 33)
+theme = ExtResource("10_katsu")
+theme_override_font_sizes/font_size = 28
+text = "เพิ่มบอท"
+script = ExtResource("13_0tws2")
+
 [node name="TabContainer" type="TabContainer" parent="."]
 custom_minimum_size = Vector2(400, 300)
 layout_mode = 0
@@ -450,11 +470,6 @@ offset_top = 25.0
 offset_right = 134.0
 offset_bottom = 266.0
 grow_horizontal = 2
-
-[node name="add_bot" type="Button" parent="TabContainer/Settings/VBoxContainer"]
-layout_mode = 2
-theme = ExtResource("5_3j2fx")
-text = "Add bot"
 
 [node name="MaxPlayersOption" type="OptionButton" parent="TabContainer/Settings/VBoxContainer"]
 layout_mode = 2

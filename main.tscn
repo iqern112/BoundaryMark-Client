@@ -19,10 +19,10 @@
 [ext_resource type="Texture2D" uid="uid://chanrpnxohyoi" path="res://asset/auth_page/g_info.png" id="17_yaehf"]
 [ext_resource type="Script" uid="uid://cijufa4di0o31" path="res://scripts/infor_all.gd" id="18_ntx8l"]
 [ext_resource type="Texture2D" uid="uid://chjgjt3k7qec6" path="res://asset/room_page/Emperor_Caesar.png" id="19_cegan"]
+[ext_resource type="Texture2D" uid="uid://bo8rlnk6p6ljs" path="res://asset/auth_page/ability and ruls (2).png" id="19_wu3dr"]
 [ext_resource type="Texture2D" uid="uid://dwvu610a3cf6y" path="res://asset/landmark/Emperor_Caesar/down/Colosseum.png" id="20_kq58d"]
 [ext_resource type="Texture2D" uid="uid://dtqycbjfh2ri1" path="res://asset/room_page/Qin_Shi_Huang.png" id="20_ryguw"]
 [ext_resource type="Texture2D" uid="uid://c5akthc7hravv" path="res://asset/room_page/King_Ashoka.png" id="21_d13ii"]
-[ext_resource type="Texture2D" uid="uid://d3cw8rgex277b" path="res://asset/auth_page/aar_1.png" id="21_getpj"]
 [ext_resource type="Texture2D" uid="uid://bdrisnft2drn" path="res://asset/landmark/Emperor_Caesar/down/Roman_Road.png" id="21_seu75"]
 [ext_resource type="Texture2D" uid="uid://csj86pwo722lr" path="res://asset/room_page/King_Ramesses.png" id="22_1u8w0"]
 [ext_resource type="Texture2D" uid="uid://cklwrqit55ssc" path="res://asset/landmark/Emperor_Caesar/mid/Legion_Camp.png" id="22_htxhm"]
@@ -455,8 +455,8 @@ offset_left = -768.0
 offset_right = 768.0
 offset_bottom = 3200.0
 grow_horizontal = 2
-pivot_offset = Vector2(768, 0)
-texture = ExtResource("21_getpj")
+texture = ExtResource("19_wu3dr")
+expand_mode = 1
 
 [node name="Caesar" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all"]
 layout_mode = 0
