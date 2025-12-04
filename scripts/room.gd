@@ -35,6 +35,15 @@ extends Control
 	$LeaderPopup/Control/leader4
 ]
 
+const MAX_PLAYER_VALUES = [2, 3, 4]
+
+const MODE_CODES = ["Repeatable", "Random", "Unique"]
+const MODE_LABELS = ["เลือกผู้นำซ้ำได้", "สุ่มผู้นำ", "เลือกผู้นำซ้ำไม่ได้"]
+
+const STATUS_CODES = ["Public", "Private"]
+const STATUS_LABELS = ["สาธารณะ", "ส่วนตัว"]
+
+
 var leader_options := [
 	"Emperor_Caesar",
 	"Qin_Shi_Huang",
@@ -65,29 +74,52 @@ func _ready():
 	send_chat_button.connect("pressed", _on_send_chat_pressed)
 	apply_settings_button.connect("pressed", _on_apply_settings_pressed)
 	cancel_setting_button.connect("pressed", _on_cancel_settings_pressed)
-	# ตั้งค่า OptionButton
-	max_players_option.add_item("2")
-	max_players_option.add_item("3")
-	max_players_option.add_item("4")
-	mode_option.add_item("Repeatable")
-	mode_option.add_item("Random")
-	mode_option.add_item("Unique")
-	status_option.add_item("Public")
-	status_option.add_item("Private")
+	# ตั้งค่า OptionButton ด้วย label ไทย แต่เก็บค่าภายในเป็น code / value
+
+	# Max players
+	for i in MAX_PLAYER_VALUES.size():
+		var v = MAX_PLAYER_VALUES[i]
+		max_players_option.add_item("สูงสุด %d คน" % v, v)
+	max_players_option.select(0)
+
+	# Mode (โหมดเกม)
+	for i in MODE_CODES.size():
+		mode_option.add_item(MODE_LABELS[i], i) # id = index ของ MODE_CODES
+	mode_option.select(0)
+
+	# Status (สถานะห้อง)
+	for i in STATUS_CODES.size():
+		status_option.add_item(STATUS_LABELS[i], i) # id = index ของ STATUS_CODES
+	status_option.select(0)
+
 	status_option.connect("item_selected", Callable(self, "_on_status_option_changed"))
 	toggle_password_visibility_button.connect("pressed", Callable(self, "_on_toggle_password_visibility_pressed"))
-	password_input.secret = true  # เริ่มต้นซ่อนรหัส
-	toggle_password_visibility_button.text = "👁️"  # หรือใช้ icon ตามใจชอบ
+	password_input.secret = true
+	toggle_password_visibility_button.text = "👁️"
+
 
 
 	# ตั้งค่า TabContainer ให้เลือกแท็บ Chat เป็นค่าเริ่มต้น
 	var tab_container = $TabContainer
 	tab_container.current_tab = 0 # แท็บ Chat
 
+func get_index_from_code(codes: Array, code: String) -> int:
+	var idx := codes.find(code)
+	return idx if idx != -1 else 0
+
+func get_index_for_max_players(value: int) -> int:
+	for i in range(max_players_option.get_item_count()):
+		if max_players_option.get_item_id(i) == value:
+			return i
+	return 0
+
+
+
 func _on_status_option_changed(index: int) -> void:
-	var selected_status = status_option.get_item_text(index)
-	password_input.visible = (selected_status == "Private")
+	var selected_status_code = STATUS_CODES[index]  # "Public" หรือ "Private"
+	password_input.visible = (selected_status_code == "Private")
 	toggle_password_visibility_button.visible = password_input.visible
+
 
 func _on_toggle_password_visibility_pressed():
 	password_visible = !password_visible
@@ -155,32 +187,50 @@ func _on_ws_message_received(data: Dictionary):
 func update_room_ui(room_state: Dictionary):
 	# อัปเดต original_* จาก server state ก่อน
 	original_max_players = int(room_state.get("max_players", 2))
-	original_mode = str(room_state.get("mode", "Repeatable"))
-	original_status = str(room_state.get("status", "Public"))
-	original_t_time = int(room_state.get("turn_time",60))
+	original_mode = str(room_state.get("mode", "Repeatable"))   # code อังกฤษ
+	original_status = str(room_state.get("status", "Public"))   # code อังกฤษ
+	original_t_time = int(room_state.get("turn_time", 60))
 	
 	room_id = str(room_state["room_id"])
 	room_label.text = room_id
-	mode_label.text = str(room_state["mode"])
-	player_count_label.text = str(room_state["players"].size()) + "/" + str(int(room_state["max_players"]))
-	RoomStatusLabel.text = str(room_state["status"])
+
+	# --- อ่าน code จาก server (อังกฤษ) ---
+	var mode_code: String = str(room_state.get("mode", "Repeatable"))
+	var status_code: String = str(room_state.get("status", "Public"))
+
+	# --- แปลงเป็น index แล้วแสดง label ภาษาไทย ---
+	var mode_index_for_label := get_index_from_code(MODE_CODES, mode_code)
+	var status_index_for_label := get_index_from_code(STATUS_CODES, status_code)
+
+	mode_label.text = MODE_LABELS[mode_index_for_label]          # 🟢 แสดงภาษาไทย
+	RoomStatusLabel.text = STATUS_LABELS[status_index_for_label] # 🟢 แสดงภาษาไทย
+
+	player_count_label.text = "%d/%d" % [
+		room_state["players"].size(),
+		int(room_state["max_players"])
+	]
 	
-	var max_players_index = get_item_index_by_text(max_players_option, str(original_max_players).strip_edges())
+	var max_players_index = get_index_for_max_players(original_max_players)
 	max_players_option.select(max_players_index)
-	max_players_option.queue_redraw() # บังคับรีเฟรช UI
-	var mode_index = get_item_index_by_text(mode_option, original_mode.strip_edges())
+	max_players_option.queue_redraw()
+
+	var mode_index = get_index_from_code(MODE_CODES, original_mode)
 	mode_option.select(mode_index)
 	mode_option.queue_redraw()
-	var status_index = get_item_index_by_text(status_option, original_status.strip_edges())
+
+	var status_index = get_index_from_code(STATUS_CODES, original_status)
 	status_option.select(status_index)
 	status_option.queue_redraw()
+
 	var t_time = get_item_index_by_text(t_time_opp, str(original_t_time).strip_edges())
 	t_time_opp.select(t_time)
 	t_time_opp.queue_redraw()
 
-	password_input.visible = (status_option.text == "Private")
+	# ใช้โค้ดสถานะแทนเช็ค text จาก OptionButton
+	password_input.visible = (original_status == "Private")
+	toggle_password_visibility_button.visible = password_input.visible
+
 	if password_input.visible:
-		# ถ้า server ส่ง password ที่ไม่ว่าง ให้เก็บและแสดง
 		if room_state.has("password") and room_state["password"] != "":
 			current_password = room_state["password"]
 		else:
@@ -188,9 +238,8 @@ func update_room_ui(room_state: Dictionary):
 			password_input.text = main_node.get_room_pass()
 			current_password = main_node.get_room_pass()
 	else:
-		# ถ้าไม่ใช่ private ให้เคลียร์
 		current_password = ""
-	
+
 	password_input.text = current_password
 
 	# แปลง players เป็น array ตามชนิดข้อมูลที่ได้รับ
@@ -249,20 +298,30 @@ func update_room_ui(room_state: Dictionary):
 		
 		if player["uid"] == my_uid:
 			$select_leader_info/color.texture = load(color_path)
-			
-				
+
 			var my_leader_path = "res://asset/room_page/" + player["leader_avatar"] + ".png" if player["leader_avatar"] != "" else "res://asset/room_page/num.png"
 			var tex: Texture2D = load(my_leader_path)
-			var btn: TextureButton = $avatar
-			btn.texture_normal  = tex
+
+			var avatar_rect: TextureRect = $avatar          # รูปที่โชว์ leader
+			var butt: Button = $select_avatar         # ปุ่มกดเลือก leader
+
+			# ตั้งรูปให้ avatar
+			avatar_rect.texture  = tex
 			my_leader_avatar = player["leader_avatar"]
-			if room_state["mode"] == "Random" or room_state["mode"] == "" :
-				btn.disabled = true
-			else :
-				btn.disabled = false
-				if btn.pressed.is_connected(_on_avatar_pressed):
-					btn.pressed.disconnect(_on_avatar_pressed)
-				btn.pressed.connect(_on_avatar_pressed.bind(room_state["mode"], players_array, "human"))
+
+
+			# ✅ ใช้ select_avatar เป็นตัวเปิด popup เลือก leader
+			if room_state["mode"] == "Random" or room_state["mode"] == "":
+				# โหมด Random ห้ามเลือก leader เอง
+				butt.disabled = true
+				if butt.pressed.is_connected(_on_avatar_pressed):
+					butt.pressed.disconnect(_on_avatar_pressed)
+			else:
+				butt.disabled = false
+				if butt.pressed.is_connected(_on_avatar_pressed):
+					butt.pressed.disconnect(_on_avatar_pressed)
+				butt.pressed.connect(_on_avatar_pressed.bind(room_state["mode"], players_array, "human"))
+
 				
 		if room_state["owner_uid"] == my_uid:
 			if player["title"] == "bot":
@@ -282,15 +341,18 @@ func get_item_index_by_text(option_button: OptionButton, text: String) -> int:
 	return 0  # คืนค่า 0 ถ้าไม่พบ (ค่าเริ่มต้น)
 
 func _on_cancel_settings_pressed():
-	var max_players_index = get_item_index_by_text(max_players_option, str(original_max_players).strip_edges())
+	var max_players_index = get_index_for_max_players(original_max_players)
 	max_players_option.select(max_players_index)
 	max_players_option.queue_redraw()
-	var mode_index = get_item_index_by_text(mode_option, original_mode.strip_edges())
+
+	var mode_index = get_index_from_code(MODE_CODES, original_mode)
 	mode_option.select(mode_index)
 	mode_option.queue_redraw()
-	var status_index = get_item_index_by_text(status_option, original_status.strip_edges())
+
+	var status_index = get_index_from_code(STATUS_CODES, original_status)
 	status_option.select(status_index)
 	status_option.queue_redraw()
+
 	var t_time = get_item_index_by_text(t_time_opp, str(original_t_time).strip_edges())
 	t_time_opp.select(t_time)
 	t_time_opp.queue_redraw()
@@ -298,11 +360,11 @@ func _on_cancel_settings_pressed():
 	_on_status_option_changed(status_index)
 	
 	if original_status == "Private":
-		# คืนค่ารหัสผ่านเดิมกลับไปที่ input
 		password_input.text = current_password
 	else:
 		password_input.text = ""
 		current_password = ""
+
 
 func _on_avatar_pressed(mode: String, all_players: Array , what) -> void:
 	var count = min(leader_options.size(), buttons.size())
@@ -354,9 +416,16 @@ func _on_meta_pressed(btn: BaseButton, what) -> void:
 
 
 func _on_apply_settings_pressed():
-	var new_max = int(max_players_option.text)
-	var new_mode = mode_option.text
-	var new_status = status_option.text
+	# ดึง index ที่เลือก
+	var max_index = max_players_option.get_selected()
+	var mode_index = mode_option.get_selected()
+	var status_index = status_option.get_selected()
+
+	# map index -> code/value ที่จะส่งให้ server
+	var new_max = MAX_PLAYER_VALUES[max_index]          # 2 / 3 / 4
+	var new_mode = MODE_CODES[mode_index]              # "Repeatable" / "Random" / "Unique"
+	var new_status = STATUS_CODES[status_index]        # "Public" / "Private"
+
 	var ws_manager = get_node("/root/main/ws_manager")
 
 	var update_data = {
@@ -372,17 +441,17 @@ func _on_apply_settings_pressed():
 		if pw.length() >= 4:
 			update_data["password"] = pw
 			main_node.set_room_pass(pw)
-			#current_password = pw  # เก็บรหัสนี้ไว้เลย
 		else:
 			print("Password must be at least 4 characters long.")
 			return
 
 	ws_manager.send_message("update-room-settings", update_data)
 
-	# อัพเดต original ค่าปัจจุบัน
+	# อัพเดต original ค่าปัจจุบัน (เก็บเป็น code อังกฤษ)
 	original_max_players = new_max
 	original_mode = new_mode
 	original_status = new_status
+
 
 
 

@@ -1,4 +1,4 @@
-[gd_scene load_steps=39 format=3 uid="uid://cacku3bom5n1g"]
+[gd_scene load_steps=38 format=3 uid="uid://cacku3bom5n1g"]
 
 [ext_resource type="Script" uid="uid://e7igpybpflg5" path="res://scripts/room.gd" id="1_0rr4o"]
 [ext_resource type="Texture2D" uid="uid://cnjxoicd028xb" path="res://asset/room_page/roombg.png" id="2_qtoah"]
@@ -25,7 +25,6 @@
 [ext_resource type="Texture2D" uid="uid://doacaepc3k862" path="res://asset/room_page/Qin_Shi_Huang_dis.png" id="20_ny2il"]
 [ext_resource type="Texture2D" uid="uid://mapbe3fmghru" path="res://asset/room_page/red.png" id="20_spkk5"]
 [ext_resource type="Texture2D" uid="uid://bnm5w7bxuc1rs" path="res://asset/room_page/frame.png" id="21_yggoe"]
-[ext_resource type="Texture2D" uid="uid://etwiwisd88k0" path="res://asset/room_page/num.png" id="22_2ulci"]
 [ext_resource type="Texture2D" uid="uid://uypuqubxbhqs" path="res://asset/room_page/King_Ashoka_dis.png" id="22_gjarb"]
 [ext_resource type="Texture2D" uid="uid://dew5gr23m0kct" path="res://asset/room_page/King_Ramesses_dis.png" id="24_5o3hq"]
 [ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="25_2ftkj"]
@@ -220,9 +219,9 @@ texture = ExtResource("4_23wr2")
 
 [node name="infoicon2" type="TextureRect" parent="RoomInfo"]
 layout_mode = 0
-offset_left = -304.0
+offset_left = -326.0
 offset_top = -363.0
-offset_right = -264.0
+offset_right = -286.0
 offset_bottom = -323.0
 texture = ExtResource("5_dynfe")
 
@@ -256,10 +255,10 @@ horizontal_alignment = 1
 
 [node name="ModeLabel" type="Label" parent="RoomInfo"]
 layout_mode = 0
-offset_left = -264.0
-offset_top = -360.0
-offset_right = -189.0
-offset_bottom = -327.0
+offset_left = -287.0
+offset_top = -364.0
+offset_right = -212.0
+offset_bottom = -324.0
 theme = ExtResource("5_3j2fx")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 25
@@ -353,7 +352,7 @@ theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_ejrl3")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_ejrl3")
 theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_ejrl3")
 theme_override_styles/normal = SubResource("StyleBoxTexture_ejrl3")
-text = "พร้อม"
+text = "Ready"
 script = ExtResource("13_0tws2")
 
 [node name="leave_room" type="Button" parent="."]
@@ -386,9 +385,10 @@ offset_bottom = 334.0
 theme = ExtResource("5_3j2fx")
 theme_override_font_sizes/font_size = 25
 theme_override_styles/panel = SubResource("StyleBoxEmpty_ftego")
-current_tab = 0
+current_tab = 1
 
 [node name="Chat" type="TabBar" parent="TabContainer"]
+visible = false
 layout_mode = 2
 theme = ExtResource("5_3j2fx")
 metadata/_tab_index = 0
@@ -436,21 +436,19 @@ theme = ExtResource("5_3j2fx")
 text = "send"
 
 [node name="Settings" type="TabBar" parent="TabContainer"]
-visible = false
 layout_mode = 2
 theme = ExtResource("5_3j2fx")
 metadata/_tab_index = 1
 
 [node name="VBoxContainer" type="VBoxContainer" parent="TabContainer/Settings"]
-visible = false
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
 offset_left = -166.0
-offset_top = 84.0
+offset_top = 25.0
 offset_right = 134.0
-offset_bottom = 222.0
+offset_bottom = 266.0
 grow_horizontal = 2
 
 [node name="add_bot" type="Button" parent="TabContainer/Settings/VBoxContainer"]
@@ -737,7 +735,7 @@ grow_vertical = 2
 pivot_offset = Vector2(60, 60)
 texture = ExtResource("21_yggoe")
 
-[node name="avatar" type="TextureButton" parent="."]
+[node name="avatar" type="TextureRect" parent="."]
 layout_mode = 1
 anchors_preset = -1
 anchor_top = 0.5
@@ -750,8 +748,7 @@ offset_bottom = -21.0
 grow_horizontal = 2
 grow_vertical = 2
 pivot_offset = Vector2(50, 50)
-texture_normal = ExtResource("22_2ulci")
-texture_disabled = ExtResource("22_2ulci")
+texture = ExtResource("16_yggoe")
 
 [node name="select_avatar" type="Button" parent="."]
 layout_mode = 1

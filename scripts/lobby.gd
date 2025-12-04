@@ -89,7 +89,7 @@ func _ready() -> void:
 	mode_option.add_item("เลือกผู้นำซ้ำไม่ได้", 2)
 	mode_option.select(0)
 	
-	status_option.add_item("สาถารณะ", 0)
+	status_option.add_item("สาธารณะ", 0)
 	status_option.add_item("ส่วนตัว", 1)
 	status_option.select(0)
 	
