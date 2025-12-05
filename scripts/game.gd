@@ -101,12 +101,14 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 						await get_tree().create_timer(2).timeout
 						$nofy.visible = false
 				var player_c = time_load.get_node(str(current_turn))
+				var le_player = get_node("/root/main/scene_holder/game/leader_info/" +str(current_turn))
 				if player_c == null:
-					var le_player = get_node("/root/main/scene_holder/game/leader_info/" +str(current_turn))
+					
 					player_c = le_player.duplicate()
 					player_c.visible = false
 					time_load.add_child(player_c)
 					print("adwadasdwadasdwadasdawdsadwad")
+				le_player.get_node("tick/tick").play("fade_out")
 				player_c.get_node("AnimationPlayer").play("fade_come")
 				
 			start_turn()
@@ -399,6 +401,7 @@ func re_evertihng():
 				for token_c in player_token[player_key]:
 					var t_name = token.get_meta("card_name",token)
 					var high = token.get_node("highlight")
+					
 					var stylebox = StyleBoxFlat.new()
 					stylebox.bg_color = Color.hex(51525957)
 					stylebox.corner_radius_top_left = 40
@@ -557,15 +560,49 @@ func tick(what):
 					var anime = tick.get_node("tick")
 					var texture_path = card_texture_path + "token/victory.png"
 					var how = all_info_p_card["players"][player_key]["player_warScore"] - player_warScore[player_key]
+					var win_count = 0
+					var lose_count = 0
 					if how > 1:
+						
+						$nofy/Label2.text = "get "+str(how) +" token"
 						var label = tick.get_node("Label")
 						label.text = "x"+str(how)
 						label.visible = true
 					
+					if all_info_p_card["players"][player_key].has("win"):
+						win_count = all_info_p_card["players"][player_key]["win"].size()
+					if all_info_p_card["players"][player_key].has("lose"):
+						lose_count = all_info_p_card["players"][player_key]["lose"].size()
+					
+					if player_key == my_player_id:
+						$nofy/Label.text = "win "+str(win_count)+" lose "+str(lose_count)
+						$nofy/Label2.visible = true
+						$nofy.visible = true
+						$nofy/drum.play()
+						await get_tree().create_timer(4).timeout
+						$nofy.visible = false
+						$nofy/Label2.visible = false
 					tick.rotation_degrees = 0
 					control.texture = load(texture_path)
 					tick.visible = true
 					anime.play("fade_out")
+				else:
+					if player_key == my_player_id:
+						$nofy/Label.text = "lose"
+					
+						$nofy.visible = true
+						$nofy/drum.play()
+						await get_tree().create_timer(4).timeout
+						$nofy.visible = false
+			else:
+				if player_key == my_player_id:
+					$nofy/Label.text = "Weak?"
+					
+					$nofy.visible = true
+					$nofy/drum.play()
+					await get_tree().create_timer(4).timeout
+					$nofy.visible = false
+				
 	elif  what == "test":
 		for player_key in all_info_p_card.players:
 			
@@ -784,14 +821,14 @@ func setup_first(data):
 			var token_status = get_node("/root/main/scene_holder/game/token_status"+str(i+1))
 			token_status.set_meta("status","bird")
 			token_status.visible = true
-	await get_tree().create_timer(10).timeout
+	await get_tree().create_timer(1).timeout
 	var lo = get_node("/root/main/superloading/loading")
 	lo.finit()
 	setup_decks()
-	await get_tree().create_timer(5).timeout
+	await get_tree().create_timer(1).timeout
 	lo.finit()
 	await set_leader()
-	await get_tree().create_timer(15).timeout
+	await get_tree().create_timer(1).timeout
 	lo.finit()
 
 
@@ -822,6 +859,8 @@ func set_leader():
 		leader_image.gui_input.connect(_on_gui_input.bind(leader_image))
 		leader_image.mouse_entered.connect(_on_player_hover.bind(leader_image))
 		leader_image.mouse_exited.connect(_on_player_not_hover.bind(leader_image))
+		leader_image.mouse_entered.connect(_on_player_hover_scale.bind(leader_image))
+		leader_image.mouse_exited.connect(_on_player_hover_not_scale.bind(leader_image))
 		if w_index == 1:
 			if num_p == 2:
 				new_leader_tem.global_position -= Vector2(0,postion_ld_size.y)
@@ -916,9 +955,9 @@ func start_turn():
 						elif t_name == "sneak_attack":
 							pass
 						else:
-							var high = token.get_node("highlight")
+							var high = token.get_node("hi_like")
 							
-							high.visible = false
+							high.play("RESET")
 	turn_old = p_turn
 	time_count = all_info_p_card["time_set"]
 	$Timer.start()
@@ -1485,9 +1524,9 @@ func update_gold_fix(type):
 			var card_cen
 			if card_cen_control != null:
 				card_cen = card_cen_control.get_node("card")
-				var highlight = card_cen.get_node("highlight")
+				var highlight = card_cen.get_node("hi_like")
 				card_cen.disabled = true
-				highlight.visible = false
+				highlight.play("RESET")
 			
 			for no_p in player_orders_new:
 				card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
@@ -1495,9 +1534,9 @@ func update_gold_fix(type):
 				
 				if card_cen_control != null:
 					card_cen = card_cen_control.get_node("card")
-					var highlight = card_cen.get_node("highlight")
+					var highlight = card_cen.get_node("hi_like")
 					card_cen.disabled = true
-					highlight.visible = false
+					highlight.play("RESET")
 		else:
 			card_button.disabled = true
 		card_control.rotation_degrees = 0
@@ -1588,9 +1627,9 @@ func update_gold():
 							var card_cen
 							if card_cen_control != null:
 								card_cen = card_cen_control.get_node("card")
-								var highlight = card_cen.get_node("highlight")
+								var highlight = card_cen.get_node("hi_like")
 								card_cen.disabled = true
-								highlight.visible = false
+								highlight.play("RESET")
 							
 							for no_p in player_orders_new:
 								card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
@@ -1598,9 +1637,9 @@ func update_gold():
 								
 								if card_cen_control != null:
 									card_cen = card_cen_control.get_node("card")
-									var highlight = card_cen.get_node("highlight")
+									var highlight = card_cen.get_node("hi_like")
 									card_cen.disabled = true
-									highlight.visible = false
+									highlight.play("RESET")
 						else:
 							card_button.disabled = true
 						card_control.rotation_degrees = 0
@@ -1742,8 +1781,8 @@ func update(Stage):
 							#black_gold.visible = false
 							card_button.set_meta("card_name",card_in_hand[0])
 							
-						var high = card_button.get_node("highlight")
-						high.visible = false
+						var high = card_button.get_node("hi_like")
+						high.play("RESET")
 						var name_card_old = card_button.get_meta("card_name")
 						card_button.set_meta("left",all_info_p_card["players"][player_key]["player_hand"][playerHands_type][card_in_hand_no][name_card_old][1])
 						O_index = player_orders_new.find(form)
@@ -1813,9 +1852,9 @@ func update(Stage):
 	var card_cen
 	if card_cen_control != null:
 		card_cen = card_cen_control.get_node("card")
-		var highlight = card_cen.get_node("highlight")
+		var highlight = card_cen.get_node("hi_like")
 		card_cen.disabled = true
-		highlight.visible = false
+		highlight.play("RESET")
 	
 	for no_p in player_orders_new:
 		card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(no_p))
@@ -1823,9 +1862,9 @@ func update(Stage):
 		
 		if card_cen_control != null:
 			card_cen = card_cen_control.get_node("card")
-			var highlight = card_cen.get_node("highlight")
+			var highlight = card_cen.get_node("hi_like")
 			card_cen.disabled = true
-			highlight.visible = false
+			highlight.play("RESET")
 
 func open_deck():
 	var player_key = all_info_p_card["players"]
@@ -1837,9 +1876,9 @@ func open_deck():
 		if card_cen_control != null:
 			card_cen = card_cen_control.get_node("card")
 			print("❌❌❌❌open")
-			var highlight = card_cen.get_node("highlight")
+			var highlight = card_cen.get_node("hi_like")
 			card_cen.disabled = false
-			highlight.visible = true
+			highlight.play("hi")
 		var w_index = player_orders_new.find(player_key)
 		var next_player = (w_index + 1) % num_p
 		
@@ -1848,17 +1887,17 @@ func open_deck():
 		
 		if card_cen_control != null:
 			card_cen = card_cen_control.get_node("card")
-			var highlight = card_cen.get_node("highlight")
+			var highlight = card_cen.get_node("hi_like")
 			card_cen.disabled = false
-			highlight.visible = true
+			highlight.play("hi")
 		card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(player_orders_new[next_player]))
 		
 		
 		if card_cen_control != null:
 			card_cen = card_cen_control.get_node("card")
-			var highlight = card_cen.get_node("highlight")
+			var highlight = card_cen.get_node("hi_like")
 			card_cen.disabled = false
-			highlight.visible = true
+			highlight.play("hi")
 
 
 func open_cen_deck():
@@ -1871,9 +1910,9 @@ func open_cen_deck():
 		if card_cen_control != null:
 			card_cen = card_cen_control.get_node("card")
 			print("❌❌❌❌open")
-			var highlight = card_cen.get_node("highlight")
+			var highlight = card_cen.get_node("hi_like")
 			card_cen.disabled = false
-			highlight.visible = true
+			highlight.play("hi")
 		var w_index = player_orders_new.find(player_key)
 		var next_player = (w_index + 1) % num_p
 		
@@ -1914,7 +1953,7 @@ func update_score_war():
 	await get_tree().create_timer(4).timeout
 	$nofy.visible = false
 	$nofy/Panel.visible = false
-	tick("war_time")
+	await tick("war_time")
 	for player_key in all_info_p_card.players:
 		
 		if all_info_p_card["players"][player_key].has("player_warScore"):
@@ -1957,8 +1996,8 @@ func chose_discard():
 				var card_control = player_hand[player_key][type][card_no]
 				var card_button = card_control.get_node("card")
 				print("chose❌❌❌❌")
-				var high = card_button.get_node("highlight")
-				high.visible = true
+				var high = card_button.get_node("hi_like")
+				high.play("hi")
 				card_button.disabled = false
 				
 func draw_left_right():
@@ -1996,8 +2035,8 @@ func draw_left_right():
 					var card_control = player_hand[player_key][type][card_no]
 					var card_button = card_control.get_node("card")
 					print("chose❌❌❌❌")
-					var high = card_button.get_node("highlight")
-					high.visible = false
+					var high = card_button.get_node("hi_like")
+					high.play("RESET")
 					card_button.disabled = true
 				
 				
@@ -2007,15 +2046,15 @@ func draw_left_right():
 		
 		if card_cen_control != null:
 			card_cen = card_cen_control.get_node("card")
-			var high = card_cen.get_node("highlight")
-			high.visible = true
+			var high = card_cen.get_node("hi_like")
+			high.play("hi")
 			card_cen.disabled = false
 		card_cen_control = get_node("/root/main/scene_holder/game/cards/"+str(player_orders_new[next_player]))
 		
 		if card_cen_control != null:
 			card_cen = card_cen_control.get_node("card")
-			var high = card_cen.get_node("highlight")
-			high.visible = true
+			var high = card_cen.get_node("hi_like")
+			high.play("hi")
 			card_cen.disabled = false
 		
 func token():
@@ -2027,11 +2066,11 @@ func token():
 	if player_key == my_player_id:
 		for i in center_token["central_token"]:
 			var token_button = get_node("/root/main/scene_holder/game/cards/"+str(i))
-			var high = token_button.get_node("highlight")
+			var high = token_button.get_node("hi_like")
 			var parent2 = token_button.get_parent()
 			parent2.move_child(token_button, parent2.get_child_count() - 1)
 			token_button.disabled = false
-			high.visible = true
+			high.play("hi")
 		no_finit = 3
 
 
@@ -2262,9 +2301,9 @@ func update_token(state):
 	
 	
 	index = index+1
-	var high = token_button.get_node("highlight")
+	var high = token_button.get_node("hi_like")
 	token_button.disabled = true
-	high.visible = false
+	high.play("RESET")
 	token_button.visible = false
 	token_button.scale = Vector2(1,1)
 	if state == 1:
@@ -2325,9 +2364,9 @@ func update_token(state):
 			create_token_buttons(no,1)
 		for j in center_token["central_token"]:
 			token_button = center_token["central_token"][j]
-			high = token_button.get_node("highlight")
+			high = token_button.get_node("hi_like")
 			token_button.disabled = true
-			high.visible = false
+			high.play("RESET")
 		
 	player_turn_num += 1
 	no_finit = 1
@@ -2348,8 +2387,8 @@ func out_hand(peer_id,O_id,no):
 	var card_control
 	card_control = get_node("/root/main/scene_holder/game/cards/"+str(peer_id)+"_"+str(no))
 	card_button = card_control.get_node("card")
-	var high = card_button.get_node("highlight")
-	high.visible = false
+	var high = card_button.get_node("hi_like")
+	high.play("RESET")
 	card_button.disabled = true
 	old_discard.append(card_control)
 	var type = card_button.get_meta("type")
@@ -2412,6 +2451,7 @@ func _on_player_deck_pressed(card_button: TextureButton):
 	
 
 func _on_player_hover_scale(card_button: TextureButton):
+	print("❌❌❌❌❌❌❌❌_on_player__scale:")
 	card_button.scale += Vector2(0.2,0.2)
 	
 func _on_player_hover_not_scale(card_button: TextureButton):
@@ -2422,152 +2462,7 @@ func _on_player_hover_not_scale(card_button: TextureButton):
 	#else:
 		
 
-func _on_player_focused(card_button: TextureButton):
-	var my_log_panel = get_node("/root/main/scene_holder/game/log")
-	for child in my_log_panel.get_children():
-		child.queue_free()
-	var _size
-	var log_info_panel = preload(log_info)
-	var new_log_info_panel = log_info_panel.instantiate()
-	var log = get_node("/root/main/scene_holder/game/log")
-	var type = card_button.get_meta("type",card_button)
-	var posi
-	var rotation_card
-	log.add_child(new_log_info_panel)
-	log.z_index = 999999
-	print("❌❌❌❌❌❌❌❌❌❌hover", card_button.get_meta("card_name",card_button))
-	if type == "land":
-		var card_name = card_button.get_meta("card_name",card_button)
-		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
-		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
-		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
-		var card_name_new = all_in_box.WONDER_INFO[card_name][0]
-		var ability = all_in_box.WONDER_INFO[card_name][1]
-		var description = all_in_box.WONDER_INFO[card_name][2]
-		log_name.text = str(card_name_new)
-		ability_text.text = str(ability)
-		description_text.text = str(description)
-		posi = card_button.global_position
-		rotation_card = card_button.rotation_degrees
-		_size = card_button.size
-		
-	elif type == "token":
-		var what = card_button.get_meta("what",card_button)
-		var card_name = card_button.get_meta("card_name",card_button)
-		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
-		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
-		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
-		var card_name_new = all_in_box.TOKEN_INFO[card_name][0]
-		var ability = all_in_box.TOKEN_INFO[card_name][1]
-		var description = all_in_box.TOKEN_INFO[card_name][2]
-		log_name.text = str(card_name_new)
-		ability_text.text = str(ability)
-		description_text.text = str(description)
-		_size = card_button.size
-		if str(what) == "box":
-			
-			print("box")
-			posi = card_button.get_screen_position()
-		else:
-			posi = card_button.global_position
-		
-		rotation_card = card_button.rotation_degrees
-		
-	elif type == "leader":
-		var card_name = card_button.get_meta("card_name",card_button)
-		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
-		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
-		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
-		var card_name_new = all_in_box.LEADER_INFO[card_name][0]
-		var ability = all_in_box.LEADER_INFO[card_name][1]
-		var description = all_in_box.LEADER_INFO[card_name][2]
-		log_name.text = str(card_name_new)
-		ability_text.text = str(ability)
-		description_text.text = str(description)
-		posi = card_button.global_position
-		rotation_card = card_button.rotation_degrees
-		_size = card_button.size
-	elif type == "war":
-		var card_name = "war"
-		var what = card_button.get_meta("what",card_button)
-		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
-		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
-		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
-		var card_name_new = all_in_box.war[card_name][0]
-		var ability = all_in_box.war[card_name][1]
-		var description = all_in_box.war[card_name][2]
-		log_name.text = str(card_name_new)
-		ability_text.text = str(ability)
-		description_text.text = str(description)
-		if str(what) == "box":
-			
-			print("box")
-			posi = card_button.get_screen_position()
-		else:
-			posi = card_button.global_position
-		
-		rotation_card = card_button.rotation_degrees
-		_size = card_button.size
-		
-	else:
-		var card_name = card_button.get_meta("card_name",card_button)
-		var left = card_button.get_meta("left",card_button)
-		var what = card_button.get_meta("what",card_button)
-		var value = card_database.CARDS[card_name][0]
-		_size = card_button.size
-		
-		var log_name = new_log_info_panel.get_node("VBoxContainer/name")
-		var ability_text = new_log_info_panel.get_node("VBoxContainer/ability_text")
-		var description_text = new_log_info_panel.get_node("VBoxContainer/description_text")
-		var card_name_new = all_in_box.CARDS_INFO[card_name][0]
-		var ability = all_in_box.CARDS_INFO[card_name][1]
-		var description = all_in_box.CARDS_INFO[card_name][2]
-		log_name.text = str(card_name_new)
-		if (card_name == "asset_3" || card_name == "science_3"):
-			ability_text.text = str(ability) + "(Can Use "+str(left)+" Time)"
-		else:
-			ability_text.text = str(ability)
-		description_text.text = str(description)
-		if str(what) == "gold":
-			posi = card_button.global_position
-		elif str(what) == "box":
-			
-			print("box")
-			posi = card_button.get_screen_position()
-		else:
-			posi = card_button.get_parent().global_position
-		rotation_card = card_button.get_parent().rotation_degrees
-	#await get_tree().process_frame
-	var size_info = new_log_info_panel.get_node("VBoxContainer").size
-	#new_log_info_panel.size = Vector2(size_info.x+100,size_info.y+128)
-	#await get_tree().process_frame
-	#new_log_info_panel.reset_size()
-	var log_size = new_log_info_panel.size
-	var screen_size = get_viewport().get_visible_rect().size
-	print("roto:",rotation_card)
-	print("screen_size:",screen_size)
-	print("posi:",posi)
-	print("size:",size_info)
-	print("log",log_size)
-	if rotation_card == 0.0:
-		posi += Vector2(_size.x,0)
-		posi -= Vector2(0,200)
-		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
-		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
-		print("new::",posi)
-	elif rotation_card == 90:
-		posi += Vector2(_size.y,0)
-		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
-		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
-	elif rotation_card == 180:
-		posi -= Vector2(0,_size.y)
-		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
-		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
-	elif rotation_card == 270:
-		posi += Vector2(_size.x,0)
-		posi.x = clamp(posi.x, 0, screen_size.x - log_size.x)
-		posi.y = clamp(posi.y, 0, screen_size.y - log_size.y)
-	new_log_info_panel.position = posi
+
 	
 func _on_player_hover(card_button: TextureButton):
 	var my_log_panel = get_node("/root/main/scene_holder/game/log")

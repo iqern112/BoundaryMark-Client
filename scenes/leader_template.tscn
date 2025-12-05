@@ -1,10 +1,12 @@
-[gd_scene load_steps=10 format=3 uid="uid://d0rlxvbtvosrd"]
+[gd_scene load_steps=15 format=3 uid="uid://d0rlxvbtvosrd"]
 
 [ext_resource type="Texture2D" uid="uid://di621qfo7bcr7" path="res://asset/room_page/brown.png" id="1_cb8ev"]
 [ext_resource type="Texture2D" uid="uid://bnm5w7bxuc1rs" path="res://asset/room_page/frame.png" id="2_50ky4"]
 [ext_resource type="Texture2D" uid="uid://chjgjt3k7qec6" path="res://asset/room_page/Emperor_Caesar.png" id="3_4gqh2"]
 [ext_resource type="Texture2D" uid="uid://bau6sv1618aan" path="res://asset/tab/7.png" id="3_usn30"]
 [ext_resource type="Texture2D" uid="uid://d4mo8f65yoipn" path="res://asset/tab/6.png" id="4_3o1rb"]
+[ext_resource type="Texture2D" uid="uid://buwxuhis6lc7a" path="res://asset/34.png" id="6_0vaqx"]
+[ext_resource type="AudioStream" uid="uid://cbvfcltwmdvc5" path="res://asset/sfx/box2.mp3" id="8_3b6r1"]
 
 [sub_resource type="Animation" id="Animation_50ky4"]
 length = 0.001
@@ -120,6 +122,91 @@ _data = {
 &"fade_out": SubResource("Animation_4gqh2")
 }
 
+[sub_resource type="Animation" id="Animation_0vaqx"]
+resource_name = "fade_out"
+length = 2.0
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.76, 2),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_c38dl"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Label:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3b6r1"]
+_data = {
+&"RESET": SubResource("Animation_c38dl"),
+&"fade_out": SubResource("Animation_0vaqx")
+}
+
 [node name="leader_template" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -144,11 +231,12 @@ texture = ExtResource("2_50ky4")
 
 [node name="leader_image" type="TextureButton" parent="."]
 layout_mode = 0
-offset_left = -0.999999
-offset_top = -3.0
-offset_right = 119.0
-offset_bottom = 117.0
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 101.0
+offset_bottom = 101.0
 scale = Vector2(0.9, 0.9)
+pivot_offset = Vector2(60, 60)
 texture_normal = ExtResource("3_4gqh2")
 stretch_mode = 3
 
@@ -194,3 +282,32 @@ libraries = {
 &"": SubResource("AnimationLibrary_0vaqx")
 }
 speed_scale = 3.0
+
+[node name="tick" type="TextureRect" parent="."]
+visible = false
+z_index = 200
+offset_left = 59.0
+offset_top = -76.0
+offset_right = 189.0
+offset_bottom = 44.0
+pivot_offset = Vector2(36.815, 180)
+texture = ExtResource("6_0vaqx")
+
+[node name="Label" type="Label" parent="tick"]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 37.0
+offset_right = 94.0
+offset_bottom = 73.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 26
+text = "turn"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="tick"]
+stream = ExtResource("8_3b6r1")
+volume_db = -20.0
+
+[node name="tick" type="AnimationPlayer" parent="tick"]
+libraries = {
+&"": SubResource("AnimationLibrary_3b6r1")
+}

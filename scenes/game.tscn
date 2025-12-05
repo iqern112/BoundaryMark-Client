@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://wautfleel1kr"]
+[gd_scene load_steps=22 format=3 uid="uid://wautfleel1kr"]
 
 [ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
 [ext_resource type="Texture2D" uid="uid://cqusy55r5nwra" path="res://asset/game_page/game_UI (4).png" id="2_nnt18"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://c3b83jspi8a7r" path="res://asset/token/peace.png" id="5_2gnni"]
 [ext_resource type="Texture2D" uid="uid://cipkyqgx4q4tp" path="res://asset/33.png" id="6_lknxd"]
 [ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="7_ckj55"]
+[ext_resource type="AudioStream" uid="uid://bpnyhu1le333p" path="res://asset/sfx/Bass drum sound effect.mp3" id="14_rysoc"]
 [ext_resource type="Texture2D" uid="uid://cophdjv85n4sw" path="res://asset/game_page/error_01.png" id="15_ca42v"]
 [ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="17_ewbju"]
 [ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
@@ -124,6 +125,7 @@ offset_left = 917.0
 offset_top = 545.0
 offset_right = 997.0
 offset_bottom = 625.0
+mouse_filter = 2
 disabled = true
 texture_normal = ExtResource("5_2gnni")
 
@@ -133,6 +135,7 @@ offset_left = 1019.0
 offset_top = 546.0
 offset_right = 1099.0
 offset_bottom = 626.0
+mouse_filter = 2
 disabled = true
 texture_normal = ExtResource("5_2gnni")
 
@@ -142,6 +145,7 @@ offset_left = 1120.0
 offset_top = 546.0
 offset_right = 1200.0
 offset_bottom = 626.0
+mouse_filter = 2
 disabled = true
 texture_normal = ExtResource("5_2gnni")
 
@@ -151,6 +155,7 @@ offset_left = 1216.0
 offset_top = 546.0
 offset_right = 1296.0
 offset_bottom = 626.0
+mouse_filter = 2
 disabled = true
 texture_normal = ExtResource("5_2gnni")
 
@@ -227,7 +232,6 @@ text = "Score Board"
 script = ExtResource("83_d5jaa")
 
 [node name="nofy" type="TextureRect" parent="."]
-visible = false
 z_index = 150
 layout_mode = 1
 anchors_preset = 8
@@ -276,8 +280,34 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
+[node name="Label2" type="Label" parent="nofy"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -370.0
+offset_top = 33.0
+offset_right = 351.0
+offset_bottom = 146.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("79_aujhx")
+theme_override_fonts/font = ExtResource("80_ifeo7")
+theme_override_font_sizes/font_size = 83
+text = "get 1 token"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
 [node name="war" type="AudioStreamPlayer2D" parent="nofy"]
 stream = ExtResource("82_7sqp1")
+bus = &"SFX"
+
+[node name="drum" type="AudioStreamPlayer2D" parent="nofy"]
+stream = ExtResource("14_rysoc")
 bus = &"SFX"
 
 [node name="leave_panel" type="Control" parent="."]
