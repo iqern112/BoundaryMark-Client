@@ -16,6 +16,7 @@ const card_token = "res://scenes/card_token.tscn"
 const box_scenes = "res://scenes/box.tscn"
 const ingot = "res://scenes/ingot.tscn"
 const leave = "res://scenes/leave_sure.tscn"
+const hummer = "res://scenes/hummer.tscn"
 
 var c_ppp
 var focus = false
@@ -76,6 +77,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 	print("📥 Received message: %s" % data)
 	match data.type:
 		"set_time":
+			
 			var time_load = get_node("/root/main/scene_holder/game/time_set")
 			var old_le_player
 			all_info_p_card = data.send_card_data
@@ -83,8 +85,10 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			if current_turn == null:
 				pass
 			elif current_turn != all_info_p_card["current_turn"]:
-				
+				var le_player = get_node("/root/main/scene_holder/game/leader_info/" +str(current_turn))
 				old_le_player = time_load.get_node(str(current_turn)+"/AnimationPlayer")
+				
+				le_player.get_node("hi_like").play("RESET")
 				old_le_player.play("fade_out")
 				$Timer.stop()
 			current_turn = all_info_p_card["current_turn"]
@@ -108,7 +112,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 					player_c.visible = false
 					time_load.add_child(player_c)
 					print("adwadasdwadasdwadasdawdsadwad")
-				le_player.get_node("tick/tick").play("fade_out")
+				le_player.get_node("hi_like").play("hi")
 				player_c.get_node("AnimationPlayer").play("fade_come")
 				
 			start_turn()
@@ -400,7 +404,8 @@ func re_evertihng():
 				$cards.add_child(token_button)
 				for token_c in player_token[player_key]:
 					var t_name = token.get_meta("card_name",token)
-					var high = token.get_node("highlight")
+					var high = token.get_node("highlight/highlight")
+					var hi = token.get_node("highlight")
 					
 					var stylebox = StyleBoxFlat.new()
 					stylebox.bg_color = Color.hex(51525957)
@@ -409,7 +414,7 @@ func re_evertihng():
 					stylebox.corner_radius_bottom_left = 40
 					stylebox.corner_radius_bottom_right = 40
 					high.add_theme_stylebox_override("panel", stylebox)
-					high.visible = true
+					hi.visible = true
 					token.y_sort_enabled = false
 				
 		if all_info_p_card["players"][player_key].has("land"): #landpart
@@ -634,7 +639,8 @@ func update_token_can():
 		var token_name =  all_info_p_card["players"][player_key]
 		for token in player_token[player_key]:
 			var t_name = token.get_meta("card_name",token)
-			var high = token.get_node("highlight")
+			var high = token.get_node("highlight/highlight")
+			var hi = token.get_node("highlight")
 			if t_name == token_name:
 				var stylebox = StyleBoxFlat.new()
 				stylebox.bg_color = Color.hex(51525957)
@@ -643,7 +649,7 @@ func update_token_can():
 				stylebox.corner_radius_bottom_left = 40
 				stylebox.corner_radius_bottom_right = 40
 				high.add_theme_stylebox_override("panel", stylebox)
-				high.visible = true
+				hi.visible = true
 				token.y_sort_enabled = false
 				
 func update_leader_use():
@@ -1334,7 +1340,8 @@ func update_plus():
 	var land_new = get_node("/root/main/scene_holder/game")
 	
 	if player_key == my_player_id:
-		var card_button = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
+		var hum_control = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
+		var card_button = hum_control.get_node("card")
 		card_button.pressed.disconnect(_on_player_deck_pressed)
 		card_button.pressed.connect(open_and_close.bind(card_button))
 		
@@ -2080,22 +2087,25 @@ func landmark():
 	#black_gold.visible = true
 	#var parent = black_gold.get_parent()
 	#parent.move_child(black_gold, parent.get_child_count() - 1)
-	var texture_path
+	
 	var wird = 100
 	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
 	#posi += Vector2(5,5)
 	if player_key == my_player_id:
-		
-		var card_button = TextureButton.new()
-		$cards.add_child(card_button)
+		var hum = preload(hummer)
+		var hum_control = hum.instantiate()
+		var card_button = hum_control.get_node("card")
+		var hum_like = hum_control.get_node("hi_like")
+		hum_like.play("hi")
+		$cards.add_child(hum_control)
 		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 		
 		index = index + 1
-		texture_path = card_texture_path + "landmark/build_hammer" + ".png"
+		
 		#card_button.scale = Vector2(0.8,0.8)
 		card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 		card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
-		card_button.texture_normal = load(texture_path)
+		
 		card_button.set_meta("card_name","plus")
 		card_button.set_meta("owner",player_key)
 		card_button.set_meta("type","plus")
@@ -2103,13 +2113,13 @@ func landmark():
 		card_button.set_meta("no",0)
 		if not card_button.is_connected("pressed", Callable(Sfx, "play")):
 			card_button.pressed.connect(func(): Sfx.play("ui_click", -10.0))
-		card_button.name = str(str(player_key)+"_plus")
+		hum_control.name = str(str(player_key)+"_plus")
 		#card_button.custom_minimum_size = Vector2(100, 159)  # กำหนดขนาดปุ่มการ์ด
 		#card_button.size_flags_horizontal = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวนอน
 		#card_button.size_flags_vertical = Control.SIZE_SHRINK_CENTER  # ปรับการย่อขยายแนวตั้ง
 		card_button.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
-		card_button.position = posi
-		card_button.z_index = 1
+		hum_control.position = posi
+		hum_control.z_index = 1
 		no_finit = 4
 		var min = card_button.size / 2 
 		card_button.pivot_offset = min

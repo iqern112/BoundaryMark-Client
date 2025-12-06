@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://vr6kxyd1anms"]
+[gd_scene load_steps=16 format=3 uid="uid://vr6kxyd1anms"]
 
 [ext_resource type="Texture2D" uid="uid://bnwutu85qvf05" path="res://asset/token/back_token.png" id="1_3wojg"]
 [ext_resource type="PackedScene" uid="uid://4mkv84x1j0oy" path="res://scenes/count_deck.tscn" id="2_nbvve"]
@@ -12,58 +12,94 @@ corner_radius_bottom_left = 40
 
 [sub_resource type="Animation" id="Animation_u5wvb"]
 length = 0.001
-tracks/0/type = "value"
+tracks/0/type = "animation"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("highlight:visible")
+tracks/0/path = NodePath("high1")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"clips": PackedStringArray("RESET"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("high2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("RESET"),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("high3")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray("RESET"),
+"times": PackedFloat32Array(0)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("highlight:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [false]
 }
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("highlight:theme_override_styles/panel:bg_color")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0),
-"transitions": PackedFloat32Array(1),
-"update": 0,
-"values": [Color(1, 0.285786, 0.556523, 1)]
-}
 
 [sub_resource type="Animation" id="Animation_xnv4g"]
 resource_name = "hi"
-length = 2.5
+length = 1.25
 loop_mode = 1
-tracks/0/type = "value"
+tracks/0/type = "animation"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("highlight:visible")
+tracks/0/path = NodePath("high1")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
+"clips": PackedStringArray("hi"),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "animation"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("high2")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"clips": PackedStringArray("hi"),
+"times": PackedFloat32Array(0.25)
+}
+tracks/2/type = "animation"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("high3")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"clips": PackedStringArray("hi"),
+"times": PackedFloat32Array(0.5)
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("highlight:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
 "values": [true]
-}
-tracks/1/type = "value"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("highlight:theme_override_styles/panel:bg_color")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"times": PackedFloat32Array(0, 0.36, 0.7, 1.06667, 1.5, 1.86667, 2.16),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
-"update": 0,
-"values": [Color(1, 0.285786, 0.556523, 1), Color(0.937377, 0.443775, 0, 1), Color(0, 0.713997, 0.428558, 1), Color(9.62615e-08, 0.671613, 0.782071, 1), Color(0.253231, 2.84934e-05, 0.974832, 1), Color(0.447983, 0.00254284, 0.80816, 1), Color(0.996078, 0, 0, 1)]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_mm04k"]
@@ -72,18 +108,293 @@ _data = {
 &"hi": SubResource("Animation_xnv4g")
 }
 
+[sub_resource type="Animation" id="Animation_7flvr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("highlight/highlight2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("highlight/highlight2:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("highlight/highlight2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_y7er1"]
+resource_name = "hi"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("highlight/highlight2:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("highlight/highlight2:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.008, 1.008), Vector2(1.17, 1.17)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("highlight/highlight2:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ovypj"]
+_data = {
+&"RESET": SubResource("Animation_7flvr"),
+&"hi": SubResource("Animation_y7er1")
+}
+
+[sub_resource type="Animation" id="Animation_vbbo6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("highlight/highlight3:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("highlight/highlight3:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.0051, 1.0051)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("highlight/highlight3:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_r0bw8"]
+resource_name = "hi"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("highlight/highlight3:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.901961), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("highlight/highlight3:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.008, 1.008), Vector2(1.17, 1.17)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_pg7m2"]
+_data = {
+&"RESET": SubResource("Animation_vbbo6"),
+&"hi": SubResource("Animation_r0bw8")
+}
+
+[sub_resource type="Animation" id="Animation_d5fr3"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("highlight/highlight4:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.9)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("highlight/highlight4:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1.0085, 1.0085)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("highlight/highlight4:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_ghawp"]
+resource_name = "hi"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("highlight/highlight4:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0.9), Color(1, 1, 1, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("highlight/highlight4:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1.0085, 1.0085), Vector2(1.17, 1.17)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_oapav"]
+_data = {
+&"RESET": SubResource("Animation_d5fr3"),
+&"hi": SubResource("Animation_ghawp")
+}
+
 [node name="card_token" type="TextureButton"]
 z_as_relative = false
 y_sort_enabled = true
 texture_normal = ExtResource("1_3wojg")
 
-[node name="highlight" type="Panel" parent="."]
+[node name="highlight" type="Control" parent="."]
+visible = false
+y_sort_enabled = true
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="highlight" type="Panel" parent="highlight"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 84.0
+offset_bottom = 83.0
+pivot_offset = Vector2(43.5, 43)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")
+
+[node name="highlight2" type="Panel" parent="highlight"]
 visible = false
 layout_mode = 0
 offset_left = -3.0
 offset_top = -3.0
 offset_right = 84.0
 offset_bottom = 83.0
+pivot_offset = Vector2(43.5, 43)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")
+
+[node name="highlight3" type="Panel" parent="highlight"]
+layout_mode = 0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 84.0
+offset_bottom = 83.0
+scale = Vector2(1.0051, 1.0051)
+pivot_offset = Vector2(43.5, 43)
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")
+
+[node name="highlight4" type="Panel" parent="highlight"]
+modulate = Color(1, 1, 1, 0.9)
+layout_mode = 0
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 84.0
+offset_bottom = 83.0
+scale = Vector2(1.0085, 1.0085)
+pivot_offset = Vector2(43.5, 43)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_0qqmn")
 
@@ -98,3 +409,21 @@ offset_bottom = 90.0
 libraries = {
 &"": SubResource("AnimationLibrary_mm04k")
 }
+
+[node name="high1" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ovypj")
+}
+speed_scale = 0.5
+
+[node name="high2" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_pg7m2")
+}
+speed_scale = 0.5
+
+[node name="high3" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_oapav")
+}
+speed_scale = 0.5

@@ -1,4 +1,6 @@
 AnimationPlayer
+Control
+SubViewport
 TextureRect
 Label
 Button
@@ -9,6 +11,4 @@ PanelContainer
 TouchScreenButton
 CanvasLayer
 Timer
-Control
 AudioStreamPlayer2D
-Panel
