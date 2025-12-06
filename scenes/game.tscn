@@ -1,4 +1,4 @@
-[gd_scene load_steps=22 format=3 uid="uid://wautfleel1kr"]
+[gd_scene load_steps=21 format=3 uid="uid://wautfleel1kr"]
 
 [ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
 [ext_resource type="Texture2D" uid="uid://cqusy55r5nwra" path="res://asset/game_page/game_UI (4).png" id="2_nnt18"]
@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="17_ewbju"]
 [ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
 [ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/notify.png" id="80_7sqp1"]
-[ext_resource type="FontFile" uid="uid://cvmcw4wi3jnby" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Regular.ttf" id="80_ifeo7"]
 [ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
 [ext_resource type="AudioStream" uid="uid://p1hd7uk7f160" path="res://asset/sfx/mega-horn-398654.mp3" id="82_7sqp1"]
 [ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="83_d5jaa"]
@@ -232,6 +231,7 @@ text = "Score Board"
 script = ExtResource("83_d5jaa")
 
 [node name="nofy" type="TextureRect" parent="."]
+visible = false
 z_index = 150
 layout_mode = 1
 anchors_preset = 8
@@ -266,16 +266,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -360.0
-offset_top = -57.0
-offset_right = 361.0
-offset_bottom = 56.0
+offset_left = -358.0
+offset_top = -72.0
+offset_right = 363.0
+offset_bottom = 59.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("79_aujhx")
-theme_override_fonts/font = ExtResource("80_ifeo7")
+theme = ExtResource("7_ckj55")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 83
-text = "Your turn"
+text = "เทิร์นของคูณ"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
@@ -288,16 +288,16 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -370.0
-offset_top = 33.0
-offset_right = 351.0
-offset_bottom = 146.0
+offset_left = -552.0
+offset_top = 40.0
+offset_right = 546.0
+offset_bottom = 135.0
 grow_horizontal = 2
 grow_vertical = 2
-theme = ExtResource("79_aujhx")
-theme_override_fonts/font = ExtResource("80_ifeo7")
-theme_override_font_sizes/font_size = 83
-text = "get 1 token"
+theme = ExtResource("7_ckj55")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 60
+text = "รับ 1 โทเคนชนะสงคราม"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3

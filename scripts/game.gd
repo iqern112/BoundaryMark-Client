@@ -90,13 +90,13 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			current_turn = all_info_p_card["current_turn"]
 			if current_turn_old != current_turn:
 				if current_turn == my_player_id:
-					$nofy/Label.text = "Your turn"
+					$nofy/Label.text = "เทิร์นของคุณ"
 					$nofy.visible = true
 					await get_tree().create_timer(2).timeout
 					$nofy.visible = false
 				else :
 					if current_turn_old != null:
-						$nofy/Label.text = "End turn"
+						$nofy/Label.text = "จบเทิร์น"
 						$nofy.visible = true
 						await get_tree().create_timer(2).timeout
 						$nofy.visible = false
@@ -538,7 +538,7 @@ func tick(what):
 	if what == "token":
 		for player_key in all_info_p_card.players:
 			var token_name =  all_info_p_card["players"][player_key]
-			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
+			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5/box/tick")
 			var control = tick.get_node("Control")
 			var anime = tick.get_node("tick")
 			var texture_path = card_texture_path + "token/"+str(token_name)+".png"
@@ -555,7 +555,7 @@ func tick(what):
 			if all_info_p_card["players"][player_key].has("player_warScore"):
 				if player_warScore[player_key] != all_info_p_card["players"][player_key]["player_warScore"]:
 					print("❌❌❌❌❌ tick_war")
-					var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
+					var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5/box/tick")
 					var control = tick.get_node("Control")
 					var anime = tick.get_node("tick")
 					var texture_path = card_texture_path + "token/victory.png"
@@ -564,9 +564,9 @@ func tick(what):
 					var lose_count = 0
 					if how > 1:
 						
-						$nofy/Label2.text = "get "+str(how) +" token"
+						$nofy/Label2.text = "ได้รับ "+str(int(how)) +" โทเคนคะแนนสงคราม"
 						var label = tick.get_node("Label")
-						label.text = "x"+str(how)
+						label.text = "x"+str(int(how))
 						label.visible = true
 					
 					if all_info_p_card["players"][player_key].has("win"):
@@ -575,7 +575,7 @@ func tick(what):
 						lose_count = all_info_p_card["players"][player_key]["lose"].size()
 					
 					if player_key == my_player_id:
-						$nofy/Label.text = "win "+str(win_count)+" lose "+str(lose_count)
+						$nofy/Label.text = "ชนะ "+str(win_count)+"    แพ้ "+str(lose_count)
 						$nofy/Label2.visible = true
 						$nofy.visible = true
 						$nofy/drum.play()
@@ -588,7 +588,7 @@ func tick(what):
 					anime.play("fade_out")
 				else:
 					if player_key == my_player_id:
-						$nofy/Label.text = "lose"
+						$nofy/Label.text = "แพ้"
 					
 						$nofy.visible = true
 						$nofy/drum.play()
@@ -596,7 +596,7 @@ func tick(what):
 						$nofy.visible = false
 			else:
 				if player_key == my_player_id:
-					$nofy/Label.text = "Weak?"
+					$nofy/Label.text = "ไม่ได้อะไร"
 					
 					$nofy.visible = true
 					$nofy/drum.play()
@@ -606,7 +606,7 @@ func tick(what):
 	elif  what == "test":
 		for player_key in all_info_p_card.players:
 			
-			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
+			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5/box/tick")
 			var control = tick.get_node("Control")
 			var anime = tick.get_node("tick")
 			var texture_path = card_texture_path + "token/victory.png"
@@ -618,7 +618,7 @@ func tick(what):
 			anime.play("fade_out")
 	else:
 		for player_key in all_info_p_card.players:
-			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5//box/tick")
+			var tick = get_node("/root/main/scene_holder/game/"+str(player_key)+"/HBoxContainer2/Panel5/box/tick")
 			var control = tick.get_node("Control")
 			var anime = tick.get_node("tick")
 			var texture_path = card_texture_path +"for_tick/"+str(what) +".png"
@@ -1944,7 +1944,7 @@ func token_status():
 			token_num = 0
 
 func update_score_war():
-	$nofy/Label.text = "War Time"
+	$nofy/Label.text = "สงคราม"
 	var horn = preload("res://asset/game_page/horn.png")
 	$nofy/Panel.set_texture(horn)
 	$nofy/Panel.visible = true

@@ -15,6 +15,5 @@ res://Scenes/log_info.tscn
 res://scenes/game.tscn
 res://scenes/land.tscn
 res://scenes/golden.tscn
-res://scripts/websocket_manager.gd
-res://scripts/game.gd
 res://scenes/card_token.tscn
+res://scripts/game.gd

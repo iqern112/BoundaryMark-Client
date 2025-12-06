@@ -721,6 +721,7 @@ offset_left = 91.0
 offset_top = 40.0
 offset_right = 148.0
 offset_bottom = 110.0
+theme = ExtResource("9_b4jcv")
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 51
 text = "x2"
