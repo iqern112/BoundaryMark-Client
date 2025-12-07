@@ -2095,7 +2095,7 @@ func landmark():
 		var hum = preload(hummer)
 		var hum_control = hum.instantiate()
 		var card_button = hum_control.get_node("card")
-		var hum_like = hum_control.get_node("hi_like")
+		var hum_like = card_button.get_node("hi_like")
 		hum_like.play("hi")
 		$cards.add_child(hum_control)
 		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
