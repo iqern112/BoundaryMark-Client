@@ -18,3 +18,4 @@ res://scenes/land.tscn
 res://scenes/golden.tscn
 res://scenes/card_token.tscn
 res://scenes/hummer.tscn
+res://scripts/game.gd

@@ -77,6 +77,10 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 	print("📥 Received message: %s" % data)
 	match data.type:
 		"set_time":
+			var lo = get_node("/root/main/superloading/loading")
+			var s_lo = get_node("/root/main/superloading")
+			if s_lo.visible:
+				lo.stop()
 			
 			var time_load = get_node("/root/main/scene_holder/game/time_set")
 			var old_le_player
@@ -125,8 +129,8 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			lo.stat()
 			await setup_first(data)
 			
-			await get_tree().create_timer(1).timeout
-			lo.stop()
+			#await get_tree().create_timer(1).timeout
+			
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("finish", new_data)
 		"update_game":
