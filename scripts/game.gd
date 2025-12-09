@@ -124,12 +124,15 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			ws_manager.send_message("ready_con", new_data)
 		"error":
 			print("❌ Error: %s" % data.error)
+		"stay":
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("here", new_data)
 		"game-state":
 			var lo = get_node("/root/main/superloading/loading")
 			lo.stat()
 			await setup_first(data)
 			
-			#await get_tree().create_timer(1).timeout
+			await get_tree().create_timer(10).timeout
 			
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("finish", new_data)
