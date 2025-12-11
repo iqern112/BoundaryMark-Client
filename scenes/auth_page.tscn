@@ -1,0 +1,453 @@
+[gd_scene load_steps=34 format=3 uid="uid://dmbm4q5u518ga"]
+
+[ext_resource type="FontFile" uid="uid://f4n2r5jhnty8" path="res://fonts/Cinzel_Decorative,Mitr/Mitr/Mitr-Regular.ttf" id="2_03v3m"]
+[ext_resource type="Texture2D" uid="uid://b7676ots72s2v" path="res://asset/auth_page/auth_bg01.png" id="2_bswa5"]
+[ext_resource type="FontFile" uid="uid://6bwx2cadkjqe" path="res://fonts/caudex/Caudex-Bold.ttf" id="3_orwcm"]
+[ext_resource type="Texture2D" uid="uid://l01mc1ap7r81" path="res://asset/auth_page/shape_tag.png" id="4_l5wkr"]
+[ext_resource type="Texture2D" uid="uid://dqnto2i14l5mt" path="res://asset/auth_page/mid_tag.png" id="5_1rjpw"]
+[ext_resource type="Texture2D" uid="uid://587l3r65fjk2" path="res://asset/auth_page/shape_tag2.png" id="5_l5wkr"]
+[ext_resource type="Texture2D" uid="uid://m278ekt30ed6" path="res://asset/auth_page/blur_01.png" id="6_bswa5"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="6_p0ji5"]
+[ext_resource type="Texture2D" uid="uid://c6l3i1o0p4dvv" path="res://asset/auth_page/scoll_1.png" id="7_03v3m"]
+[ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="8_p0ji5"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="9_atbg3"]
+
+[sub_resource type="GDScript" id="GDScript_orwcm"]
+script/source = "extends Control
+
+@onready var main_node = get_node(\"/root/main\")
+@onready var autoclose_popup = get_node(\"/root/main/autoclose_popup\")
+@onready var noautoclose_popup = get_node(\"/root/main/noautoclose_popup\")
+@onready var request: HTTPRequest = $HTTPVerify
+
+var request_start_time: int
+var id_token = null
+
+func _ready():
+	Firebase.Auth.login_succeeded.connect(on_login_succeeded)
+	Firebase.Auth.signup_succeeded.connect(on_signup_succeeded)
+	Firebase.Auth.login_failed.connect(on_login_failed)
+	Firebase.Auth.signup_failed.connect(on_signup_failed)
+
+func on_login_succeeded(auth: Dictionary):
+	if auth.has(\"idtoken\"):
+		id_token = auth.idtoken
+		print(\"✅ ID Token: %s\" % id_token)
+		send_token_to_server(id_token)
+	else:
+		autoclose_popup.show_errorautoclose(\"id_token not found in auth\")
+
+func on_signup_succeeded(auth: Dictionary):
+	print(\"✅ Signup Auth Object: %s\" % auth)
+	if auth.has(\"idtoken\"):
+		id_token = auth.idtoken
+		print(\"✅ ID Token: %s\" % id_token)
+		Firebase.Auth.save_auth(auth)
+		send_token_to_server(id_token)
+	else:
+		autoclose_popup.show_errorautoclose(\"❌ id_token not found in auth\")
+
+func on_login_failed(_code: int, message: String):
+	print(\"❌ Login failed: %s (Code: %d)\" % [message, _code])
+	noautoclose_popup.show_error(\"❌ Login failed: %s (Code: %d)\" % [message, _code])
+
+func on_signup_failed(_code: int, message: String):
+	print(\"❌ Signup failed: %s (Code: %d)\" % [message, _code])
+	noautoclose_popup.show_error(\"❌ Signup failed: %s (Code: %d)\" % [message, _code])
+
+func send_token_to_server(token: String):
+	print(\"⏱️ Start sending token\")
+	request_start_time = Time.get_ticks_msec()
+	var url = \"http://localhost:8000/verify\"
+	#var url = \"https://node-auth-server-1.onrender.com/verify\"
+	var headers = [\"Content-Type: application/json\"]
+	var body = JSON.stringify({\"idtoken\": token})
+	request.request_completed.connect(_on_token_verified, CONNECT_ONE_SHOT)
+	var err = request.request(url, headers, HTTPClient.METHOD_POST, body)
+	if err != OK:
+		noautoclose_popup.show_error(\"❌ Failed to send request: %s\" % error_to_string(err))
+
+# auth_page.gd
+func _on_token_verified(_result: int, response_code: int, _headers: PackedStringArray, body: PackedByteArray):
+	var duration = Time.get_ticks_msec() - request_start_time
+	print(\"✅ Token verified in %d ms\" % duration)
+	var response_text = body.get_string_from_utf8()
+	print(\"📦 Response: %s\" % response_text)
+	var response = JSON.parse_string(response_text)
+	if response_code == 200 && response.success:
+		if id_token:
+			print(\"🔗 Connecting to WebSocket with token\")
+			var ws_manager = get_node(\"/root/main/ws_manager\")
+			ws_manager.connect_to_websocket(id_token)
+			ws_manager.ws_connected.connect(_on_ws_connected, CONNECT_ONE_SHOT)
+			ws_manager.ws_error.connect(_on_ws_error, CONNECT_ONE_SHOT)
+		else:
+			print(\"❌ No id_token available\")
+			noautoclose_popup.show_error(\"❌ No id_token available\")
+	else:
+		print(\"❌ Auth failed: %s\" % response.error)
+		noautoclose_popup.show_error(\"❌ Auth failed: %s\" % response.error)
+
+func _on_ws_connected():
+	print(\"✅ WebSocket connected and authenticated\")
+	main_node._load_scene(\"lobby\")
+
+func _on_ws_error(error: String):
+	print(\"❌ WebSocket connection failed: %s\" % error)
+	noautoclose_popup.show_error(\"❌ WebSocket connection failed: %s\" % error)
+
+func error_to_string(err: int) -> String:
+	match err:
+		ERR_CANT_CONNECT:
+			return \"Cannot connect to host\"
+		ERR_CANT_RESOLVE:
+			return \"Cannot resolve hostname\"
+		ERR_TIMEOUT:
+			return \"Connection timed out\"
+		_:
+			return \"Unknown error: %d\" % err
+
+func _on_anonymous_pressed() -> void:
+	Firebase.Auth.login_anonymous()
+
+func _on_go_login_pressed() -> void:
+	main_node._load_scene(\"login\")
+
+func _on_go_register_pressed() -> void:
+	main_node._load_scene(\"register\")
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p0cau"]
+texture = ExtResource("4_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3d2yt"]
+texture = ExtResource("4_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_03v3m"]
+texture = ExtResource("4_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wbnyk"]
+texture = ExtResource("4_l5wkr")
+
+[sub_resource type="GDScript" id="GDScript_l5wkr"]
+script/source = "# res://scripts/UiSfxAnimatedButton.gd
+extends Button
+
+# ===== เสียง (ต้องมี Autoload ชื่อ Sfx และตั้ง cache ใน Sfx.gd แล้ว) =====
+#@export var click_sound: String = \"click\"
+#@export var hover_sound: String = \"hover\"
+
+# ===== แอนิเมชันขยายตอนโฮเวอร์ =====
+@export var hover_scale: Vector2 = Vector2(1.1, 1.1)
+@export var tween_time: float = 0.15
+@export var tween_trans: Tween.TransitionType = Tween.TRANS_QUAD
+@export var tween_ease: Tween.EaseType = Tween.EASE_OUT
+
+var _base_scale: Vector2
+var _tween: Tween
+
+func _ready() -> void:
+	_base_scale = scale
+
+	# ต่อสัญญาณ
+	mouse_entered.connect(_on_mouse_entered)
+	mouse_exited.connect(_on_mouse_exited)
+	pressed.connect(_on_pressed)
+	focus_entered.connect(_on_focus_entered)
+	focus_exited.connect(_on_focus_exited)
+
+	# เผื่อปุ่ม Disabled ตอนเริ่ม ให้รีเซ็ตสเกล
+	if disabled:
+		scale = _base_scale
+
+func _on_mouse_entered() -> void:
+	# เล่นเสียง hover
+	#if hover_sound != \"\":
+		#Sfx.play(hover_sound, -2.0)
+	# ขยาย
+	_play_scale_tween(hover_scale)
+
+func _on_mouse_exited() -> void:
+	# กลับสเกลเดิม
+	_play_scale_tween(_base_scale, true)
+
+func _on_focus_entered() -> void:
+	# รองรับโฟกัสจากคีย์บอร์ด/จอย ให้ฟีลเดียวกับ hover
+	#if hover_sound != \"\":
+		#Sfx.play(hover_sound, -5.0)
+	_play_scale_tween(hover_scale)
+
+func _on_focus_exited() -> void:
+	_play_scale_tween(_base_scale, true)
+
+func _on_pressed() -> void:
+	Sfx.play(\"click\", -6.0)
+	# ถ้าอยากให้เด้งกลับไวตอนกด ให้ปลดคอมเมนต์สองบรรทัดนี้
+	# _play_scale_tween(_base_scale, true)
+
+func _play_scale_tween(target: Vector2, pop_back: bool = false) -> void:
+	# ฆ่า tween เก่าเพื่อไม่ให้ซ้อน
+	if _tween and _tween.is_running():
+		_tween.kill()
+
+	_tween = get_tree().create_tween()
+	_tween.set_trans(tween_trans).set_ease(tween_ease)
+	_tween.tween_property(self, \"scale\", target, tween_time)
+
+	# ถ้าอยากได้เอฟเฟกต์ “ดีดกลับ” ตอนคืนสเกล
+	if pop_back and tween_trans != Tween.TRANS_BACK:
+		_tween.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+"
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mcocs"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s7urh"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ub4t2"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cdqcb"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_atbg3"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_etwca"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_urq0g"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fok81"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1rjpw"]
+texture = ExtResource("5_l5wkr")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7rja6"]
+texture = ExtResource("5_1rjpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3bkdu"]
+texture = ExtResource("5_1rjpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6e7gr"]
+texture = ExtResource("5_1rjpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wfuwu"]
+texture = ExtResource("5_1rjpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ckl4u"]
+texture = ExtResource("5_1rjpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vo11a"]
+texture = ExtResource("5_1rjpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bswa5"]
+texture = ExtResource("5_1rjpw")
+
+[node name="auth_page" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = SubResource("GDScript_orwcm")
+
+[node name="backgound" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bswa5")
+
+[node name="anonymous" type="Button" parent="."]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 67.0
+offset_right = 522.0
+offset_bottom = 183.0
+pivot_offset = Vector2(190, 58)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("2_03v3m")
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxTexture_p0cau")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3d2yt")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_03v3m")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_03v3m")
+theme_override_styles/hover = SubResource("StyleBoxTexture_03v3m")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_03v3m")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_03v3m")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_03v3m")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wbnyk")
+text = "บัญชีชั่วคราว"
+script = SubResource("GDScript_l5wkr")
+
+[node name="go_register" type="Button" parent="."]
+layout_mode = 0
+offset_left = -527.0
+offset_top = 67.0
+offset_right = -147.0
+offset_bottom = 183.0
+pivot_offset = Vector2(190, 58)
+theme = ExtResource("6_p0ji5")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+theme_override_styles/focus = SubResource("StyleBoxTexture_mcocs")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_s7urh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_ub4t2")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_cdqcb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_atbg3")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_etwca")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_urq0g")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_fok81")
+theme_override_styles/normal = SubResource("StyleBoxTexture_1rjpw")
+text = "ลงทะเบียน"
+script = SubResource("GDScript_l5wkr")
+
+[node name="go_login" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = 60.0
+offset_right = 150.0
+offset_bottom = 190.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(150, 65)
+theme = ExtResource("6_p0ji5")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 50
+theme_override_styles/focus = SubResource("StyleBoxTexture_7rja6")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3bkdu")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6e7gr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wfuwu")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_wfuwu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ckl4u")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vo11a")
+theme_override_styles/normal = SubResource("StyleBoxTexture_bswa5")
+text = "ล็อกอิน"
+script = SubResource("GDScript_l5wkr")
+
+[node name="HTTPVerify" type="HTTPRequest" parent="."]
+
+[node name="creator" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -909.0
+offset_top = 417.0
+offset_right = -739.0
+offset_bottom = 497.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(85, 40)
+theme = ExtResource("6_p0ji5")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/focus = SubResource("StyleBoxTexture_7rja6")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_3bkdu")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6e7gr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_wfuwu")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_wfuwu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_ckl4u")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_vo11a")
+theme_override_styles/normal = SubResource("StyleBoxTexture_bswa5")
+text = "ผู้สร้าง"
+script = SubResource("GDScript_l5wkr")
+
+[node name="blur_backgound" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_bswa5")
+
+[node name="setting" type="TextureRect" parent="blur_backgound"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -298.0
+offset_top = -390.5
+offset_right = 298.0
+offset_bottom = 390.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_03v3m")
+
+[node name="setting_Label" type="Label" parent="blur_backgound/setting"]
+layout_mode = 2
+offset_left = 210.0
+offset_top = 57.0
+offset_right = 385.0
+offset_bottom = 122.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_orwcm")
+theme_override_font_sizes/font_size = 50
+text = "Creator"
+horizontal_alignment = 1
+
+[node name="back" type="TextureButton" parent="blur_backgound/setting"]
+layout_mode = 0
+offset_left = 523.0
+offset_top = 66.5
+offset_right = 566.0
+offset_bottom = 110.5
+pivot_offset = Vector2(21.5, 22)
+texture_normal = ExtResource("8_p0ji5")
+script = ExtResource("9_atbg3")
+
+[connection signal="pressed" from="anonymous" to="." method="_on_anonymous_pressed"]
+[connection signal="pressed" from="go_register" to="." method="_on_go_register_pressed"]
+[connection signal="pressed" from="go_login" to="." method="_on_go_login_pressed"]

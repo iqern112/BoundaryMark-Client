@@ -1,0 +1,723 @@
+[gd_scene load_steps=42 format=3 uid="uid://b6ic2qd2w50j1"]
+
+[ext_resource type="Script" uid="uid://dgca2301ab7dm" path="res://scripts/lobby.gd" id="1_5gu6x"]
+[ext_resource type="Texture2D" uid="uid://2jt42v18jyrw" path="res://asset/lobby_page/lobby_bg1.png" id="2_nqcc7"]
+[ext_resource type="Texture2D" uid="uid://cbcohmint1f4a" path="res://asset/lobby_page/name_card1.png" id="4_apkv3"]
+[ext_resource type="Texture2D" uid="uid://cgmel7h30g40x" path="res://asset/lobby_page/ironlobby2.png" id="5_07nfq"]
+[ext_resource type="Texture2D" uid="uid://x17hl6w6iocm" path="res://asset/lobby_page/room1.png" id="5_oipnb"]
+[ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="5_omrgh"]
+[ext_resource type="Texture2D" uid="uid://campa7gpvsa58" path="res://asset/lobby_page/ironlobby1.png" id="6_ncsg4"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="7_dyhay"]
+[ext_resource type="Texture2D" uid="uid://boyl3ta6s8rdf" path="res://asset/lobby_page/mid_tag.png" id="8_07nfq"]
+[ext_resource type="Texture2D" uid="uid://bo54sqj6b3818" path="res://asset/lobby_page/cross.png" id="8_lqo1b"]
+[ext_resource type="Texture2D" uid="uid://blk8jpib5etd5" path="res://asset/lobby_page/rename.png" id="8_yad6j"]
+[ext_resource type="Texture2D" uid="uid://dku52nkfwhixl" path="res://asset/lobby_page/ranking1.png" id="9_oipnb"]
+[ext_resource type="Texture2D" uid="uid://bfojqtw6pbiod" path="res://asset/lobby_page/iron_panel1.png" id="10_lqo1b"]
+[ext_resource type="Script" uid="uid://cp35am3vu28nv" path="res://scenes/popup_scale.gd" id="12_a2vla"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="13_o2i1r"]
+[ext_resource type="FontFile" uid="uid://ny4ugfut738i" path="res://fonts/Cinzel_Decorative,Mitr/Cinzel_Decorative/CinzelDecorative-Bold.ttf" id="16_0gjkf"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="16_o2i1r"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iulku"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dfnwm"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0jb4q"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_vwf6o"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iwi7x"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wjff0"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_h1rib"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kn4i6"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3jc85"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6mek4"]
+content_margin_bottom = 10.0
+texture = ExtResource("5_oipnb")
+expand_margin_bottom = 10.0
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jhtcy"]
+texture = ExtResource("10_lqo1b")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lqo1b"]
+bg_color = Color(1, 1, 1, 0.592157)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_f2bte"]
+texture = ExtResource("10_lqo1b")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0gjkf"]
+bg_color = Color(1, 1, 1, 0.596078)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_oipnb"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yad6j"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m1sns"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dyhay"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q6qq2"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rgcd7"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lqo1b"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0gjkf"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o2i1r"]
+texture = ExtResource("8_07nfq")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u1o2k"]
+content_margin_left = 20.0
+content_margin_top = 20.0
+content_margin_right = 20.0
+content_margin_bottom = 20.0
+bg_color = Color(1, 1, 1, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 15
+corner_radius_top_right = 15
+corner_radius_bottom_right = 15
+corner_radius_bottom_left = 15
+
+[node name="lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_5gu6x")
+
+[node name="backgound" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -960.0
+offset_top = -540.0
+offset_right = 960.0
+offset_bottom = 540.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_nqcc7")
+
+[node name="create_room2" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -120.0
+offset_top = -50.0
+offset_right = 120.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(120, 50)
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxTexture_iulku")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_dfnwm")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_0jb4q")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_vwf6o")
+theme_override_styles/hover = SubResource("StyleBoxTexture_iwi7x")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_wjff0")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_h1rib")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_kn4i6")
+theme_override_styles/normal = SubResource("StyleBoxTexture_3jc85")
+text = "สร้างห้อง"
+script = ExtResource("7_dyhay")
+
+[node name="show_room" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = 50.0
+offset_right = 95.0
+offset_bottom = 130.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(95, 40)
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_disabled_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_pressed_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_hover_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_focus_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_colors/font_pressed_color = Color(0.9, 0.9, 0.9, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_6mek4")
+theme_override_styles/normal = SubResource("StyleBoxTexture_6mek4")
+text = "หาห้อง"
+script = ExtResource("7_dyhay")
+
+[node name="room_list" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = 465.0
+offset_top = -387.0
+offset_right = 893.0
+offset_bottom = 517.0
+grow_horizontal = 0
+grow_vertical = 2
+scale = Vector2(0.95, 0.95)
+texture = ExtResource("5_07nfq")
+
+[node name="close" type="TextureButton" parent="room_list"]
+layout_mode = 0
+offset_left = 372.632
+offset_top = 15.7895
+offset_right = 415.632
+offset_bottom = 59.7895
+texture_normal = ExtResource("8_lqo1b")
+script = ExtResource("16_o2i1r")
+
+[node name="RoomRangeDropdown" type="OptionButton" parent="room_list"]
+layout_mode = 0
+offset_left = 112.632
+offset_top = 58.9474
+offset_right = 307.632
+offset_bottom = 105.947
+theme = ExtResource("13_o2i1r")
+theme_override_font_sizes/font_size = 30
+alignment = 1
+selected = 0
+item_count = 1
+popup/item_0/text = "Rooms 1-20"
+popup/item_0/id = 0
+
+[node name="ScrollContainer" type="ScrollContainer" parent="room_list"]
+layout_mode = 0
+offset_left = 60.0
+offset_top = 115.0
+offset_right = 381.0
+offset_bottom = 826.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="room_list/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 3
+
+[node name="create_room" type="PopupPanel" parent="."]
+initial_position = 1
+size = Vector2i(400, 600)
+theme_override_styles/panel = SubResource("StyleBoxTexture_jhtcy")
+script = ExtResource("12_a2vla")
+
+[node name="Control" type="Control" parent="create_room"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 400.0
+offset_bottom = 600.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(175, 250.005)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="create_room/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -96.0
+offset_top = -231.0
+offset_right = 104.0
+offset_bottom = 231.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(100, 127)
+theme_override_constants/separation = 8
+
+[node name="max_player" type="Label" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "จำนวนผู้เล่นสูงสุด"
+horizontal_alignment = 1
+
+[node name="max_playeropp" type="OptionButton" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+
+[node name="Mode" type="Label" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "โหมดการเล่น"
+horizontal_alignment = 1
+
+[node name="Mode_opp" type="OptionButton" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+
+[node name="Status" type="Label" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "สถานะห้อง"
+horizontal_alignment = 1
+
+[node name="Statusopp" type="OptionButton" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+
+[node name="turn_time_lb" type="Label" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "เวลาเล่นต่อเทิร์น/วินาที"
+horizontal_alignment = 1
+
+[node name="turn_time" type="OptionButton" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+selected = 6
+item_count = 7
+popup/item_0/text = "5"
+popup/item_0/id = 0
+popup/item_1/text = "10"
+popup/item_1/id = 1
+popup/item_2/text = "20"
+popup/item_2/id = 2
+popup/item_3/text = "30"
+popup/item_3/id = 3
+popup/item_4/text = "40"
+popup/item_4/id = 4
+popup/item_5/text = "50"
+popup/item_5/id = 5
+popup/item_6/text = "60"
+popup/item_6/id = 6
+
+[node name="PasswordLabel" type="Label" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "รหัสผ่าน"
+horizontal_alignment = 1
+
+[node name="PasswordInput" type="LineEdit" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_placeholder_color = Color(0, 0, 0, 1)
+theme_override_colors/font_selected_color = Color(0, 0, 0, 1)
+theme_override_colors/font_uneditable_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_omrgh")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_lqo1b")
+alignment = 1
+secret = true
+
+[node name="create" type="Button" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_font_sizes/font_size = 20
+text = "สร้าง"
+
+[node name="cancel_create_room" type="Button" parent="create_room/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_font_sizes/font_size = 20
+text = "ยกเลิก"
+
+[node name="JoinPasswordPopup" type="PopupPanel" parent="."]
+auto_translate_mode = 1
+initial_position = 1
+size = Vector2i(300, 400)
+theme_override_styles/panel = SubResource("StyleBoxTexture_f2bte")
+
+[node name="Control" type="Control" parent="JoinPasswordPopup"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 400.0
+
+[node name="confirm_join" type="Button" parent="JoinPasswordPopup/Control"]
+layout_mode = 2
+offset_left = 50.0
+offset_top = 199.0
+offset_right = 250.0
+offset_bottom = 233.0
+pivot_offset = Vector2(100, 17)
+theme = ExtResource("13_o2i1r")
+theme_override_font_sizes/font_size = 20
+text = "ยืนยัน"
+script = ExtResource("7_dyhay")
+
+[node name="cancel_join" type="Button" parent="JoinPasswordPopup/Control"]
+layout_mode = 2
+offset_left = 50.0
+offset_top = 247.0
+offset_right = 250.0
+offset_bottom = 281.0
+pivot_offset = Vector2(100, 17)
+theme = ExtResource("13_o2i1r")
+theme_override_font_sizes/font_size = 20
+text = "ยกเลิก"
+script = ExtResource("7_dyhay")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="JoinPasswordPopup/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 15
+
+[node name="PasswordLabel" type="Label" parent="JoinPasswordPopup/Control/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "รหัสผ่าน"
+horizontal_alignment = 1
+
+[node name="PasswordInput" type="LineEdit" parent="JoinPasswordPopup/Control/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/caret_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("5_omrgh")
+theme_override_font_sizes/font_size = 20
+theme_override_styles/normal = SubResource("StyleBoxFlat_0gjkf")
+alignment = 1
+secret = true
+
+[node name="ProfilePanel" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -820.0
+offset_top = -400.0
+offset_right = -320.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("4_apkv3")
+
+[node name="ChangeUsernameButton" type="TextureButton" parent="ProfilePanel"]
+visible = false
+custom_minimum_size = Vector2(57, 61)
+layout_mode = 2
+offset_left = 71.4286
+offset_top = 64.2857
+offset_right = 128.429
+offset_bottom = 125.286
+pivot_offset = Vector2(28.5, 30.5)
+texture_normal = ExtResource("8_yad6j")
+script = ExtResource("16_o2i1r")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ProfilePanel"]
+layout_mode = 2
+offset_left = 184.286
+offset_top = 48.5714
+offset_right = 370.286
+offset_bottom = 294.571
+alignment = 1
+
+[node name="UsernameLabel" type="Label" parent="ProfilePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_omrgh")
+theme_override_font_sizes/font_size = 35
+text = "Name:"
+
+[node name="TitleLabel" type="Label" parent="ProfilePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_omrgh")
+theme_override_font_sizes/font_size = 35
+text = "Title:"
+
+[node name="WinRateLabel" type="Label" parent="ProfilePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_omrgh")
+theme_override_font_sizes/font_size = 35
+text = "Win(%):"
+
+[node name="TotalGamesLabel" type="Label" parent="ProfilePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_omrgh")
+theme_override_font_sizes/font_size = 35
+text = "Total:"
+
+[node name="score" type="Label" parent="ProfilePanel/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_fonts/font = ExtResource("5_omrgh")
+theme_override_font_sizes/font_size = 35
+text = "Score:"
+
+[node name="LeaderboardPanel" type="TextureRect" parent="."]
+visible = false
+custom_minimum_size = Vector2(500, 450)
+layout_mode = 0
+offset_left = -820.0
+offset_top = -100.0
+offset_right = -320.0
+offset_bottom = 703.0
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("6_ncsg4")
+
+[node name="Label" type="Label" parent="LeaderboardPanel"]
+layout_mode = 0
+offset_left = 91.4286
+offset_top = 70.0
+offset_right = 412.429
+offset_bottom = 125.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("16_0gjkf")
+theme_override_font_sizes/font_size = 40
+text = "Leader Board"
+
+[node name="close_leader" type="TextureButton" parent="LeaderboardPanel"]
+layout_mode = 0
+offset_left = 447.143
+offset_top = 1.42856
+offset_right = 490.143
+offset_bottom = 45.4286
+pivot_offset = Vector2(21.5, 22)
+texture_normal = ExtResource("8_lqo1b")
+script = ExtResource("16_o2i1r")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="LeaderboardPanel"]
+layout_mode = 2
+offset_left = 84.2857
+offset_top = 138.571
+offset_right = 369.286
+offset_bottom = 725.571
+theme_override_constants/separation = 10
+
+[node name="leader_select" type="Button" parent="."]
+layout_mode = 2
+offset_left = -755.0
+offset_top = -127.0
+offset_right = -535.0
+offset_bottom = -27.0
+pivot_offset = Vector2(110, 50)
+theme = ExtResource("13_o2i1r")
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("StyleBoxTexture_oipnb")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_yad6j")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_m1sns")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_dyhay")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q6qq2")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_rgcd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lqo1b")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_0gjkf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_o2i1r")
+text = "อันดับคะแนน"
+script = ExtResource("7_dyhay")
+
+[node name="re_join" type="Button" parent="."]
+visible = false
+layout_mode = 2
+offset_left = -66.0
+offset_top = 249.0
+offset_right = 74.0
+offset_bottom = 314.0
+pivot_offset = Vector2(70, 32.5)
+theme_override_colors/font_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_disabled_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_normal_color = Color(0, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_focus_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("16_0gjkf")
+theme_override_font_sizes/font_size = 16
+theme_override_styles/focus = SubResource("StyleBoxTexture_oipnb")
+theme_override_styles/hover_pressed_mirrored = SubResource("StyleBoxTexture_yad6j")
+theme_override_styles/hover_pressed = SubResource("StyleBoxTexture_m1sns")
+theme_override_styles/hover_mirrored = SubResource("StyleBoxTexture_dyhay")
+theme_override_styles/hover = SubResource("StyleBoxTexture_q6qq2")
+theme_override_styles/pressed_mirrored = SubResource("StyleBoxTexture_rgcd7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_lqo1b")
+theme_override_styles/normal_mirrored = SubResource("StyleBoxTexture_0gjkf")
+theme_override_styles/normal = SubResource("StyleBoxTexture_o2i1r")
+text = "Re Join"
+script = ExtResource("7_dyhay")
+
+[node name="ChangeUsernamePopup" type="PopupPanel" parent="."]
+initial_position = 1
+size = Vector2i(378, 300)
+theme_override_styles/panel = SubResource("StyleBoxFlat_u1o2k")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ChangeUsernamePopup"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 358.0
+offset_bottom = 280.0
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="ChangeUsernameLabel" type="Label" parent="ChangeUsernamePopup/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Change Username"
+
+[node name="UsernameInput" type="LineEdit" parent="ChangeUsernamePopup/VBoxContainer"]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ChangeUsernamePopup/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="ConfirmButton" type="Button" parent="ChangeUsernamePopup/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Confirm"
+
+[node name="CancelButton" type="Button" parent="ChangeUsernamePopup/VBoxContainer/HBoxContainer"]
+layout_mode = 2
+text = "Cancel"
+
+[node name="ranking" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -788.0
+offset_top = -322.0
+offset_right = -708.0
+offset_bottom = -242.0
+texture = ExtResource("9_oipnb")
+
+[connection signal="pressed" from="create_room2" to="." method="_on_create_room_pressed"]
+[connection signal="pressed" from="show_room" to="." method="_on_show_room_pressed"]
+[connection signal="pressed" from="room_list/close" to="." method="_on_close_pressed"]
+[connection signal="item_selected" from="create_room/Control/VBoxContainer/turn_time" to="." method="_on_turn_time_item_selected"]
+[connection signal="pressed" from="create_room/Control/VBoxContainer/create" to="." method="_on_create_pressed"]
+[connection signal="pressed" from="create_room/Control/VBoxContainer/cancel_create_room" to="." method="_on_cancel_create_room_pressed"]
+[connection signal="pressed" from="JoinPasswordPopup/Control/confirm_join" to="." method="_on_confirm_join_pressed"]
+[connection signal="pressed" from="JoinPasswordPopup/Control/cancel_join" to="." method="_on_cancel_join_pressed"]
+[connection signal="pressed" from="LeaderboardPanel/close_leader" to="." method="_on_close_leader_pressed"]
+[connection signal="pressed" from="leader_select" to="." method="_on_leader_select_pressed"]
