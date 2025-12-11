@@ -2677,7 +2677,8 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 			print("❌❌❌p:",p)
 			print("❌❌❌player_key:",player_key)
 			var button = get_node("/root/main/scene_holder/game/" +str(p)+"/HBoxContainer2/Panel5/box")
-			
+			var c = get_node("/root/main/scene_holder/game/" +str(p)+"/HBoxContainer2/Panel5/box/cross")
+			c.visible = false
 			Sfx.play("box_open", -20.0)
 			button.button_pressed = false
 			
@@ -2730,7 +2731,7 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 						vbox.add_child(ro)
 						if (vbox.get_child_count() -1) * max > high_max:
 							hight = min(max, high_max / ((vbox.get_child_count() -1) - 1))
-						ro.separation = ro.separation - hight
+						vbox.add_theme_constant_override("separation", vbox.get_theme_constant("separation") - hight)
 						h_con = ro
 					
 		vbox = new_box_s.get_node("VBoxContainer2")
@@ -2768,7 +2769,7 @@ func _on_player_pressed_box(toggled_on: bool,player_key) -> void:
 					vbox.add_child(ro)
 					if (vbox.get_child_count() -1) * max > high_max:
 						hight = min(max, high_max / ((vbox.get_child_count() -1) - 1))
-					ro.separation = ro.separation - hight
+					vbox.add_theme_constant_override("separation", vbox.get_theme_constant("separation") - hight)
 					h_con = ro
 		
 	else:
