@@ -1407,9 +1407,10 @@ func update_plus():
 	
 	if player_key == my_player_id:
 		
-		var hum_control = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
-		var card_button = hum_control.get_node("card")
-		card_button.pressed.disconnect(_on_player_deck_pressed)
+		var card_button = get_node("/root/main/scene_holder/game/cal/built")
+		#var card_button = hum_control.get_node("card")
+		#card_button.pressed.disconnect(_on_player_deck_pressed)
+		card_button.set_meta("card_name","hum")
 		card_button.pressed.connect(open_and_close.bind(card_button))
 		var panel = preload(player_land_panel_path)
 		var new_panel = panel.instantiate()
@@ -1422,7 +1423,7 @@ func update_plus():
 			new_panel = panel.instantiate()
 		
 		var close = new_panel.get_node("close")
-		close.set_meta("card_name","plus")
+		close.set_meta("card_name","hum")
 		close.pressed.connect(open_and_close.bind(close))
 		#new_panel.position = penal_position
 		#new_panel.rotation_degrees = rotation_i
@@ -1453,7 +1454,7 @@ func cal_card():
 	var x_x
 	var divi_s
 	var divi_sence
-	var cal = get_node("/root/main/scene_holder/game/land/cal")
+	var cal = get_node("/root/main/scene_holder/game/cal/cal")
 	if cal != null:
 			for child in cal.get_children():
 					child.queue_free()
@@ -2295,7 +2296,10 @@ func landmark(what):
 			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
 			
 		elif what == "not":
-			pass#card_button.pressed.connect(_on_player_pressed_hum)
+			card_button.pressed.connect(open_and_close.bind(card_button))
+			var close = get_node("/root/main/scene_holder/game/cal/close")
+			close.set_meta("card_name","plus")
+			close.pressed.connect(open_and_close.bind(close))
 		
 		index = index + 1
 		
@@ -3021,10 +3025,19 @@ func open_and_close(card_button):
 	var c_name = card_button.get_meta("card_name",card_button)
 	var what_the_close
 	if c_name == "plus":
-		what_the_close = get_node("/root/main/scene_holder/game/land")
+		what_the_close = get_node("/root/main/scene_holder/game/cal")
 		if what_the_close.visible == false:
 			cal_card()
+		var land = get_node("/root/main/scene_holder/game/land")
+		if land.visible == true:
+			land.visible = false
 		what_the_close.visible = !what_the_close.visible
+	elif c_name == "hum":
+		what_the_close = get_node("/root/main/scene_holder/game/cal")
+		var land = get_node("/root/main/scene_holder/game/land")
+		if what_the_close.visible == true:
+			what_the_close.visible = false
+		land.visible = !land.visible
 	elif c_name == "asset_gold" || c_name == "science_gold" || c_name == "gold":
 		what_the_close = get_node("/root/main/scene_holder/game/golden")
 		what_the_close.visible = !what_the_close.visible

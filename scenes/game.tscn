@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://wautfleel1kr"]
+[gd_scene load_steps=28 format=3 uid="uid://wautfleel1kr"]
 
 [ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
 [ext_resource type="Texture2D" uid="uid://cqusy55r5nwra" path="res://asset/game_page/game_UI (4).png" id="2_nnt18"]
@@ -15,6 +15,7 @@
 [ext_resource type="Script" uid="uid://doopbtki6uo6p" path="res://scripts/noauto_popup.gd" id="18_37s47"]
 [ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="19_37s47"]
 [ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="20_bt5mj"]
+[ext_resource type="PackedScene" uid="uid://dlrp40amsgtc5" path="res://scenes/cal.tscn" id="22_37s47"]
 [ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
 [ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/notify.png" id="80_7sqp1"]
 [ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
@@ -470,6 +471,9 @@ texture_normal = ExtResource("19_37s47")
 script = ExtResource("20_bt5mj")
 
 [node name="Timer" type="Timer" parent="popup"]
+
+[node name="cal" parent="." instance=ExtResource("22_37s47")]
+visible = false
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input_game"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
