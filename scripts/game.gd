@@ -17,7 +17,10 @@ const box_scenes = "res://scenes/box.tscn"
 const ingot = "res://scenes/ingot.tscn"
 const leave = "res://scenes/leave_sure.tscn"
 const hummer = "res://scenes/hummer.tscn"
+const divi = "res://scenes/divi.tscn"
 
+
+var land_s = false
 var c_ppp
 var focus = false
 var ignore_toggle = true
@@ -119,7 +122,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 				le_player.get_node("hi_like").play("hi")
 				player_c.get_node("AnimationPlayer").play("fade_come")
 				
-			start_turn()
+			await start_turn()
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"error":
@@ -127,6 +130,13 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 		"stay":
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("here", new_data)
+		"skip":
+			var p = data.send_card_data
+			if p == my_player_id:
+				var skip = get_node("/root/main/scene_holder/game/" +str(p)+"/skip")
+				skip.visible = true
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("ready_con", new_data)
 		"game-state":
 			var lo = get_node("/root/main/superloading/loading")
 			lo.stat()
@@ -170,13 +180,24 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			ws_manager.send_message("ready_con", new_data)
 		"chose_plus":
 			all_info_p_card = data.send_card_data
-			landmark()
+			landmark("can")
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"update_plus":
 			
 			all_info_p_card = data.send_card_data
+			
 			update_plus()
+			var new_data = {"room_id": room_id}
+			ws_manager.send_message("ready_con", new_data)
+		"update_plus_pro":
+			
+			all_info_p_card = data.send_card_data
+			if str(all_info_p_card["players"]) == my_player_id:
+				landmark("not")
+				await update_plus()
+				var land_new = get_node("/root/main/scene_holder/game/land")
+				land_new.visible = false
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"update_land":
@@ -945,6 +966,7 @@ func start_turn():
 	#var parent = black_gold.get_parent()
 	#parent.move_child(black_gold, parent.get_child_count() - 1)
 	var moew_c = get_node("/root/main/scene_holder/game/cards/0/card/moew_click")
+	
 	if p_turn == my_player_id:
 		print("moew_can: ",moew_can)
 		
@@ -958,6 +980,14 @@ func start_turn():
 	else:
 		if moew_c != null:
 			moew_c.visible = false
+		var plus = get_node("/root/main/scene_holder/game/cards/"+str(my_player_id)+str("_plus"))
+		if plus != null:
+			var l = get_node("/root/main/scene_holder/game/land")
+			plus.queue_free()
+			l.queue_free()
+		var skip = get_node("/root/main/scene_holder/game/" +str(my_player_id)+"/skip")
+		if skip.visible == true:
+			skip.visible = false
 	for player_key in player_orders_new:
 		if player_token.has(player_key):
 			if turn_old != p_turn:
@@ -1077,12 +1107,24 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 	var O_index
 	var wird = 100
 	var position_card_own
-	
-	var land = preload(card_land)
+	var land
+	var card_button
+	var l2 = get_node("/root/main/scene_holder/game/land")
+	var l
+	if l2 != null:
+		l = get_node("/root/main/scene_holder/game/land/land/"+str(card_name))
+		if l != null:
+			card_button = l.get_node(str(p_id)+"_land_"+str(card_name))
+		else:
+			land = preload(card_land)
+			card_button = land.instantiate()
+	else:
+		land = preload(card_land)
+		card_button = land.instantiate()
 	#var card_button = TextureButton.new()
 	
 	
-	var card_button = land.instantiate()
+	
 	#index = index + 1
 	card_button.get_node("bar").visible = false
 	card_button.get_node("hummer").visible = false
@@ -1099,19 +1141,27 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 		card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
 		card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 		card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+		card_button.disabled = false
 	else:
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
 		card_button.get_node("bar").visible = false
 		card_button.disabled = true
 		
 	if p_id == my_player_id:
-		
-		var land_name = Label.new()
-		var V_c = VBoxContainer.new()
+		var land_name
+		var V_c
+		if l != null:
+			V_c = get_node("/root/main/scene_holder/game/land/land/"+str(card_name))
+			land_name = V_c.get_node(card_name)
+			
+		else:
+			land_name = Label.new()
+			V_c = VBoxContainer.new()
 		V_c.name = str(card_name)
 		position_card_own = get_node("/root/main/scene_holder/game/land/land/")
 		count_glod = (count_glod + 1)%4
 		var card_name_new = all_in_box.WONDER_INFO[card_name][0]
+		land_name.name = str(card_name)
 		land_name.text = str(card_name_new)
 		land_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		land_name.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -1119,9 +1169,10 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 		var font: Font = load("res://fonts/eraser/erasdust.ttf")
 		land_name.add_theme_font_override("font", font)
 		land_name.add_theme_font_size_override("font_size", 20)
-		position_card_own.add_child(V_c)
-		V_c.add_child(card_button)
-		V_c.add_child(land_name)
+		if l == null:
+			position_card_own.add_child(V_c)
+			V_c.add_child(card_button)
+			V_c.add_child(land_name)
 	else:
 		card_button.position = position_card
 		$cards.add_child(card_button)
@@ -1324,6 +1375,14 @@ func create_p_panel(next_player_id,rotation_i):
 	box.toggled.connect(_on_player_pressed_box.bind(next_player_id))
 	var moew = new_panel.get_node("HBoxContainer2/Panel5/cat")
 	moew.visible = false
+	
+	if next_player_id == my_player_id:
+		new_panel.get_node("bar").visible = true
+		var skip = new_panel.get_node("skip")
+		skip.set_meta("card_name","skip")
+		skip.mouse_entered.connect(_on_player_hover_scale.bind(skip))
+		skip.mouse_exited.connect(_on_player_hover_not_scale.bind(skip))
+		skip.pressed.connect(_on_player_deck_pressed.bind(skip))
 	add_child(new_panel)
 
 
@@ -1347,13 +1406,21 @@ func update_plus():
 	var land_new = get_node("/root/main/scene_holder/game")
 	
 	if player_key == my_player_id:
+		
 		var hum_control = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
 		var card_button = hum_control.get_node("card")
 		card_button.pressed.disconnect(_on_player_deck_pressed)
 		card_button.pressed.connect(open_and_close.bind(card_button))
-		
 		var panel = preload(player_land_panel_path)
 		var new_panel = panel.instantiate()
+		var l = get_node("/root/main/scene_holder/game/land")
+		if l != null:
+			new_panel = l
+			
+		else:
+			panel = preload(player_land_panel_path)
+			new_panel = panel.instantiate()
+		
 		var close = new_panel.get_node("close")
 		close.set_meta("card_name","plus")
 		close.pressed.connect(open_and_close.bind(close))
@@ -1363,7 +1430,7 @@ func update_plus():
 		#new_panel.name = str(next_player_id)
 		land_new.add_child(new_panel)
 		#new_panel.z_index = index
-		new_panel.visible = true
+		new_panel.visible = false
 		count_glod = 0
 		hight_gold_count = 0
 		for land_name in all_info_p_card["show_central_lands"][foor]:
@@ -1378,6 +1445,101 @@ func update_plus():
 		#card_button.queue_free()
 
 
+func cal_card():
+	var total = 0
+	var count
+	var left =[]
+	var body = []
+	var x_x
+	var divi_s
+	var divi_sence
+	var cal = get_node("/root/main/scene_holder/game/land/cal")
+	if cal != null:
+			for child in cal.get_children():
+					child.queue_free()
+	for playerHands_type in player_hand[my_player_id]:
+		if playerHands_type == "asset":
+			if player_hand[my_player_id]["%s"%playerHands_type] != {}:
+				
+				for no_card in player_hand[my_player_id]["%s"%playerHands_type]:
+					var card_cen_control = player_hand[my_player_id]["%s"%playerHands_type][no_card]
+					var card_name = card_cen_control.get_node("card").get_meta("card_name")
+					var value = card_database.CARDS[card_name][0]
+					if value == 1.0/2.0:
+						left.append(1)
+						body.append(2)
+					elif value == 1.0/4.0:
+						left.append(1)
+						body.append(4)
+					elif value == 3.0/4.0:
+						left.append(3)
+						body.append(4)
+					elif value == 1.0/8.0:
+						left.append(1)
+						body.append(8)
+	if body.size()>1:
+		x_x = 0
+		for num in body:
+			if num > x_x:
+				x_x = num
+		
+		
+		for i in range(left.size()):
+			divi_s = preload(divi)
+			divi_sence = divi_s.instantiate()
+			var what_x = x_x/body[i]
+			if what_x != 1:
+				var left_m = divi_sence.get_node("left/m")
+				var left_x = divi_sence.get_node("left/x")
+				var left_s = divi_sence.get_node("left/s")
+				var body_m = divi_sence.get_node("body/m")
+				var body_x = divi_sence.get_node("body/x")
+				var body_s = divi_sence.get_node("body/s")
+				left_m.text = str(left[i])
+				left_s.text = str(what_x)
+				body_m.text = str(body[i])
+				body_s.text = str(what_x)
+			else:
+				var left_m = divi_sence.get_node("left/m")
+				var left_x = divi_sence.get_node("left/x")
+				var left_s = divi_sence.get_node("left/s")
+				var body_m = divi_sence.get_node("body/m")
+				var body_x = divi_sence.get_node("body/x")
+				var body_s = divi_sence.get_node("body/s")
+				left_m.text = str(left[i])
+				body_m.text = str(body[i])
+				left_x.queue_free()
+				left_s.queue_free()
+				body_x.queue_free()
+				body_s.queue_free()
+			
+			cal.add_child(divi_sence)
+			total = total + (left[i]*what_x)
+			var l = Label.new()
+			if i == left.size()-1:
+				l.text = "="
+			else:
+				l.text = "+"
+			cal.add_child(l)
+			
+		divi_s = preload(divi)
+		divi_sence = divi_s.instantiate()
+		var left_m_f = divi_sence.get_node("left/m")
+		var left_x_f = divi_sence.get_node("left/x")
+		var left_s_f = divi_sence.get_node("left/s")
+		var body_m_f = divi_sence.get_node("body/m")
+		var body_x_f = divi_sence.get_node("body/x")
+		var body_s_f = divi_sence.get_node("body/s")
+		left_m_f.text = str(total)
+		body_m_f.text = str(x_x)
+		left_x_f.queue_free()
+		left_s_f.queue_free()
+		body_x_f.queue_free()
+		body_s_f.queue_free()
+		cal.add_child(divi_sence)
+	
+	
+	
 func update_land():
 	var player_key = all_info_p_card["players"].keys()[0]
 	var leader = all_info_p_card["players"][player_key]["land"].keys()[0]
@@ -1395,6 +1557,7 @@ func update_land():
 		$cards.add_child(card_button)
 		var plus = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+str("_plus"))
 		plus.queue_free()
+		land_s = false
 		var cname = card_button.get_meta("card_name",card_button)
 		var land_new = get_node("/root/main/scene_holder/game/land")
 		player_land[player_key][player_land[player_key].size() + 1] = card_button
@@ -1600,6 +1763,7 @@ func update_gold():
 						new_count.visible = false
 						var new_moew_c = card_button.get_node("moew_click")
 						new_moew_c.visible = false
+						
 						
 						var tween = create_tween()
 						tween.tween_property(card_control, "global_position", posi, 0.5)  # 0.5 วินาที
@@ -2088,24 +2252,50 @@ func token():
 		no_finit = 3
 
 
-func landmark():
-	var player_key = all_info_p_card.players
+func landmark(what):
+	var player_key
+	if what == "can":
+		player_key = all_info_p_card.players
+		land_s = true
+	elif what == "not":
+		player_key = my_player_id
 	#var black_gold = get_node("/root/main/scene_holder/game/cards/TextureButton")
 	#black_gold.visible = true
 	#var parent = black_gold.get_parent()
 	#parent.move_child(black_gold, parent.get_child_count() - 1)
+	if (player_land[player_key].size() == 4):
+		return
+		
 	
 	var wird = 100
 	var posi = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).global_position
 	#posi += Vector2(5,5)
 	if player_key == my_player_id:
-		var hum = preload(hummer)
-		var hum_control = hum.instantiate()
-		var card_button = hum_control.get_node("card")
-		var hum_like = card_button.get_node("hi_like")
+		var hum
+		var hum_control
+		var card_button
+		var hum_like
+		var plus = get_node("/root/main/scene_holder/game/cards/"+str(my_player_id)+str("_plus"))
+		if plus != null:
+			hum_control = plus
+			card_button = hum_control.get_node("card")
+			hum_like = card_button.get_node("hi_like")
+			
+		else:
+			
+			hum = preload(hummer)
+			hum_control = hum.instantiate()
+			card_button = hum_control.get_node("card")
+			hum_like = card_button.get_node("hi_like")
+			$cards.add_child(hum_control)
 		hum_like.play("hi")
-		$cards.add_child(hum_control)
-		card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+		
+		if what == "can":
+			card_button.pressed.disconnect(_on_player_pressed_hum)
+			card_button.pressed.connect(_on_player_deck_pressed.bind(card_button))
+			
+		elif what == "not":
+			pass#card_button.pressed.connect(_on_player_pressed_hum)
 		
 		index = index + 1
 		
@@ -2257,6 +2447,7 @@ func update_hand(peer_id,O_id,card_control):
 		card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 		card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
 	print("❌❌❌:disf:", old_discard)
+	check_bar()
 
 
 func update_token(state):
@@ -2449,6 +2640,9 @@ func _on_player_deck_pressed(card_button: TextureButton):
 	var moew_c = get_node("/root/main/scene_holder/game/cards/0/card/moew_click")
 	if moew_c != null:
 		moew_c.visible = false
+	var skip = get_node("/root/main/scene_holder/game/" +str(my_player_id)+"/skip")
+	if skip.visible == true:
+		skip.visible = false
 	moew_click_cout = 0
 	var card_cen_control = get_node("/root/main/scene_holder/game/cards/0")
 	var card_cen
@@ -2467,6 +2661,30 @@ func _on_player_deck_pressed(card_button: TextureButton):
 	ws_manager.send_message("game_state", data)
 	
 
+
+
+func check_bar():
+	var total = 0
+	var count
+	for playerHands_type in player_hand[my_player_id]:
+		if playerHands_type == "asset":
+			if player_hand[my_player_id]["%s"%playerHands_type] != {}:
+				for no_card in player_hand[my_player_id]["%s"%playerHands_type]:
+					var card_cen_control = player_hand[my_player_id]["%s"%playerHands_type][no_card]
+					var card_name = card_cen_control.get_node("card").get_meta("card_name")
+					var value = card_database.CARDS[card_name][0]
+					total = total + value
+	
+	count = total/(1.0/8.0)
+	if count > 8.0:
+		count = 8.0
+	var pro = get_node("/root/main/scene_holder/game/" +str(my_player_id)+"/bar/progate")
+	pro.size.x = count*12.75
+	
+func _on_player_pressed_hum():
+	var pop = get_node("/root/main/scene_holder/game/popup")
+	pop.visible = true
+	
 func _on_player_hover_scale(card_button: TextureButton):
 	print("❌❌❌❌❌❌❌❌_on_player__scale:")
 	card_button.scale += Vector2(0.2,0.2)
@@ -2804,6 +3022,8 @@ func open_and_close(card_button):
 	var what_the_close
 	if c_name == "plus":
 		what_the_close = get_node("/root/main/scene_holder/game/land")
+		if what_the_close.visible == false:
+			cal_card()
 		what_the_close.visible = !what_the_close.visible
 	elif c_name == "asset_gold" || c_name == "science_gold" || c_name == "gold":
 		what_the_close = get_node("/root/main/scene_holder/game/golden")

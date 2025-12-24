@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://dmyf4y3ugp2wv"]
+[gd_scene load_steps=29 format=3 uid="uid://dmyf4y3ugp2wv"]
 
 [ext_resource type="Texture2D" uid="uid://t51t18wkm88k" path="res://asset/game_page/drum.png" id="1_nphug"]
 [ext_resource type="Texture2D" uid="uid://utf3ocoy6sw8" path="res://asset/game_page/card_panel.png" id="2_07x2p"]
@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="10_jqrd7"]
 [ext_resource type="AudioStream" uid="uid://becmi6o3g8w4d" path="res://asset/sfx/wap1.mp3" id="12_n23fl"]
 [ext_resource type="AudioStream" uid="uid://c53lo4bov2liu" path="res://asset/sfx/cat.mp3" id="13_x85hg"]
+[ext_resource type="Texture2D" uid="uid://b47ne1tp0052k" path="res://asset/for_build/36.png" id="16_44sed"]
 
 [sub_resource type="Animation" id="Animation_b4jcv"]
 length = 0.001
@@ -592,6 +593,13 @@ _data = {
 &"fade_out": SubResource("Animation_ws72o")
 }
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_u0m8j"]
+bg_color = Color(0.0785337, 0.671743, 0.769065, 1)
+corner_radius_top_left = 2
+corner_radius_top_right = 2
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 2
+
 [node name="game_panel" type="Control"]
 layout_mode = 3
 anchors_preset = 0
@@ -842,3 +850,32 @@ offset_top = -67.04
 offset_right = 265.25
 offset_bottom = 66.96
 mouse_filter = 2
+
+[node name="bar" type="TextureRect" parent="."]
+visible = false
+layout_mode = 0
+offset_left = -2.0
+offset_top = -211.0
+offset_right = 118.0
+offset_bottom = -111.0
+scale = Vector2(4.385, 4.385)
+mouse_filter = 2
+texture = ExtResource("16_44sed")
+expand_mode = 1
+
+[node name="progate" type="Panel" parent="bar"]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 42.0
+offset_right = 9.0
+offset_bottom = 48.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_u0m8j")
+
+[node name="skip" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 650.0
+offset_top = 145.0
+offset_right = 693.0
+offset_bottom = 189.0
+texture_normal = ExtResource("10_jqrd7")

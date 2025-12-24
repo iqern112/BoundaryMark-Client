@@ -71,3 +71,11 @@ offset_bottom = 292.279
 pivot_offset = Vector2(21.5, 22)
 texture_normal = ExtResource("3_84fu1")
 script = ExtResource("4_0ybx1")
+
+[node name="cal" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 629.0
+offset_right = 1276.0
+offset_bottom = 687.0
+alignment = 1

@@ -1,4 +1,4 @@
-[gd_scene load_steps=21 format=3 uid="uid://wautfleel1kr"]
+[gd_scene load_steps=27 format=3 uid="uid://wautfleel1kr"]
 
 [ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
 [ext_resource type="Texture2D" uid="uid://cqusy55r5nwra" path="res://asset/game_page/game_UI (4).png" id="2_nnt18"]
@@ -9,7 +9,12 @@
 [ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="7_ckj55"]
 [ext_resource type="AudioStream" uid="uid://bpnyhu1le333p" path="res://asset/sfx/Bass drum sound effect.mp3" id="14_rysoc"]
 [ext_resource type="Texture2D" uid="uid://cophdjv85n4sw" path="res://asset/game_page/error_01.png" id="15_ca42v"]
+[ext_resource type="Texture2D" uid="uid://c2hrdim1wibp7" path="res://asset/auth_page/error_01.png" id="17_1kice"]
 [ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="17_ewbju"]
+[ext_resource type="FontFile" uid="uid://b3o72ycb7p4jl" path="res://fonts/caudex/Caudex-Regular.ttf" id="18_5newe"]
+[ext_resource type="Script" uid="uid://doopbtki6uo6p" path="res://scripts/noauto_popup.gd" id="18_37s47"]
+[ext_resource type="Texture2D" uid="uid://dubijsp3r3adw" path="res://asset/auth_page/cross.png" id="19_37s47"]
+[ext_resource type="Script" uid="uid://cn81c058c4o0a" path="res://scripts/texture_buttom.gd" id="20_bt5mj"]
 [ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
 [ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/notify.png" id="80_7sqp1"]
 [ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
@@ -80,6 +85,9 @@ _data = {
 &"RESET": SubResource("Animation_ewbju"),
 &"shak": SubResource("Animation_nnt18")
 }
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_e1j6l"]
+texture = ExtResource("17_1kice")
 
 [node name="game" type="Control"]
 layout_mode = 3
@@ -413,6 +421,55 @@ visible = false
 self_modulate = Color(1, 1, 1, 0)
 scale = Vector2(2.13556, 1.54571)
 texture_normal = ExtResource("17_ewbju")
+
+[node name="popup" type="PopupPanel" parent="."]
+auto_translate_mode = 1
+initial_position = 2
+size = Vector2i(300, 300)
+theme_override_styles/panel = SubResource("StyleBoxTexture_e1j6l")
+script = ExtResource("18_37s47")
+
+[node name="Control" type="Control" parent="popup"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 300.0
+offset_bottom = 300.0
+
+[node name="message" type="Label" parent="popup/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = -62.0
+offset_right = 79.0
+offset_bottom = 81.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("18_5newe")
+theme_override_font_sizes/font_size = 20
+text = "ยังไม่ครบ"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="close" type="TextureButton" parent="popup/Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -67.0
+offset_top = 14.0
+offset_right = -24.0
+offset_bottom = 58.0
+grow_horizontal = 0
+pivot_offset = Vector2(21.5, 22)
+texture_normal = ExtResource("19_37s47")
+script = ExtResource("20_bt5mj")
+
+[node name="Timer" type="Timer" parent="popup"]
 
 [connection signal="gui_input" from="." to="." method="_on_gui_input_game"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
