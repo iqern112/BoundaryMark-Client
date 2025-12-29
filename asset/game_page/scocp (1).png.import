@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bo8rlnk6p6ljs"
-path="res://.godot/imported/ability and ruls (2).png-d419fdcce9e4a6ed646924c28dc99dcf.ctex"
+uid="uid://dpoij2ojo7w5y"
+path="res://.godot/imported/scocp (1).png-084371505c5814ea0c1e7ad7adec8534.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/auth_page/ability and ruls (2).png"
-dest_files=["res://.godot/imported/ability and ruls (2).png-d419fdcce9e4a6ed646924c28dc99dcf.ctex"]
+source_file="res://asset/game_page/scocp (1).png"
+dest_files=["res://.godot/imported/scocp (1).png-084371505c5814ea0c1e7ad7adec8534.ctex"]
 
 [params]
 

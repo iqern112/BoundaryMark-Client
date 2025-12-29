@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bq7gxicl86k4k"
-path="res://.godot/imported/ability_and_ruls.png-1a2f9e33cb0cdd36068f988a0a2e6f40.ctex"
+uid="uid://boy2tsvb3sh8q"
+path="res://.godot/imported/butt.png-600bb83b6dc23bf56e69fa11b2408b86.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://asset/auth_page/ability_and_ruls.png"
-dest_files=["res://.godot/imported/ability_and_ruls.png-1a2f9e33cb0cdd36068f988a0a2e6f40.ctex"]
+source_file="res://asset/game_page/butt.png"
+dest_files=["res://.godot/imported/butt.png-600bb83b6dc23bf56e69fa11b2408b86.ctex"]
 
 [params]
 

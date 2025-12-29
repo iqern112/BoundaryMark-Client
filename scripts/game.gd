@@ -250,7 +250,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"result_end_game":
-			$nofy/Label.text = "Game End"
+			$nofy/Label.text = "จบเกม"
 			var fly = preload("res://asset/game_page/fly.png")
 			$nofy/Panel.set_texture(fly)
 			$nofy/Panel.visible = true
@@ -1521,6 +1521,8 @@ func cal_card():
 				l.text = "="
 			else:
 				l.text = "+"
+			l.add_theme_color_override("font_color", Color.WHITE)
+			l.add_theme_font_size_override("font_size", 24)
 			cal.add_child(l)
 			
 		divi_s = preload(divi)

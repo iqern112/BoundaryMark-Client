@@ -1,3 +1,5 @@
+Label
+TextureButton
 VBoxContainer
 HBoxContainer
 RichTextLabel
@@ -5,8 +7,6 @@ HSeparator
 Control
 BoxContainer
 Container
-Label
-TextureButton
 PopupPanel
 AnimationPlayer
 WorldEnvironment

@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://gs0xbbhh18mt"]
 
-[ext_resource type="Texture2D" uid="uid://btwta74s1jiaa" path="res://asset/landmark/build_hammer.png" id="1_d1n3a"]
+[ext_resource type="Texture2D" uid="uid://dpoij2ojo7w5y" path="res://asset/game_page/scocp (1).png" id="1_d1n3a"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fpwt4"]
 bg_color = Color(0.411765, 0.447059, 0, 1)
@@ -132,6 +132,7 @@ offset_bottom = 117.0
 mouse_filter = 2
 
 [node name="highlight" type="Panel" parent="card/highlight"]
+visible = false
 light_mask = 2
 visibility_layer = 2
 layout_mode = 0
