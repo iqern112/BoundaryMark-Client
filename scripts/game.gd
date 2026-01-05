@@ -1548,7 +1548,7 @@ func update_land():
 	var leader = all_info_p_card["players"][player_key]["land"].keys()[0]
 	var foor = all_info_p_card["players"][player_key]["land"][leader].keys()[0]
 	var card_name = all_info_p_card["players"][player_key]["land"][leader][foor]
-	
+	var score = int(all_info_p_card["players"][player_key]["score"])
 	
 	var card_button
 	var postion_ld_size = get_node("/root/main/scene_holder/game/" +str(player_key)+"/HBoxContainer/Panel"+str(player_land[player_key].size() + 1)).size
@@ -1586,6 +1586,8 @@ func update_land():
 		player_turn_num += 1
 		no_finit = 1
 		card_button.get_node("AnimationPlayer").play("build")
+		card_button.get_node("score/Label").text = str(score)
+		card_button.get_node("score").visible = true
 	else:
 		
 		var w_index = player_orders_new.find(player_key)
@@ -1617,6 +1619,8 @@ func update_land():
 		card_button.position = posi
 		card_button.z_index = 1
 		card_button.get_node("AnimationPlayer").play("build")
+		card_button.get_node("score/Label").text = str(score)
+		card_button.get_node("score").visible = true
 		
 		
 		

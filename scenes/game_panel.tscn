@@ -2,7 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://t51t18wkm88k" path="res://asset/game_page/drum.png" id="1_nphug"]
 [ext_resource type="Texture2D" uid="uid://utf3ocoy6sw8" path="res://asset/game_page/card_panel.png" id="2_07x2p"]
-[ext_resource type="Texture2D" uid="uid://cbedsxi6wcnim" path="res://asset/token/victory.png" id="3_66vi1"]
+[ext_resource type="Texture2D" uid="uid://dvr8fptaxbcfs" path="res://asset/token/victory.png" id="3_66vi1"]
 [ext_resource type="Texture2D" uid="uid://hjfmlbm4nifn" path="res://asset/game_page/store_panel.png" id="3_h4500"]
 [ext_resource type="Texture2D" uid="uid://s1dr8p17xpr5" path="res://asset/game_page/box_close.png" id="4_nphug"]
 [ext_resource type="Texture2D" uid="uid://b05no1t3dkuoj" path="res://asset/game_page/open_box.png" id="5_07x2p"]

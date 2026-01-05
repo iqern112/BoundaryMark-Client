@@ -1,14 +1,15 @@
+PanelContainer
+TextureRect
 Label
+Control
 TextureButton
 VBoxContainer
 HBoxContainer
 RichTextLabel
 HSeparator
-Control
 BoxContainer
 Container
 PopupPanel
 AnimationPlayer
 WorldEnvironment
 Sprite2D
-PointLight2D
