@@ -480,7 +480,7 @@ func re_evertihng():
 					var texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
 					card_button = land.instantiate()
 					#index = index + 1
-					card_button.get_node("bar").visible = false
+					#card_button.get_node("bar").visible = false
 					card_button.get_node("hummer").visible = false
 					
 					
@@ -1126,7 +1126,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 	
 	
 	#index = index + 1
-	card_button.get_node("bar").visible = false
+	#card_button.get_node("bar").visible = false
 	card_button.get_node("hummer").visible = false
 	card_button.self_modulate = Color(1,1,1,1)
 	
@@ -1134,7 +1134,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 	card_button.pressed.connect(func(): _on_player_deck_pressed(card_button))
 	if status == "can":
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
-		card_button.get_node("bar").visible = true
+		#card_button.get_node("bar").visible = true
 		card_button.self_modulate = Color(1,1,1,0.5)
 		card_button.gui_input.connect(_on_gui_input.bind(card_button))
 		card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
@@ -1144,7 +1144,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 		card_button.disabled = false
 	else:
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
-		card_button.get_node("bar").visible = false
+		#card_button.get_node("bar").visible = false
 		card_button.disabled = true
 		
 	if p_id == my_player_id:
@@ -1377,7 +1377,7 @@ func create_p_panel(next_player_id,rotation_i):
 	moew.visible = false
 	
 	if next_player_id == my_player_id:
-		new_panel.get_node("bar").visible = true
+		#new_panel.get_node("bar").visible = true
 		var skip = new_panel.get_node("skip")
 		skip.set_meta("card_name","skip")
 		skip.mouse_entered.connect(_on_player_hover_scale.bind(skip))
@@ -2453,7 +2453,7 @@ func update_hand(peer_id,O_id,card_control):
 		card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
 		card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
 	print("❌❌❌:disf:", old_discard)
-	check_bar()
+	#check_bar()
 
 
 func update_token(state):
@@ -3031,8 +3031,9 @@ func open_and_close(card_button):
 		if what_the_close.visible == false:
 			cal_card()
 		var land = get_node("/root/main/scene_holder/game/land")
-		if land.visible == true:
-			land.visible = false
+		if land != null:
+			if land.visible == true:
+				land.visible = false
 		what_the_close.visible = !what_the_close.visible
 	elif c_name == "hum":
 		what_the_close = get_node("/root/main/scene_holder/game/cal")
