@@ -1455,8 +1455,12 @@ func cal_card():
 	var divi_s
 	var divi_sence
 	var cal = get_node("/root/main/scene_holder/game/cal/cal")
+	var colabo = get_node("/root/main/scene_holder/game/cal/colabo")
 	if cal != null:
 			for child in cal.get_children():
+					child.queue_free()
+	if colabo != null:
+			for child in colabo.get_children():
 					child.queue_free()
 	for playerHands_type in player_hand[my_player_id]:
 		if playerHands_type == "asset":
@@ -1478,6 +1482,33 @@ func cal_card():
 					elif value == 1.0/8.0:
 						left.append(1)
 						body.append(8)
+						
+	for i in range(left.size()):
+			divi_s = preload(divi)
+			divi_sence = divi_s.instantiate()
+			
+			var left_m = divi_sence.get_node("left/m")
+			var left_x = divi_sence.get_node("left/x")
+			var left_s = divi_sence.get_node("left/s")
+			var body_m = divi_sence.get_node("body/m")
+			var body_x = divi_sence.get_node("body/x")
+			var body_s = divi_sence.get_node("body/s")
+			left_m.text = str(left[i])
+			body_m.text = str(body[i])
+			left_x.queue_free()
+			left_s.queue_free()
+			body_x.queue_free()
+			body_s.queue_free()
+			colabo.add_child(divi_sence)
+			
+			var l = Label.new()
+			if body.size()>1:
+				if i != left.size()-1:
+					l.text = "+"
+					l.add_theme_color_override("font_color", Color.WHITE)
+					l.add_theme_font_size_override("font_size", 24)
+					colabo.add_child(l)
+			
 	if body.size()>1:
 		x_x = 0
 		for num in body:
@@ -1540,6 +1571,17 @@ func cal_card():
 		body_x_f.queue_free()
 		body_s_f.queue_free()
 		cal.add_child(divi_sence)
+		var l = Label.new()
+		var new = Label.new()
+		l.text = "="
+		l.add_theme_color_override("font_color", Color.WHITE)
+		l.add_theme_font_size_override("font_size", 24)
+		new.text = str(float(float(total)/float(x_x)))
+		new.add_theme_color_override("font_color", Color.WHITE)
+		new.add_theme_font_size_override("font_size", 24)
+		cal.add_child(l)
+		cal.add_child(new)
+		
 	
 	
 	

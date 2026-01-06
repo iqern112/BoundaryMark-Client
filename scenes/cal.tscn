@@ -78,20 +78,28 @@ offset_bottom = 42.1686
 theme = ExtResource("2_4bjla")
 text = "สร้าง"
 
+[node name="colabo" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 649.0
+offset_top = 397.223
+offset_right = 1276.0
+offset_bottom = 455.223
+alignment = 1
+
 [node name="cal" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 649.0
-offset_top = 430.493
+offset_top = 506.233
 offset_right = 1276.0
-offset_bottom = 488.493
+offset_bottom = 564.233
 alignment = 1
 
 [node name="Label2" type="Label" parent="."]
 layout_mode = 0
 offset_left = 633.0
-offset_top = 530.325
+offset_top = 590.1
 offset_right = 1292.0
-offset_bottom = 597.325
+offset_bottom = 657.1
 theme = ExtResource("2_4bjla")
 theme_override_colors/font_color = Color(1, 1, 1, 1)
 theme_override_font_sizes/font_size = 20

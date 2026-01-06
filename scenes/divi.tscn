@@ -20,14 +20,14 @@ text = "1"
 [node name="x" type="Label" parent="left"]
 layout_mode = 2
 theme = ExtResource("1_c15ek")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.870588, 0.839216, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "x"
 
 [node name="s" type="Label" parent="left"]
 layout_mode = 2
 theme = ExtResource("1_c15ek")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.870588, 0.839216, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "2"
 
@@ -47,13 +47,13 @@ text = "1"
 [node name="x" type="Label" parent="body"]
 layout_mode = 2
 theme = ExtResource("1_c15ek")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.870588, 0.839216, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "x"
 
 [node name="s" type="Label" parent="body"]
 layout_mode = 2
 theme = ExtResource("1_c15ek")
-theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_color = Color(0.870588, 0.839216, 0, 1)
 theme_override_font_sizes/font_size = 24
 text = "2"
