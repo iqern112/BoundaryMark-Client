@@ -187,7 +187,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			
 			all_info_p_card = data.send_card_data
 			
-			update_plus()
+			update_plus("can")
 			var new_data = {"room_id": room_id}
 			ws_manager.send_message("ready_con", new_data)
 		"update_plus_pro":
@@ -195,7 +195,7 @@ func _on_ws_message_received(data: Dictionary):### สร้างใหม่ u
 			all_info_p_card = data.send_card_data
 			if str(all_info_p_card["players"]) == my_player_id:
 				landmark("not")
-				await update_plus()
+				await update_plus("not")
 				var land_new = get_node("/root/main/scene_holder/game/land")
 				land_new.visible = false
 			var new_data = {"room_id": room_id}
@@ -1102,7 +1102,7 @@ func create_token_buttons(i,staus):
 		
 
 
-func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,status,leader):
+func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,status,leader,what):
 	var texture_path
 	var O_index
 	var wird = 100
@@ -1136,12 +1136,17 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
 		#card_button.get_node("bar").visible = true
 		card_button.self_modulate = Color(1,1,1,0.5)
-		card_button.gui_input.connect(_on_gui_input.bind(card_button))
-		card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
-		card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
-		card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
-		card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
-		card_button.disabled = false
+		
+		if what == "not":
+			card_button.get_node("bar").visible = false
+			card_button.disabled = true
+		else:
+			card_button.gui_input.connect(_on_gui_input.bind(card_button))
+			card_button.mouse_entered.connect(_on_player_hover.bind(card_button))
+			card_button.mouse_exited.connect(_on_player_not_hover.bind(card_button))
+			card_button.mouse_entered.connect(_on_player_hover_scale.bind(card_button))
+			card_button.mouse_exited.connect(_on_player_hover_not_scale.bind(card_button))
+			card_button.disabled = false
 	else:
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
 		#card_button.get_node("bar").visible = false
@@ -1309,7 +1314,7 @@ func create_card_buttons(p_id, position_card,status,rotation_i):
 	card_button.set_meta("card_name",card_name)
 	card_button.set_meta("owner",p_id)
 	card_button.set_meta("type",type)
-	card_button.set_meta("left",2)
+	card_button.set_meta("left",1)
 
 	card_control.name = str(p_id)
 	card_control.position = position_card
@@ -1391,7 +1396,7 @@ func chard_gold(peer_id,O_id):
 	pass
 
 
-func update_plus():
+func update_plus(what):
 	var player_key = str(all_info_p_card["players"])
 	var leader = str(all_info_p_card["central_lands"].keys()[0])
 	var foor = str(all_info_p_card["central_lands"][leader].keys()[0])
@@ -1437,9 +1442,9 @@ func update_plus():
 		for land_name in all_info_p_card["show_central_lands"][foor]:
 			if land_name in land_mark:
 				print("down:",land_name)
-				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,foor,"can",leader)
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,foor,"can",leader,what)
 			else:
-				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,foor,"not",leader)
+				create_card_buttons_land_mark(player_key,land_name,posi_land_new,0,foor,"not",leader,what)
 		
 		no_finit = 5
 		notdraw = 0
@@ -1654,7 +1659,7 @@ func update_land():
 			
 		count_glod = 0
 		hight_gold_count = 0
-		create_card_buttons_land_mark(player_key,card_name,posi,0,foor,"can",leader,)
+		create_card_buttons_land_mark(player_key,card_name,posi,0,foor,"can",leader,"not")
 		card_button = get_node("/root/main/scene_holder/game/cards/"+str(player_key)+"_land_"+str(card_name))
 		card_button.disabled = true
 		player_land[player_key][player_land[player_key].size() + 1] = card_button

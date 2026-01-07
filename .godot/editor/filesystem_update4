@@ -2,6 +2,7 @@ res://Scenes/game_panel.tscn
 res://scenes/theme/them2.tres
 res://scenes/theme/basic_theme.tres
 res://Scenes/popup_scale.gd
+res://data/all_in_box.gd
 res://Scenes/card.tscn
 res://Scenes/box.tscn
 res://Scenes/lobby.tscn
@@ -19,3 +20,4 @@ res://scenes/card_token.tscn
 res://scenes/hummer.tscn
 res://scenes/divi.tscn
 res://scenes/cal.tscn
+res://scripts/game.gd
