@@ -20,3 +20,4 @@ res://scenes/hummer.tscn
 res://scenes/divi.tscn
 res://scenes/cal.tscn
 res://data/all_in_box.gd
+res://scripts/websocket_manager.gd
