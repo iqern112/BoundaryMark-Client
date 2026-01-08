@@ -1138,7 +1138,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 		card_button.self_modulate = Color(1,1,1,0.5)
 		
 		if what == "not":
-			card_button.get_node("bar").visible = false
+			#card_button.get_node("bar").visible = false
 			card_button.disabled = true
 		else:
 			card_button.gui_input.connect(_on_gui_input.bind(card_button))
@@ -1149,7 +1149,7 @@ func create_card_buttons_land_mark(p_id,card_name,position_card,rotation_i,foor,
 			card_button.disabled = false
 	else:
 		texture_path = card_texture_path + "landmark/" +leader + "/" +foor + "/" +card_name + ".png"
-		#card_button.get_node("bar").visible = false
+		card_button.get_node("bar").visible = false
 		card_button.disabled = true
 		
 	if p_id == my_player_id:
