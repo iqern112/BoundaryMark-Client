@@ -89,9 +89,9 @@ alignment = 1
 [node name="cal" type="HBoxContainer" parent="."]
 layout_mode = 0
 offset_left = 649.0
-offset_top = 506.233
+offset_top = 484.384
 offset_right = 1276.0
-offset_bottom = 564.233
+offset_bottom = 542.384
 alignment = 1
 
 [node name="Label2" type="Label" parent="."]

@@ -1,4 +1,4 @@
-[gd_scene load_steps=80 format=4 uid="uid://cm7hx0jbehigg"]
+[gd_scene load_steps=69 format=4 uid="uid://cm7hx0jbehigg"]
 
 [ext_resource type="Script" uid="uid://bdg1wvokojl1k" path="res://scripts/main.gd" id="1_ig7tw"]
 [ext_resource type="Script" uid="uid://dtb27h7bs645w" path="res://scripts/ws_handle.gd" id="2_0xm2m"]
@@ -19,7 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://chanrpnxohyoi" path="res://asset/auth_page/g_info.png" id="17_yaehf"]
 [ext_resource type="Script" uid="uid://cijufa4di0o31" path="res://scripts/infor_all.gd" id="18_ntx8l"]
 [ext_resource type="Texture2D" uid="uid://chjgjt3k7qec6" path="res://asset/room_page/Emperor_Caesar.png" id="19_cegan"]
-[ext_resource type="Texture2D" uid="uid://bh30udveqrt4j" path="res://asset/auth_page/ability and ruls (3).png" id="19_wu3dr"]
+[ext_resource type="Texture2D" uid="uid://bim7n4fkpt28y" path="res://asset/auth_page/ability and ruls (5).png" id="19_vke2r"]
 [ext_resource type="Texture2D" uid="uid://dwvu610a3cf6y" path="res://asset/landmark/Emperor_Caesar/down/Colosseum.png" id="20_kq58d"]
 [ext_resource type="Texture2D" uid="uid://dtqycbjfh2ri1" path="res://asset/room_page/Qin_Shi_Huang.png" id="20_ryguw"]
 [ext_resource type="Texture2D" uid="uid://c5akthc7hravv" path="res://asset/room_page/King_Ashoka.png" id="21_d13ii"]
@@ -51,20 +51,9 @@
 [ext_resource type="Texture2D" uid="uid://dxux0ov2b763y" path="res://asset/landmark/King_Ramesses/mid/Thebes_Market.png" id="48_rm4vd"]
 [ext_resource type="Texture2D" uid="uid://dt7jhq4ypru35" path="res://asset/landmark/King_Ramesses/up/Lighthouse.png" id="49_pjyto"]
 [ext_resource type="Texture2D" uid="uid://blmc2k5ov27r6" path="res://asset/landmark/King_Ramesses/up/Pyramids.png" id="50_sm6fg"]
-[ext_resource type="Texture2D" uid="uid://dwx8nthl6s1rf" path="res://asset/token/economy.png" id="51_b17eg"]
-[ext_resource type="Texture2D" uid="uid://ddg4vtg0a5gqx" path="res://asset/token/engineering.png" id="52_ntx8l"]
-[ext_resource type="Texture2D" uid="uid://b31on0j5rcghy" path="res://asset/token/faith.png" id="53_uatky"]
-[ext_resource type="Texture2D" uid="uid://cpl4265cuxej0" path="res://asset/token/grand_design.png" id="54_rqtf5"]
-[ext_resource type="Texture2D" uid="uid://dmsv14vnqhsu6" path="res://asset/token/insight.png" id="55_1vm84"]
-[ext_resource type="Texture2D" uid="uid://c606awxmwhmbk" path="res://asset/token/legacy.png" id="56_wu3dr"]
-[ext_resource type="Texture2D" uid="uid://dyfylu6np5yrn" path="res://asset/token/peaceful.png" id="57_cyx1q"]
-[ext_resource type="Texture2D" uid="uid://by02qeyueds65" path="res://asset/token/resourceful.png" id="58_0dhbp"]
-[ext_resource type="Texture2D" uid="uid://4dinejt6thus" path="res://asset/token/scholarly_pursuit.png" id="59_jx0wj"]
-[ext_resource type="Texture2D" uid="uid://rt40mj0y2dtb" path="res://asset/token/science.png" id="60_kkkcx"]
-[ext_resource type="Texture2D" uid="uid://bouuvq7k3ma5d" path="res://asset/token/sneak_attack.png" id="61_34ol3"]
-[ext_resource type="Texture2D" uid="uid://btl5qtii2wg66" path="res://asset/token/tactics.png" id="62_c2n8d"]
-[ext_resource type="Texture2D" uid="uid://dxagia4mqelku" path="res://asset/token/urbanism.png" id="63_wy5fy"]
-[ext_resource type="Texture2D" uid="uid://cq08iuk06vjbp" path="res://asset/token/warfare_efficiency.png" id="64_gx4rg"]
+[ext_resource type="Texture2D" uid="uid://cvgb7m6jghclh" path="res://asset/token/3.png" id="52_uit24"]
+[ext_resource type="Texture2D" uid="uid://cg1leqv1so7u7" path="res://asset/token/5.png" id="53_ruth0"]
+[ext_resource type="Texture2D" uid="uid://def6nqsd1tww6" path="res://asset/token/10.png" id="54_rm4vd"]
 [ext_resource type="Texture2D" uid="uid://bm6niygifaehj" path="res://asset/loading/r3.jpg" id="66_cyx1q"]
 [ext_resource type="Texture2D" uid="uid://bmw2q0g3df0k5" path="res://asset/loading/r1.jpg" id="67_0dhbp"]
 [ext_resource type="Script" uid="uid://bh8har7sg1bfq" path="res://loading.gd" id="67_wu3dr"]
@@ -455,7 +444,7 @@ offset_left = -768.0
 offset_right = 768.0
 offset_bottom = 3200.0
 grow_horizontal = 2
-texture = ExtResource("19_wu3dr")
+texture = ExtResource("19_vke2r")
 expand_mode = 1
 
 [node name="Caesar" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all"]
@@ -870,10 +859,10 @@ metadata/card_name = "Pyramids"
 
 [node name="token" type="Control" parent="game_info/g_inforoot/ScrollContainer/infor_all"]
 anchors_preset = 0
-offset_left = 234.0
-offset_top = 2042.0
-offset_right = 274.0
-offset_bottom = 2082.0
+offset_left = 550.0
+offset_top = 2100.0
+offset_right = 590.0
+offset_bottom = 2140.0
 
 [node name="TextureButton" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
 layout_mode = 0
@@ -882,9 +871,9 @@ offset_right = 80.0
 offset_bottom = 84.0
 scale = Vector2(1.3, 1.3)
 pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("51_b17eg")
+texture_normal = ExtResource("52_uit24")
 metadata/type = "token"
-metadata/card_name = "economy"
+metadata/card_name = "3"
 
 [node name="TextureButton2" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
 layout_mode = 0
@@ -894,9 +883,9 @@ offset_right = 248.0
 offset_bottom = 84.0
 scale = Vector2(1.3, 1.3)
 pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("52_ntx8l")
+texture_normal = ExtResource("53_ruth0")
 metadata/type = "token"
-metadata/card_name = "engineering"
+metadata/card_name = "5"
 
 [node name="TextureButton3" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
 layout_mode = 0
@@ -906,140 +895,9 @@ offset_right = 397.0
 offset_bottom = 84.0
 scale = Vector2(1.3, 1.3)
 pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("53_uatky")
+texture_normal = ExtResource("54_rm4vd")
 metadata/type = "token"
-metadata/card_name = "faith"
-
-[node name="TextureButton4" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 477.0
-offset_top = 4.0
-offset_right = 557.0
-offset_bottom = 84.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("54_rqtf5")
-metadata/type = "token"
-metadata/card_name = "grand_design"
-
-[node name="TextureButton5" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 634.0
-offset_top = 4.0
-offset_right = 714.0
-offset_bottom = 84.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("55_1vm84")
-metadata/type = "token"
-metadata/card_name = "insight"
-
-[node name="TextureButton6" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 794.0
-offset_top = 4.0
-offset_right = 874.0
-offset_bottom = 84.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("56_wu3dr")
-metadata/type = "token"
-metadata/card_name = "legacy"
-
-[node name="TextureButton7" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 955.0
-offset_top = 4.0
-offset_right = 1035.0
-offset_bottom = 84.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("57_cyx1q")
-metadata/type = "token"
-metadata/card_name = "peaceful"
-
-[node name="TextureButton8" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_top = 130.0
-offset_right = 80.0
-offset_bottom = 210.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("58_0dhbp")
-metadata/type = "token"
-metadata/card_name = "resourceful"
-
-[node name="TextureButton9" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 130.0
-offset_right = 248.0
-offset_bottom = 210.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("59_jx0wj")
-metadata/type = "token"
-metadata/card_name = "scholarly_pursuit"
-
-[node name="TextureButton10" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 317.0
-offset_top = 130.0
-offset_right = 397.0
-offset_bottom = 210.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("60_kkkcx")
-metadata/type = "token"
-metadata/card_name = "science"
-
-[node name="TextureButton11" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 477.0
-offset_top = 130.0
-offset_right = 557.0
-offset_bottom = 210.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("61_34ol3")
-metadata/type = "token"
-metadata/card_name = "sneak_attack"
-
-[node name="TextureButton12" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 634.0
-offset_top = 130.0
-offset_right = 714.0
-offset_bottom = 210.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("62_c2n8d")
-metadata/type = "token"
-metadata/card_name = "tactics"
-
-[node name="TextureButton13" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 794.0
-offset_top = 130.0
-offset_right = 874.0
-offset_bottom = 210.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("63_wy5fy")
-metadata/type = "token"
-metadata/card_name = "urbanism"
-
-[node name="TextureButton14" type="TextureButton" parent="game_info/g_inforoot/ScrollContainer/infor_all/token"]
-layout_mode = 0
-offset_left = 955.0
-offset_top = 130.0
-offset_right = 1035.0
-offset_bottom = 210.0
-scale = Vector2(1.3, 1.3)
-pivot_offset = Vector2(40, 40)
-texture_normal = ExtResource("64_gx4rg")
-metadata/type = "token"
-metadata/card_name = "warfare_efficiency"
+metadata/card_name = "10"
 
 [node name="superloading" type="CanvasLayer" parent="."]
 visible = false

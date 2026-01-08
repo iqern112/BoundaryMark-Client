@@ -1,13 +1,12 @@
-res://Scenes/game_panel.tscn
+res://Scenes/card_land.tscn
 res://scenes/theme/them2.tres
 res://scenes/theme/basic_theme.tres
 res://Scenes/popup_scale.gd
-res://data/all_in_box.gd
+res://Scenes/game_panel.tscn
 res://Scenes/card.tscn
 res://Scenes/box.tscn
 res://Scenes/lobby.tscn
 res://Scenes/room.tscn
-res://Scenes/card_land.tscn
 res://Scenes/leader_template.tscn
 res://main.tscn
 res://scenes/auth_page.tscn
@@ -20,4 +19,4 @@ res://scenes/card_token.tscn
 res://scenes/hummer.tscn
 res://scenes/divi.tscn
 res://scenes/cal.tscn
-res://scripts/game.gd
+res://data/all_in_box.gd
