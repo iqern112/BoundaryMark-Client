@@ -989,8 +989,6 @@ func start_turn():
 		var plus = get_node("/root/main/scene_holder/game/cards/"+str(my_player_id)+str("_plus"))
 		if plus != null:
 			var l = get_node("/root/main/scene_holder/game/land")
-			var cal = get_node("/root/main/scene_holder/game/cal")
-			cal.visible = false
 			plus.queue_free()
 			l.queue_free()
 		var skip = get_node("/root/main/scene_holder/game/" +str(my_player_id)+"/skip")
