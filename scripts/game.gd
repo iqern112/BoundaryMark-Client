@@ -79,6 +79,12 @@ func _ready():
 func _on_ws_message_received(data: Dictionary):### สร้างใหม่ update ปิดหมด
 	print("📥 Received message: %s" % data)
 	match data.type:
+		"lobby-joined":
+			print("🚪 [DEBUG] Received lobby-joined:", data)
+			
+			# เคลียร์ค่า room_id, is_ready และ UI
+			if data.send_card_data == my_player_id:
+				get_node("/root/main")._load_scene("lobby")
 		"set_time":
 			var lo = get_node("/root/main/superloading/loading")
 			var s_lo = get_node("/root/main/superloading")
@@ -983,6 +989,8 @@ func start_turn():
 		var plus = get_node("/root/main/scene_holder/game/cards/"+str(my_player_id)+str("_plus"))
 		if plus != null:
 			var l = get_node("/root/main/scene_holder/game/land")
+			var cal = get_node("/root/main/scene_holder/game/cal")
+			cal.visible = false
 			plus.queue_free()
 			l.queue_free()
 		var skip = get_node("/root/main/scene_holder/game/" +str(my_player_id)+"/skip")
