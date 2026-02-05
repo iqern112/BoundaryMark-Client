@@ -281,7 +281,15 @@ func update_room_ui(room_state: Dictionary):
 	settings_container.visible = room_state["owner_uid"] == my_uid
 	var add_bot = $add_bot
 	add_bot.visible = room_state["owner_uid"] == my_uid
-	add_bot.pressed.connect(_on_add_bot_pressed.bind(room_state["mode"], players_array))
+	if add_bot.pressed.is_connected(_on_add_bot_pressed):
+					add_bot.pressed.disconnect(_on_add_bot_pressed)
+	if add_bot.pressed.is_connected(_on_random_mode_bot):
+					add_bot.pressed.disconnect(_on_random_mode_bot)
+	
+	if room_state["mode"] == "Random":
+		add_bot.pressed.connect(_on_random_mode_bot.bind(room_state["mode"]))
+	else:
+		add_bot.pressed.connect(_on_add_bot_pressed.bind(room_state["mode"], players_array))
 	# ล้างรายชื่อผู้เล่นเดิม
 	for child in player_list_container.get_children():
 		child.queue_free()
@@ -381,7 +389,7 @@ func _on_avatar_pressed(mode: String, all_players: Array , what) -> void:
 		# โหมด Unique: ถ้ามีคนใช้ leader นี้แล้ว (และไม่ใช่เรา) ให้ disable
 		if mode == "Unique":
 			for p in all_players:
-				if p.leader_avatar == leader_name and p.uid != my_uid:
+				if p.leader_avatar == leader_name:
 					btn.disabled = true
 					break
 
@@ -400,11 +408,12 @@ func _on_meta_pressed(btn: BaseButton, what) -> void:
 		return
 
 	var new_leader := String(btn.get_meta("leader_name"))
-	my_leader_avatar = new_leader
+	
 
 	var ws_manager = get_node("/root/main/ws_manager")
 	if what == "human":
 		type = "change-leader"
+		my_leader_avatar = new_leader
 	elif what == "bot":
 		type = "add-bot"
 	ws_manager.send_message(type, {
@@ -413,7 +422,18 @@ func _on_meta_pressed(btn: BaseButton, what) -> void:
 	})
 
 	leader_popup.hide()
+func _on_random_mode_bot(mode) -> void:
+	var type
+	
 
+	var ws_manager = get_node("/root/main/ws_manager")
+	
+	
+	type = "add-bot"
+	ws_manager.send_message(type, {
+		"room_id": room_id,
+		"new_leader": "",  # ← จะได้เป็น "Emperor_Caesar" ฯลฯ
+	})
 
 
 func _on_apply_settings_pressed():
