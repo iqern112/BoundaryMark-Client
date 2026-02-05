@@ -1,0 +1,14 @@
+AnimationPlayer
+Label
+WorldEnvironment
+Sprite2D
+PointLight2D
+DirectionalLight2D
+Skeleton2D
+DampedSpringJoint2D
+Camera2D
+AnimatableBody2D
+AnimatedSprite2D
+Control
+SubViewport
+TextureRect
