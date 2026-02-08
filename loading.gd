@@ -70,12 +70,16 @@ func stat():
 func stop():
 	$"..".visible = false
 	$AnimationPlayer.stop()
+	var audio_back = get_node("/root/main/scene_holder/game/AudiobackG")
 	if mode == 0:
 		$AudioStreamPlayer2D.stream = load("res://asset/loading/open_game.mp3")
+		audio_back.stream = load("res://asset/loading/back.mp3")
 	elif mode == 1:
 		$AudioStreamPlayer2D.stream = load("res://asset/loading/open_game.mp3")
+		audio_back.stream = load("res://asset/loading/back.mp3")
 	$AudioStreamPlayer2D.playing = true
 	$AudioStreamPlayer2D.autoplay = false
+	audio_back.playing = true
 	time_count = 5
 	$Timer.stop()
 
