@@ -1,0 +1,428 @@
+[gd_scene load_steps=21 format=3 uid="uid://wautfleel1kr"]
+
+[ext_resource type="Script" uid="uid://xbwdtpmydgpe" path="res://scripts/game.gd" id="1_753oq"]
+[ext_resource type="Texture2D" uid="uid://cqusy55r5nwra" path="res://asset/game_page/game_UI (4).png" id="2_nnt18"]
+[ext_resource type="Texture2D" uid="uid://ed3ma3v60r3o" path="res://asset/dis_slot.png" id="3_1yg85"]
+[ext_resource type="Texture2D" uid="uid://bnwutu85qvf05" path="res://asset/token/back_token.png" id="4_s0g06"]
+[ext_resource type="Texture2D" uid="uid://c3b83jspi8a7r" path="res://asset/token/peace.png" id="5_2gnni"]
+[ext_resource type="Texture2D" uid="uid://cipkyqgx4q4tp" path="res://asset/33.png" id="6_lknxd"]
+[ext_resource type="Theme" uid="uid://b1fo88bucw6bn" path="res://scenes/theme/them2.tres" id="7_ckj55"]
+[ext_resource type="AudioStream" uid="uid://bpnyhu1le333p" path="res://asset/sfx/Bass drum sound effect.mp3" id="14_rysoc"]
+[ext_resource type="Texture2D" uid="uid://cophdjv85n4sw" path="res://asset/game_page/error_01.png" id="15_ca42v"]
+[ext_resource type="Texture2D" uid="uid://egw1gjx2gbwo" path="res://asset/1.png" id="17_ewbju"]
+[ext_resource type="Theme" uid="uid://danxwg2fwo03y" path="res://scenes/theme/basic_theme.tres" id="79_aujhx"]
+[ext_resource type="Texture2D" uid="uid://6qfadr77cci4" path="res://asset/game_page/notify.png" id="80_7sqp1"]
+[ext_resource type="Texture2D" uid="uid://bg08svpsud8gc" path="res://asset/game_page/horn.png" id="81_gsm33"]
+[ext_resource type="AudioStream" uid="uid://p1hd7uk7f160" path="res://asset/sfx/mega-horn-398654.mp3" id="82_7sqp1"]
+[ext_resource type="Script" uid="uid://bbaxchgs0t6g8" path="res://scripts/narmol_hover_buttom.gd" id="83_d5jaa"]
+[ext_resource type="Script" uid="uid://cbff7lk3nk054" path="res://scripts/leave_panel.gd" id="83_k8ojv"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nkw88"]
+bg_color = Color(0.6, 0.6, 0.6, 0.415686)
+
+[sub_resource type="Animation" id="Animation_ewbju"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:pivot_offset")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.001),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_nnt18"]
+resource_name = "shak"
+length = 0.12
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.0333, 0.0667, 0.0985),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [0.0, -0.00872665, 0.0174533, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:pivot_offset")
+tracks/1/interp = 0
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.0985),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(960, 540), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_85qyi"]
+_data = {
+&"RESET": SubResource("Animation_ewbju"),
+&"shak": SubResource("Animation_nnt18")
+}
+
+[node name="game" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_753oq")
+
+[node name="bg" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_nnt18")
+
+[node name="cards" type="Node2D" parent="."]
+
+[node name="TextureButton" type="Panel" parent="cards"]
+visible = false
+offset_right = 1921.0
+offset_bottom = 1080.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_nkw88")
+
+[node name="discard_slot" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 677.0
+offset_top = 460.0
+offset_right = 777.0
+offset_bottom = 619.0
+mouse_filter = 2
+texture = ExtResource("3_1yg85")
+
+[node name="token_location" type="TextureButton" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 918.0
+offset_top = 459.0
+offset_right = 998.0
+offset_bottom = 539.0
+texture_normal = ExtResource("4_s0g06")
+
+[node name="token_status1" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 917.0
+offset_top = 545.0
+offset_right = 997.0
+offset_bottom = 625.0
+mouse_filter = 2
+disabled = true
+texture_normal = ExtResource("5_2gnni")
+
+[node name="token_status2" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1019.0
+offset_top = 546.0
+offset_right = 1099.0
+offset_bottom = 626.0
+mouse_filter = 2
+disabled = true
+texture_normal = ExtResource("5_2gnni")
+
+[node name="token_status3" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1120.0
+offset_top = 546.0
+offset_right = 1200.0
+offset_bottom = 626.0
+mouse_filter = 2
+disabled = true
+texture_normal = ExtResource("5_2gnni")
+
+[node name="token_status4" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 1216.0
+offset_top = 546.0
+offset_right = 1296.0
+offset_bottom = 626.0
+mouse_filter = 2
+disabled = true
+texture_normal = ExtResource("5_2gnni")
+
+[node name="Timer" type="Timer" parent="."]
+
+[node name="leader_info" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+
+[node name="log" type="Control" parent="."]
+z_index = 4096
+anchors_preset = 0
+
+[node name="box" type="Control" parent="."]
+z_index = 100
+anchors_preset = 0
+
+[node name="time_set" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 100.0
+offset_top = 84.0
+offset_right = 330.0
+offset_bottom = 209.0
+
+[node name="tbg" type="TextureRect" parent="time_set"]
+z_index = 1
+layout_mode = 0
+offset_left = 114.0
+offset_top = -9.0
+offset_right = 234.0
+offset_bottom = 111.0
+mouse_filter = 2
+texture = ExtResource("6_lknxd")
+
+[node name="timer" type="Label" parent="time_set/tbg"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -13.0
+offset_right = 6.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_ckj55")
+theme_override_font_sizes/font_size = 30
+text = "0"
+
+[node name="leave" type="Button" parent="."]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 998.0
+offset_right = 161.0
+offset_bottom = 1058.0
+pivot_offset = Vector2(60, 30)
+theme = ExtResource("79_aujhx")
+text = "ออก"
+script = ExtResource("83_d5jaa")
+
+[node name="score_board" type="Button" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 1730.0
+offset_top = 998.0
+offset_right = 1880.0
+offset_bottom = 1058.0
+pivot_offset = Vector2(75, 30)
+theme = ExtResource("79_aujhx")
+text = "Score Board"
+script = ExtResource("83_d5jaa")
+
+[node name="nofy" type="TextureRect" parent="."]
+visible = false
+z_index = 150
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_right = 1920.0
+offset_bottom = 1080.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("80_7sqp1")
+
+[node name="Panel" type="TextureRect" parent="nofy"]
+visible = false
+custom_minimum_size = Vector2(1920, 1080)
+layout_mode = 1
+anchors_preset = -1
+anchor_top = -1.053
+anchor_bottom = -1.053
+offset_top = 1137.24
+offset_right = 1920.0
+offset_bottom = 2217.24
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("81_gsm33")
+
+[node name="Label" type="Label" parent="nofy"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -358.0
+offset_top = -72.0
+offset_right = 363.0
+offset_bottom = 59.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_ckj55")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 83
+text = "เทิร์นของคูณ"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="Label2" type="Label" parent="nofy"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -552.0
+offset_top = 40.0
+offset_right = 546.0
+offset_bottom = 135.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_ckj55")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 60
+text = "รับ 1 โทเคนชนะสงคราม"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="war" type="AudioStreamPlayer2D" parent="nofy"]
+stream = ExtResource("82_7sqp1")
+bus = &"SFX"
+
+[node name="drum" type="AudioStreamPlayer2D" parent="nofy"]
+stream = ExtResource("14_rysoc")
+bus = &"SFX"
+
+[node name="leave_panel" type="Control" parent="."]
+auto_translate_mode = 1
+visible = false
+z_index = 50
+anchors_preset = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+script = ExtResource("83_k8ojv")
+
+[node name="Control" type="TextureRect" parent="leave_panel"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -150.0
+offset_right = 150.0
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_ca42v")
+expand_mode = 1
+
+[node name="message" type="Label" parent="leave_panel/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -126.0
+offset_top = -83.0
+offset_right = 118.0
+offset_bottom = 27.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("7_ckj55")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "คำเตือน!
+ถ้าคุณออกจากเกมตอนนี้ 
+คุณจะสูญเสียคะแนนแรงค์"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="no" type="Button" parent="leave_panel/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 10.0
+offset_top = 50.0
+offset_right = 96.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(43, 22)
+theme = ExtResource("79_aujhx")
+text = "กลับ"
+script = ExtResource("83_d5jaa")
+
+[node name="yes" type="Button" parent="leave_panel/Control"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = 50.0
+offset_right = -4.0
+offset_bottom = 94.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(43, 22)
+theme = ExtResource("79_aujhx")
+text = "ยืนยัน"
+script = ExtResource("83_d5jaa")
+
+[node name="leaderAb" type="TextureRect" parent="."]
+visible = false
+z_index = 154
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_85qyi")
+}
+
+[node name="Timer_tap" type="Timer" parent="."]
+wait_time = 0.5
+
+[node name="TouchScreenButton" type="TouchScreenButton" parent="."]
+visible = false
+self_modulate = Color(1, 1, 1, 0)
+scale = Vector2(2.13556, 1.54571)
+texture_normal = ExtResource("17_ewbju")
+
+[node name="AudiobackG" type="AudioStreamPlayer2D" parent="."]
+autoplay = true
+bus = &"music"
+
+[connection signal="gui_input" from="." to="." method="_on_gui_input_game"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="pressed" from="leave" to="." method="_on_leave_pressed"]
+[connection signal="pressed" from="score_board" to="." method="_on_score_board_pressed"]
+[connection signal="pressed" from="leave_panel/Control/no" to="leave_panel" method="_on_no_pressed"]
+[connection signal="pressed" from="leave_panel/Control/yes" to="leave_panel" method="_on_yes_pressed"]
+[connection signal="timeout" from="Timer_tap" to="." method="_on_timer_tap_timeout"]
+[connection signal="released" from="TouchScreenButton" to="." method="_on_touch_screen_button_released"]
