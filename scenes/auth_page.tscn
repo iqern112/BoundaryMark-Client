@@ -58,15 +58,15 @@ func on_signup_failed(_code: int, message: String):
 func send_token_to_server(token: String):
 	print(\"⏱️ Start sending token\")
 	request_start_time = Time.get_ticks_msec()
-	var url = \"http://localhost:8000/verify\"
-	#var url = \"https://node-auth-server-2.onrender.com/verify\"
+	#var url = \"http://localhost:8000/verify\"
+	var url = \"https://node-auth-server-2.onrender.com/verify\"
 	var headers = [\"Content-Type: application/json\"]
 	var body = JSON.stringify({\"idtoken\": token})
 	request.request_completed.connect(_on_token_verified, CONNECT_ONE_SHOT)
 	var err = request.request(url, headers, HTTPClient.METHOD_POST, body)
 	if err != OK:
 		if error_to_string(err) == \"Unknown error: 44\":
-			noautoclose_popup.show_error(\"⏱️ Sever Starting...\")
+			noautoclose_popup.show_error(\"Sever Starting...(wait 30 sec)\")
 		else:
 			noautoclose_popup.show_error(\"❌ Failed to send request: %s\" % error_to_string(err))
 
