@@ -2,4 +2,5 @@ res://scenes/auth_page.tscn
 res://scenes/theme/them2.tres
 res://scenes/theme/basic_theme.tres
 res://Scenes/popup_scale.gd
-res://scripts/websocket_manager.gd
+res://scenes/end_game.tscn
+res://scenes/cal.tscn
