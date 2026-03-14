@@ -1,4 +1,4 @@
-# BoundaryMark - Fraction Learning Game 🎮📚
+# BoundaryMark - Fraction Learning Game 
 
 BoundaryMark is an educational game designed to help children learn and practice **fraction addition** through interactive gameplay.  
 The game combines learning with engaging mechanics so players can improve their mathematical skills while having fun.
@@ -7,7 +7,7 @@ This project is developed using the **Godot Engine** and deployed on **itch.io**
 
 ---
 
-## 🎯 Game Purpose
+##  Game Purpose
 
 Traditional mathematics learning can sometimes feel repetitive and unengaging for students.  
 BoundaryMark aims to solve this problem by transforming **fraction addition practice into an interactive game experience**.
@@ -16,7 +16,7 @@ Players learn by solving fraction problems while progressing through the game wo
 
 ---
 
-## 🧠 Learning Objectives
+##  Learning Objectives
 
 The game helps players develop:
 
@@ -27,7 +27,7 @@ The game helps players develop:
 
 ---
 
-## 🎮 Gameplay
+##  Gameplay
 
 Players progress through the game by solving mathematical challenges.
 
@@ -61,7 +61,7 @@ The game uses a **server-based architecture**, allowing interaction between the 
 
 ---
 
-## 🌐 Project Architecture
+##  Project Architecture
 
 - The **Godot client** handles gameplay and user interaction
 - The **Node.js server** processes requests and game data
@@ -69,15 +69,15 @@ The game uses a **server-based architecture**, allowing interaction between the 
 
 ---
 
-## 🚀 Play the Game
+##  Play the Game
 
 You can play the game here:
 
-👉 https://iqern.itch.io/boundary-mark-new-era
+ https://iqern.itch.io/boundary-mark-new-era
 
 ---
 
-## 🎓 Educational Use
+##  Educational Use
 
 This game was developed as part of a university project to explore how **educational games can improve mathematics learning engagement**.
 
@@ -106,7 +106,7 @@ Target users include:
 
 ---
 
-## 👨‍💻 Developers
+##  Developers
 
 Developed as a university educational game project.
 
@@ -119,6 +119,6 @@ Main responsibilities include:
 
 ---
 
-## 📄 License
+##  License
 
 This project is created for educational and research purposes.
