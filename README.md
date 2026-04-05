@@ -42,7 +42,7 @@ The design focuses on making mathematics **fun, interactive, and accessible for 
 
 ---
 
-## 🛠 Technologies Used
+## Technologies Used
 
 The project uses several technologies:
 
@@ -89,7 +89,7 @@ Target users include:
 
 ---
 
-## 🔧 How to Run the Project
+## How to Run the Project
 
 ### Run the Client
 
